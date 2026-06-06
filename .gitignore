@@ -1,0 +1,38 @@
+# Flutter
+.dart_tool/
+.packages
+*.iml
+.idea/
+.vscode/
+*.lock
+build/
+**.build.defines
+flutter_export_environment.sh
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Runner.xcworkspace/xcuserdata/
+ios/Runner/GeneratedPluginRegistrant.*
+
+# Android
+android/.gradle/
+android/local.properties
+android/.idea/
+android/key.properties
+*.apk
+*.aab
+
+# macOS
+macos/Pods/
+macos/.symlinks/
+macos/Flutter/ephemeral/
+
+# General
+.DS_Store
+*.log
+*.tmp
+.env
+*.bak

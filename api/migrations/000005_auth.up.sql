@@ -1,0 +1,3 @@
+ALTER TABLE players ADD COLUMN email TEXT UNIQUE;
+ALTER TABLE players ADD COLUMN password_hash TEXT;
+ALTER TABLE players ADD COLUMN display_name TEXT DEFAULT '';

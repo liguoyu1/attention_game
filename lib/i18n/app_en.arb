@@ -1,0 +1,1088 @@
+{
+  "@@locale": "en",
+  "@@info": "English — template/source of truth",
+  "appName": "Attention Forge",
+  "@appName": {
+    "description": "App name"
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "通用确认按钮"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "通用取消按钮"
+  },
+  "loading": "Loading...",
+  "@loading": {
+    "description": "加载中"
+  },
+  "homeTitle": "Attention Forge",
+  "@homeTitle": {
+    "description": "首页标题"
+  },
+  "brainAgeCard": "Brain Age Card",
+  "@brainAgeCard": {
+    "description": "大脑年龄卡片"
+  },
+  "brainAge": "Brain Age",
+  "@brainAge": {
+    "description": "大脑年龄"
+  },
+  "brainAgeUnit": "yrs",
+  "@brainAgeUnit": {
+    "description": "岁"
+  },
+  "trainingModes": "Training Modes",
+  "@trainingModes": {
+    "description": "训练模式"
+  },
+  "totalStars": "Total Stars",
+  "@totalStars": {
+    "description": "总星数"
+  },
+  "completedLevels": "Levels Done",
+  "@completedLevels": {
+    "description": "完成关卡"
+  },
+  "totalGames": "Total Games",
+  "@totalGames": {
+    "description": "总局数"
+  },
+  "recommended": "Recommended",
+  "@recommended": {
+    "description": "推荐标签"
+  },
+  "unlocked": "Unlocked",
+  "@unlocked": {
+    "description": "已解锁"
+  },
+  "locked": "Locked",
+  "@locked": {
+    "description": "未解锁"
+  },
+  "levelPassed": "Level Passed!",
+  "@levelPassed": {
+    "description": "关卡通过"
+  },
+  "levelFailed": "Level Failed",
+  "@levelFailed": {
+    "description": "未通过"
+  },
+  "highScore": "High Score",
+  "@highScore": {
+    "description": "最高分"
+  },
+  "accuracy": "Accuracy",
+  "@accuracy": {
+    "description": "准确率"
+  },
+  "correct": "Correct",
+  "@correct": {
+    "description": "正确"
+  },
+  "incorrect": "Wrong",
+  "@incorrect": {
+    "description": "错误"
+  },
+  "maxCombo": "Max Combo",
+  "@maxCombo": {
+    "description": "最大连击"
+  },
+  "score": "Score",
+  "@score": {
+    "description": "得分"
+  },
+  "nextLevel": "Next Level",
+  "@nextLevel": {
+    "description": "下一关"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "重新开始"
+  },
+  "exit": "Exit",
+  "@exit": {
+    "description": "返回/退出"
+  },
+  "selectLevel": "Levels",
+  "@selectLevel": {
+    "description": "选关"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "设置"
+  },
+  "userSection": "User",
+  "@userSection": {
+    "description": "用户"
+  },
+  "loginAccount": "Login",
+  "@loginAccount": {
+    "description": "登录账号"
+  },
+  "bindEmail": "Bind Email",
+  "@bindEmail": {
+    "description": "绑定邮箱"
+  },
+  "syncData": "Sync Data",
+  "@syncData": {
+    "description": "同步数据"
+  },
+  "sound": "Sound",
+  "@sound": {
+    "description": "音效"
+  },
+  "soundDesc": "Game sounds & feedback",
+  "@soundDesc": {
+    "description": "游戏音效和反馈音"
+  },
+  "vibration": "Vibration",
+  "@vibration": {
+    "description": "震动反馈"
+  },
+  "vibrationDesc": "Haptic feedback",
+  "@vibrationDesc": {
+    "description": "触觉反馈"
+  },
+  "member": "Pro",
+  "@member": {
+    "description": "会员"
+  },
+  "memberDesc": "Unlock all features",
+  "@memberDesc": {
+    "description": "解锁全部功能"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "语言"
+  },
+  "about": "About",
+  "@about": {
+    "description": "关于"
+  },
+  "dailyReminder": "Daily Reminder",
+  "@dailyReminder": {
+    "description": "每日提醒"
+  },
+  "reminderDesc": "Daily training reminder",
+  "@reminderDesc": {
+    "description": "每天提醒训练"
+  },
+  "store": "Store",
+  "@store": {
+    "description": "商店"
+  },
+  "unlockAllModes": "Unlock All Modes",
+  "@unlockAllModes": {
+    "description": "解锁全部模式"
+  },
+  "fullExperience": "Get the full training experience",
+  "@fullExperience": {
+    "description": "获取完整训练体验"
+  },
+  "detailedStats": "Detailed training statistics",
+  "@detailedStats": {
+    "description": "详细训练数据统计"
+  },
+  "freeFutureUpdates": "Free updates for future modes",
+  "@freeFutureUpdates": {
+    "description": "未来模式免费更新"
+  },
+  "fullUnlock": "Full Unlock",
+  "@fullUnlock": {
+    "description": "完全解锁"
+  },
+  "restorePurchases": "Restore Purchases",
+  "@restorePurchases": {
+    "description": "恢复购买"
+  },
+  "alreadyUnlocked": "Already Unlocked",
+  "@alreadyUnlocked": {
+    "description": "已解锁"
+  },
+  "upgrade": "Upgrade",
+  "@upgrade": {
+    "description": "升级"
+  },
+  "cancelAnytime": "Cancel anytime",
+  "@cancelAnytime": {
+    "description": "随时取消"
+  },
+  "completeTraining": "Complete training plan",
+  "@completeTraining": {
+    "description": "完整训练计划"
+  },
+  "unlimitedTournament": "Unlimited tournaments",
+  "@unlimitedTournament": {
+    "description": "无限锦标赛"
+  },
+  "unlimitedChallenge": "Unlimited friend challenges",
+  "@unlimitedChallenge": {
+    "description": "无限好友挑战"
+  },
+  "fullHistory": "Full history & charts",
+  "@fullHistory": {
+    "description": "全部历史数据"
+  },
+  "adFree": "Ad-free experience",
+  "@adFree": {
+    "description": "去广告"
+  },
+  "badge": "Exclusive badge",
+  "@badge": {
+    "description": "徽章"
+  },
+  "alreadyPro": "You're already {plan} Pro",
+  "@alreadyPro": {
+    "description": "已经是xx会员"
+  },
+  "weekly": "Weekly",
+  "@weekly": {
+    "description": "周"
+  },
+  "monthly": "Monthly",
+  "@monthly": {
+    "description": "月"
+  },
+  "yearly": "Yearly",
+  "@yearly": {
+    "description": "年"
+  },
+  "perMonth": "/mo",
+  "@perMonth": {
+    "description": "/月"
+  },
+  "perWeek": "/wk",
+  "@perWeek": {
+    "description": "/周"
+  },
+  "perYear": "/yr",
+  "@perYear": {
+    "description": "/年"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "个人资料"
+  },
+  "attention": "Attention",
+  "@attention": {
+    "description": "注意力"
+  },
+  "memory": "Memory",
+  "@memory": {
+    "description": "记忆力"
+  },
+  "reaction": "Reaction",
+  "@reaction": {
+    "description": "反应力"
+  },
+  "inhibition": "Inhibition",
+  "@inhibition": {
+    "description": "抑制力"
+  },
+  "focus": "Focus",
+  "@focus": {
+    "description": "专注力"
+  },
+  "brainScore": "Brain Score",
+  "@brainScore": {
+    "description": "脑力评分"
+  },
+  "recentUpdate": "Recent Update",
+  "@recentUpdate": {
+    "description": "最近更新"
+  },
+  "scienceTitle": "Science Behind It",
+  "@scienceTitle": {
+    "description": "科学研究支持"
+  },
+  "scienceDescription": "Every game in Attention Forge is based on classic cognitive science paradigms with proven benefits.",
+  "@scienceDescription": {
+    "description": "科学页面描述"
+  },
+  "weeklyTournament": "Weekly Tournament",
+  "@weeklyTournament": {
+    "description": "每周锦标赛"
+  },
+  "leaderboard": "Leaderboard",
+  "@leaderboard": {
+    "description": "排行榜"
+  },
+  "noParticipants": "No participants yet. Be the first!",
+  "@noParticipants": {
+    "description": "还没有人参与"
+  },
+  "currentSeason": "Current Season",
+  "@currentSeason": {
+    "description": "当前赛季"
+  },
+  "daysLeft": "{days} days left",
+  "@daysLeft": {
+    "description": "剩余天数"
+  },
+  "myScore": "My Score",
+  "@myScore": {
+    "description": "我的成绩"
+  },
+  "scoreUnit": "pts",
+  "@scoreUnit": {
+    "description": "分"
+  },
+  "me": "Me",
+  "@me": {
+    "description": "我"
+  },
+  "player": "Player",
+  "@player": {
+    "description": "玩家"
+  },
+  "friendChallenge": "Friend Challenge",
+  "@friendChallenge": {
+    "description": "好友挑战"
+  },
+  "myChallenges": "My Challenges",
+  "@myChallenges": {
+    "description": "我的挑战"
+  },
+  "noChallenges": "No challenges yet",
+  "@noChallenges": {
+    "description": "还没有挑战记录"
+  },
+  "enterShareCode": "Enter share code",
+  "@enterShareCode": {
+    "description": "输入分享码"
+  },
+  "codeExample": "e.g. ABC123",
+  "@codeExample": {
+    "description": "分享码示例"
+  },
+  "view": "View",
+  "@view": {
+    "description": "查看"
+  },
+  "pendingAccept": "Pending",
+  "@pendingAccept": {
+    "description": "待应战"
+  },
+  "ended": "Ended",
+  "@ended": {
+    "description": "已结束"
+  },
+  "waitingOpponent": "Waiting for opponent",
+  "@waitingOpponent": {
+    "description": "等待应战"
+  },
+  "hasOpponent": "Opponent found",
+  "@hasOpponent": {
+    "description": "已有对手"
+  },
+  "challengeDetail": "Challenge Detail",
+  "@challengeDetail": {
+    "description": "挑战详情"
+  },
+  "challengeNotFound": "Challenge not found",
+  "@challengeNotFound": {
+    "description": "未找到挑战"
+  },
+  "initiator": "Initiator",
+  "@initiator": {
+    "description": "发起者"
+  },
+  "responder": "Responder",
+  "@responder": {
+    "description": "应战者"
+  },
+  "inProgress": "In Progress",
+  "@inProgress": {
+    "description": "进行中"
+  },
+  "waitingResponse": "Waiting for friend to accept",
+  "@waitingResponse": {
+    "description": "等待好友应战"
+  },
+  "shareCode": "Share Code",
+  "@shareCode": {
+    "description": "分享码"
+  },
+  "copy": "Copy",
+  "@copy": {
+    "description": "复制"
+  },
+  "achievements": "Achievements",
+  "@achievements": {
+    "description": "成就"
+  },
+  "dailyChallenge": "Daily Challenge",
+  "@dailyChallenge": {
+    "description": "每日挑战"
+  },
+  "completed": "Completed",
+  "@completed": {
+    "description": "已完成"
+  },
+  "dailyScore": "Score",
+  "@dailyScore": {
+    "description": "得分"
+  },
+  "dailyRating": "Rating",
+  "@dailyRating": {
+    "description": "评价"
+  },
+  "dailyGrade": "Grade",
+  "@dailyGrade": {
+    "description": "等级"
+  },
+  "trainingPlan": "Training Plan",
+  "@trainingPlan": {
+    "description": "训练计划"
+  },
+  "thisWeekPlan": "This Week's Plan",
+  "@thisWeekPlan": {
+    "description": "本周训练计划"
+  },
+  "monday": "Mon",
+  "@monday": {
+    "description": "周一"
+  },
+  "tuesday": "Tue",
+  "@tuesday": {
+    "description": "周二"
+  },
+  "wednesday": "Wed",
+  "@wednesday": {
+    "description": "周三"
+  },
+  "thursday": "Thu",
+  "@thursday": {
+    "description": "周四"
+  },
+  "friday": "Fri",
+  "@friday": {
+    "description": "周五"
+  },
+  "saturday": "Sat",
+  "@saturday": {
+    "description": "周六"
+  },
+  "sunday": "Sun",
+  "@sunday": {
+    "description": "周日"
+  },
+  "dayN": "Day {day}",
+  "@dayN": {
+    "description": "第N天"
+  },
+  "fullPlanOnly": "Full plan for {plan} members only",
+  "@fullPlanOnly": {
+    "description": "完整计划仅限会员"
+  },
+  "upgradeToView": "Upgrade to see full {days}-day plan",
+  "@upgradeToView": {
+    "description": "升级后可查看全部训练计划"
+  },
+  "todayRecommendation": "Today's Pick",
+  "@todayRecommendation": {
+    "description": "今日推荐"
+  },
+  "startTraining": "Start Training",
+  "@startTraining": {
+    "description": "开始训练"
+  },
+  "nextStep": "Next",
+  "@nextStep": {
+    "description": "下一步"
+  },
+  "proFeature": "Pro Feature",
+  "@proFeature": {
+    "description": "此功能为Pro"
+  },
+  "radarChart": "Radar Chart",
+  "@radarChart": {
+    "description": "Cognitive radar visualization on profile screen"
+  },
+  "moreDimensions": "{count, plural, =1{1 more dimension} other{{count} more dimensions}}",
+  "@moreDimensions": {
+    "description": "Label shown on Pro gate when free user has only 1 dimension visible",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendChart": "Trend Chart",
+  "@trendChart": {
+    "description": "Weekly history chart on profile screen"
+  },
+  "milestoneFirstGame": "First game complete!",
+  "@milestoneFirstGame": {},
+  "milestoneFirstGameSub": "Your brain-age profile is being built.",
+  "@milestoneFirstGameSub": {},
+  "milestoneTenGames": "10 games played",
+  "@milestoneTenGames": {},
+  "milestoneKeepStreak": "Keep the streak going.",
+  "@milestoneKeepStreak": {},
+  "milestoneAgeBracket": "Brain age: {prev} → {curr}",
+  "@milestoneAgeBracket": {
+    "placeholders": {
+      "prev": {"type": "int"},
+      "curr": {"type": "int"}
+    }
+  },
+  "milestoneAgeBracketSub": "You crossed a 5-year threshold.",
+  "@milestoneAgeBracketSub": {},
+  "milestoneWeekStreak7": "7-day streak!",
+  "@milestoneWeekStreak7": {},
+  "milestoneWeekStreak7Sub": "Consistency unlocks the deepest gains.",
+  "@milestoneWeekStreak7Sub": {},
+  "freeTrial": "Start 3-day Free Trial",
+  "@freeTrial": {},
+  "trialActiveBanner": "✨ Free trial active — {days} {days, plural, =1{day} other{days}} remaining",
+  "@trialActiveBanner": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trialActiveSubtext": "Enjoy full Pro access. Upgrade anytime before it ends to keep it.",
+  "@trialActiveSubtext": {},
+  "trialExpiredBanner": "⏰ Your 3-day free trial has ended",
+  "@trialExpiredBanner": {},
+  "trialExpiredSubtext": "Subscribe now to continue accessing detailed analytics, history, and Pro-only insights.",
+  "@trialExpiredSubtext": {},
+  "abilityAssessment": "Ability Check",
+  "@abilityAssessment": {},
+  "abilityAssessmentSubtitle": "5-min cognitive profile",
+  "@abilityAssessmentSubtitle": {},
+  "abilityAssessmentCta": "Start",
+  "@abilityAssessmentCta": {},
+  "repairYesterday": "Ad: back-fill",
+  "@repairYesterday": {},
+  "repairSuccess": "Yesterday back-filled — streak preserved!",
+  "@repairSuccess": {},
+  "repairFailed": "No missed day to back-fill.",
+  "@repairFailed": {},
+  "proOnly": "{plan} members only",
+  "@proOnly": {
+    "description": "仅限xx会员"
+  },
+  "upgradeNow": "Upgrade Now",
+  "@upgradeNow": {
+    "description": "升级"
+  },
+  "peak": "Peak",
+  "@peak": {
+    "description": "巅峰"
+  },
+  "excellent": "Excellent",
+  "@excellent": {
+    "description": "优秀"
+  },
+  "good": "Good",
+  "@good": {
+    "description": "良好"
+  },
+  "needsExercise": "Needs Work",
+  "@needsExercise": {
+    "description": "需要锻炼"
+  },
+  "needsAttention": "Needs Attention",
+  "@needsAttention": {
+    "description": "需要关注"
+  },
+  "youngerThanLast": "{years} yrs younger than last time",
+  "@youngerThanLast": {
+    "description": "比上次年轻了"
+  },
+  "olderThanLast": "{years} yrs older than last time, need more training",
+  "@olderThanLast": {
+    "description": "比上次增加了"
+  },
+  "sameAsLast": "Same as last time",
+  "@sameAsLast": {
+    "description": "和上次持平"
+  },
+  "gameQuickTap": "Quick Tap",
+  "@gameQuickTap": {
+    "description": "Quick Tap 游戏名"
+  },
+  "gameQuickTapDesc": "Tap targets to test your reaction speed",
+  "@gameQuickTapDesc": {
+    "description": "Quick Tap 描述"
+  },
+  "gameColorClash": "Color Clash",
+  "@gameColorClash": {
+    "description": "Color Clash 游戏名"
+  },
+  "gameColorClashDesc": "Identify the ink color, not the word",
+  "@gameColorClashDesc": {
+    "description": "Color Clash 描述"
+  },
+  "gameDualNBack": "Dual N-Back",
+  "@gameDualNBack": {
+    "description": "Dual N-Back 游戏名"
+  },
+  "gameDualNBackDesc": "Dual-task training for working memory",
+  "@gameDualNBackDesc": {
+    "description": "Dual N-Back 描述"
+  },
+  "gameVisualSearch": "Visual Search",
+  "@gameVisualSearch": {
+    "description": "Visual Search 游戏名"
+  },
+  "gameVisualSearchDesc": "Find the odd one out",
+  "@gameVisualSearchDesc": {
+    "description": "Visual Search 描述"
+  },
+  "gameFocusTrack": "Focus Track",
+  "@gameFocusTrack": {
+    "description": "Focus Track 游戏名"
+  },
+  "gameFocusTrackDesc": "Sustained attention training",
+  "@gameFocusTrackDesc": {
+    "description": "Focus Track 描述"
+  },
+  "variantStandard": "Standard",
+  "@variantStandard": {
+    "description": "标准"
+  },
+  "variantStandardDesc": "Standard mode",
+  "@variantStandardDesc": {
+    "description": "标准模式"
+  },
+  "variantDoubleTap": "Double Tap",
+  "@variantDoubleTap": {
+    "description": "双击"
+  },
+  "variantDoubleTapDesc": "Double tap when target appears",
+  "@variantDoubleTapDesc": {
+    "description": "目标出现后双击"
+  },
+  "variantTimed": "Timed",
+  "@variantTimed": {
+    "description": "限时"
+  },
+  "variantTimedDesc": "Tap as many as you can in {seconds}s",
+  "@variantTimedDesc": {
+    "description": "秒内尽可能多点击"
+  },
+  "variantReverse": "Reverse",
+  "@variantReverse": {
+    "description": "反向"
+  },
+  "variantReverseDesc": "Select non-matching when colors match",
+  "@variantReverseDesc": {
+    "description": "文字颜色匹配时选不匹配"
+  },
+  "variantDistraction": "Distraction",
+  "@variantDistraction": {
+    "description": "干扰"
+  },
+  "variantDistractionDesc": "Distracting text in background",
+  "@variantDistractionDesc": {
+    "description": "背景有干扰文字"
+  },
+  "tapAppearingShape": "Tap the shape",
+  "@tapAppearingShape": {
+    "description": "点击出现的图形"
+  },
+  "tapHint": "Tap shapes before they disappear. Don't tap empty space.",
+  "@tapHint": {
+    "description": "游戏提示"
+  },
+  "tapToClose": "Tap anywhere to close",
+  "@tapToClose": {
+    "description": "点击任意位置关闭"
+  },
+  "combo": "Combo",
+  "@combo": {
+    "description": "连击"
+  },
+  "comboDisplay": "{count}x Combo!",
+  "@comboDisplay": {
+    "description": "N连击"
+  },
+  "tapOneMore": "Tap one more!",
+  "@tapOneMore": {
+    "description": "再点一次"
+  },
+  "tapColorInstruction": "Tap the color of the text",
+  "@tapColorInstruction": {
+    "description": "选择文字显示的颜色"
+  },
+  "colorRed": "Red",
+  "@colorRed": {
+    "description": "红"
+  },
+  "colorBlue": "Blue",
+  "@colorBlue": {
+    "description": "蓝"
+  },
+  "colorGreen": "Green",
+  "@colorGreen": {
+    "description": "绿"
+  },
+  "colorYellow": "Yellow",
+  "@colorYellow": {
+    "description": "黄"
+  },
+  "colorPurple": "Purple",
+  "@colorPurple": {
+    "description": "紫"
+  },
+  "colorOrange": "Orange",
+  "@colorOrange": {
+    "description": "橙"
+  },
+  "position": "Position",
+  "@position": {
+    "description": "位置"
+  },
+  "letter": "Letter",
+  "@letter": {
+    "description": "字母"
+  },
+  "positionMatch": "Position Match",
+  "@positionMatch": {
+    "description": "位置匹配"
+  },
+  "letterMatch": "Letter Match",
+  "@letterMatch": {
+    "description": "字母匹配"
+  },
+  "trialProgress": "Trial {current}/{total}",
+  "@trialProgress": {
+    "description": "第X/Y次"
+  },
+  "matchPrevious": "Match {n} steps back?",
+  "@matchPrevious": {
+    "description": "当前跟N步前匹配吗"
+  },
+  "findDifferentOne": "Find the different one",
+  "@findDifferentOne": {
+    "description": "找出不同的那个"
+  },
+  "tapWhenDotChanges": "Tap when the dot changes",
+  "@tapWhenDotChanges": {
+    "description": "光点变化时点击屏幕"
+  },
+  "hitRate": "Hits: {hits}  Misses: {misses}  False: {falseAlarms}",
+  "@hitRate": {
+    "description": "命中/遗漏/误报"
+  },
+  "hits": "Hits",
+  "@hits": {
+    "description": "命中"
+  },
+  "misses": "Misses",
+  "@misses": {
+    "description": "遗漏"
+  },
+  "falseAlarms": "False",
+  "@falseAlarms": {
+    "description": "误报"
+  },
+  "pause": "Pause",
+  "@pause": {
+    "description": "暂停"
+  },
+  "resume": "Resume",
+  "@resume": {
+    "description": "继续"
+  },
+  "restart": "Restart",
+  "@restart": {
+    "description": "重新开始"
+  },
+  "registerFailed": "Registration failed",
+  "@registerFailed": {
+    "description": "注册失败"
+  },
+  "loginFailed": "Login failed",
+  "@loginFailed": {
+    "description": "登录失败"
+  },
+  "bindEmailFailed": "Failed to bind email",
+  "@bindEmailFailed": {
+    "description": "绑定邮箱失败"
+  },
+  "challengeLoadFailed": "Failed to load challenge",
+  "@challengeLoadFailed": {
+    "description": "无法加载挑战"
+  },
+  "subscriptionStatusFailed": "Failed to get subscription status",
+  "@subscriptionStatusFailed": {
+    "description": "无法获取订阅状态"
+  },
+  "tournamentLoadFailed": "Failed to load tournament",
+  "@tournamentLoadFailed": {
+    "description": "无法加载锦标赛数据"
+  },
+  "comprehensiveTraining": "Comprehensive",
+  "@comprehensiveTraining": {
+    "description": "综合训练"
+  },
+  "keepFit": "Stay sharp",
+  "@keepFit": {
+    "description": "保持状态"
+  },
+  "improveArea": "Boost {area}",
+  "@improveArea": {
+    "description": "提升xx"
+  },
+  "currentScore": "Current: {score} pts",
+  "@currentScore": {
+    "description": "当前xx分"
+  },
+  "beginnerTraining": "Beginner",
+  "@beginnerTraining": {
+    "description": "起步训练"
+  },
+  "strengthen": "Strengthen",
+  "@strengthen": {
+    "description": "强化"
+  },
+  "comprehensive": "Comprehensive",
+  "@comprehensive": {
+    "description": "综合"
+  },
+  "register": "Register",
+  "@register": {
+    "description": "注册"
+  },
+  "login": "Log In",
+  "@login": {
+    "description": "登录"
+  },
+  "nickname": "Nickname (optional)",
+  "@nickname": {
+    "description": "昵称"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "邮箱"
+  },
+  "password": "Password",
+  "@password": {
+    "description": "密码"
+  },
+  "skipLogin": "Skip for now",
+  "@skipLogin": {
+    "description": "先不登录"
+  },
+  "anonymous": "Use anonymously",
+  "@anonymous": {
+    "description": "匿名使用"
+  },
+  "streakShort": "Streak",
+  "@streakShort": {
+    "description": "连续打卡（简写）"
+  },
+  "checkIn": "Check In",
+  "@checkIn": {
+    "description": "打卡"
+  },
+  "checkInSuccess": "Checked in! Keep going!",
+  "@checkInSuccess": {
+    "description": "打卡成功"
+  },
+  "dailyNew": "NEW",
+  "@dailyNew": {
+    "description": "每日挑战新标签"
+  },
+  "recommendedTag": "REC",
+  "@recommendedTag": {
+    "description": "推荐标签"
+  },
+  "weekdayMon": "M",
+  "weekdayTue": "T",
+  "weekdayWed": "W",
+  "weekdayThu": "T",
+  "weekdayFri": "F",
+  "weekdaySat": "S",
+  "weekdaySun": "S",
+  "dayUnit": "d",
+  "@dayUnit": {
+    "description": "天"
+  },
+  "longestStreak": "Best: {days}d",
+  "@longestStreak": {
+    "description": "最长N天"
+  },
+  "completedToday": "Done today!",
+  "@completedToday": {
+    "description": "今日已打卡"
+  },
+  "legendary": "Legendary",
+  "@legendary": {
+    "description": "传奇级"
+  },
+  "master": "Master",
+  "@master": {
+    "description": "大师级"
+  },
+  "persister": "Persister",
+  "@persister": {
+    "description": "坚持达人"
+  },
+  "beginnerStreak": "Starter",
+  "@beginnerStreak": {
+    "description": "初现端倪"
+  },
+  "startChallenge": "Start Challenge",
+  "@startChallenge": {
+    "description": "开始挑战"
+  },
+  "freeze": "Freeze",
+  "@freeze": {
+    "description": "冻结"
+  },
+  "adFreeze": "Freeze via ad",
+  "@adFreeze": {
+    "description": "看广告冻结"
+  },
+  "adNotCompleted": "Ad not completed",
+  "@adNotCompleted": {
+    "description": "广告未完成"
+  },
+  "achievementUnlocked": "Achievement Unlocked!",
+  "@achievementUnlocked": {
+    "description": "成就解锁"
+  },
+  "bonusPosition": "+{score} Position",
+  "@bonusPosition": {
+    "description": "+N 位置"
+  },
+  "bonusLetter": "+{score} Letter",
+  "@bonusLetter": {
+    "description": "+N 字母"
+  },
+  "scienceAttention": "Attention — Posner Cueing Paradigm",
+  "scienceAttentionDesc": "Train selective and orienting attention through spatial cueing.",
+  "scienceMemory": "Memory — Dual N-Back",
+  "scienceMemoryDesc": "Classic working memory training. Research shows N-Back improves fluid intelligence.",
+  "scienceInhibition": "Inhibition — Stroop Effect",
+  "scienceInhibitionDesc": "When color and word conflict, your brain must suppress automatic responses.",
+  "scienceReaction": "Reaction — Choice Reaction Time",
+  "scienceReactionDesc": "Hick's Law: more choices = slower reactions. Train rapid decision-making.",
+  "scienceFocus": "Focus — Sustained Attention",
+  "scienceFocusDesc": "Sustained attention is the foundation of cognition. Train stable focus through tracking tasks.",
+  "abilityTracking": "Ability Tracking",
+  "tutorialDesc1": "Science-based brain training\n5 core games × 20 levels\n10 min daily to sharpen your mind",
+  "tutorialDesc2": "Quick Tap — Reaction\nColor Clash — Inhibition\nDual N-Back — Working Memory\nVisual Search — Visual Search\nFocus Track — Sustained Attention",
+  "tutorialDesc3": "Track your cognitive profile after each session\nRadar chart with 5 dimensions\nKeep your streak for consistent training",
+  "tutorialDesc4": "Pick a mode and start from Level 1\nComplete daily challenges for bonus rewards\nUpgrade to Pro for full access",
+  "recentTrend": "Recent Trend",
+  "benefitTrainingPlan": "Complete AI Training Plan",
+  "benefitUnlimitedTournament": "Unlimited Tournaments",
+  "benefitUnlimitedChallenge": "Unlimited Friend Challenges",
+  "benefitFullHistory": "Full History & Charts",
+  "benefitAdFree": "Ad-Free Experience",
+  "benefitBadge": "Exclusive Pro Badge",
+  "scorePoints": "pts",
+  "storeUnlockColorClash": "Color Clash - All 20 Levels",
+  "achieveFirstGame": "First Step",
+  "achieveFirstGameDesc": "Complete your first game",
+  "achieveTenGames": "Beginner Training",
+  "achieveTenGamesDesc": "Complete 10 games",
+  "achieveHundredGames": "Dedicated Player",
+  "achieveHundredGamesDesc": "Complete 100 games",
+  "achieveFirstStar": "First Sparkle",
+  "achieveFirstStarDesc": "Earn 3 stars for the first time",
+  "achieveLevel5": "Getting Somewhere",
+  "achieveLevel5Desc": "Reach level 5 in any mode",
+  "achieveLevel10": "Intermediate Training",
+  "achieveLevel10Desc": "Reach level 10 in any mode",
+  "achieveLevel20": "Master Level",
+  "achieveLevel20Desc": "Reach level 20 in any mode",
+  "achieveStreak3": "Three Days Strong",
+  "achieveStreak3Desc": "Login for 3 consecutive days",
+  "achieveStreak7": "Week Warrior",
+  "achieveStreak7Desc": "Login for 7 consecutive days",
+  "achieveStreak30": "Monthly Star",
+  "achieveStreak30Desc": "Login for 30 consecutive days",
+  "achieveAccuracy100": "Perfect Hit",
+  "achieveAccuracy100Desc": "100% accuracy in a single game",
+  "achieveCombo10": "Combo Master",
+  "achieveCombo10Desc": "10-combo streak in a single game",
+  "achieveCombo30": "Lightning Fast",
+  "achieveCombo30Desc": "30-combo streak in a single game",
+  "achieveQuickTapMaster": "Quick Hands",
+  "achieveQuickTapMasterDesc": "Clear all 20 Quick Tap levels",
+  "achieveColorClashMaster": "Cool Head",
+  "achieveColorClashMasterDesc": "Clear all 20 Color Clash levels",
+  "achieveDaily5": "Daily Challenger",
+  "achieveDaily5Desc": "Complete 5 daily challenges",
+  "achieveDaily30": "Daily Champion",
+  "achieveDaily30Desc": "Complete 30 daily challenges",
+  "scienceFooter": "Regular training significantly improves cognition (Ball et al., 2002).\n10-15 min daily for best results.",
+  "currentAbility": "Current Ability",
+  "benefitDescTrainingPlan": "Full 5-day AI training plan",
+  "benefitDescUnlimitedTournament": "Unlimited tournament participation",
+  "benefitDescUnlimitedChallenge": "Unlimited friend challenges",
+  "benefitDescFullHistory": "Full history & trend charts",
+  "benefitDescAdFree": "Ad-free training experience",
+  "benefitDescBadge": "Exclusive profile badge",
+  "redirectingToPayment": "Redirecting to payment...",
+  "freeTrial": "Start 7-day Free Trial",
+  "autoRenew": "Auto-renews at {price} · Cancel anytime",
+  "emailRequired": "Email is required",
+  "emailInvalid": "Please enter a valid email",
+  "passwordRequired": "Password is required",
+  "passwordTooShort": "Password must be at least 6 characters",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "copied": "Copied to clipboard",
+  "skip": "Skip",
+  "@skip": { "description": "跳过" },
+  "next": "Next",
+  "@next": { "description": "下一步" },
+  "howToPlay": "How to Play",
+  "@howToPlay": { "description": "玩法说明" },
+  "difficulty": "Difficulty",
+  "@difficulty": { "description": "难度" },
+  "trainsReaction": "Trains: Reaction & Attention",
+  "@trainsReaction": { "description": "训练反应力" },
+  "trainsInhibition": "Trains: Inhibition Control",
+  "@trainsInhibition": { "description": "训练抑制控制" },
+  "trainsWorkingMemory": "Trains: Working Memory",
+  "@trainsWorkingMemory": { "description": "训练工作记忆" },
+  "trainsVisualAttention": "Trains: Visual Attention",
+  "@trainsVisualAttention": { "description": "训练视觉注意力" },
+  "trainsSustainedAttention": "Trains: Sustained Attention",
+  "@trainsSustainedAttention": { "description": "训练持续注意力" },
+  "tutorialQuickTapDesc": "Tap targets as they appear on screen.\nThe faster and more accurately you respond, the higher your score.",
+  "tutorialQuickTapStep1": "Target shapes will appear at random positions",
+  "tutorialQuickTapStep2": "Tap each target before it disappears",
+  "tutorialQuickTapStep3": "Higher levels add more targets and distractions",
+  "tutorialQuickTapTip": "Use two hands for faster tapping when targets appear on both sides!",
+  "tutorialColorClashDesc": "Select the color of the text, ignoring the word itself.\nYour brain must suppress the automatic reading response.",
+  "tutorialColorClashStep1": "A colored word appears on screen",
+  "tutorialColorClashStep2": "Tap the button matching the text COLOR (not the word)",
+  "tutorialColorClashStep3": "Higher levels increase color options and reduce time",
+  "tutorialColorClashTip": "Focus on the color, not the word. It helps to squint slightly!",
+  "tutorialDualNBackDesc": "Remember both position and letter from N steps ago.\nA classic working memory training paradigm.",
+  "tutorialDualNBackStep1": "Watch the grid — a square lights up and a letter is spoken",
+  "tutorialDualNBackStep2": "Tap if current position matches N steps back",
+  "tutorialDualNBackStep3": "Also indicate if current letter matches N steps back",
+  "tutorialDualNBackTip": "Start with N=1. Once you reach 80% accuracy, the game automatically increases N.",
+  "tutorialVisualSearchDesc": "Find the item that is different from all others.\nTrain your visual scanning and discrimination skills.",
+  "tutorialVisualSearchStep1": "A grid of similar items appears",
+  "tutorialVisualSearchStep2": "One item differs in color, shape, or rotation",
+  "tutorialVisualSearchStep3": "Tap the odd one out as quickly as possible",
+  "tutorialVisualSearchTip": "Scan systematically — left to right, top to bottom — rather than randomly.",
+  "tutorialFocusTrackDesc": "Track moving dots and detect when one changes subtly.\nThis trains sustained attention and vigilance.",
+  "tutorialFocusTrackStep1": "Several dots move randomly on screen",
+  "tutorialFocusTrackStep2": "One dot will briefly change in size or color",
+  "tutorialFocusTrackStep3": "Tap the dot that changed before the time runs out",
+  "tutorialFocusTrackTip": "Don't chase every dot. Keep a wide gaze and let your peripheral vision detect changes.",
+  "gotIt": "Got It",
+  "@gotIt": { "description": "知道了" },
+  "dailyTutorialDesc": "A new challenge every day! Complete the daily challenge to earn bonus rewards and keep your streak going.",
+  "dailyTutorialBenefit": "Bonus rewards & streak progress",
+  "dailyTutorialRule1": "Each day you get a random game mode and level to play",
+  "dailyTutorialRule2": "Complete the challenge to earn bonus points and stars",
+  "dailyTutorialRule3": "Daily challenges reset at midnight — don't miss them!",
+  "dailyTutorialTip": "Daily challenges are the best way to maintain your training consistency and streak!"
+}

@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS daily_completions;
+DROP TABLE IF EXISTS scores;
+DROP TABLE IF EXISTS players;

@@ -1,0 +1,1180 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class AppLocalizationsJa extends AppLocalizations {
+  AppLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get appName => 'アテンション・フォージ';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get loading => '読み込み中...';
+
+  @override
+  String get homeTitle => 'アテンション・フォージ';
+
+  @override
+  String get brainAgeCard => '脳年齢カード';
+
+  @override
+  String get brainAge => '脳年齢';
+
+  @override
+  String get brainAgeUnit => '歳';
+
+  @override
+  String get trainingModes => 'トレーニングモード';
+
+  @override
+  String get totalStars => '合計スター';
+
+  @override
+  String get completedLevels => 'クリアレベル';
+
+  @override
+  String get totalGames => '総ゲーム数';
+
+  @override
+  String get recommended => 'おすすめ';
+
+  @override
+  String get unlocked => '解除済み';
+
+  @override
+  String get locked => 'ロック中';
+
+  @override
+  String get levelPassed => 'レベルクリア！';
+
+  @override
+  String get levelFailed => '失敗';
+
+  @override
+  String get highScore => '最高記録';
+
+  @override
+  String get accuracy => '正確率';
+
+  @override
+  String get correct => '正解';
+
+  @override
+  String get incorrect => '不正解';
+
+  @override
+  String get maxCombo => '最大コンボ';
+
+  @override
+  String get score => 'スコア';
+
+  @override
+  String get nextLevel => '次のレベル';
+
+  @override
+  String get retry => 'リトライ';
+
+  @override
+  String get exit => '戻る';
+
+  @override
+  String get selectLevel => 'レベル選択';
+
+  @override
+  String get settings => '設定';
+
+  @override
+  String get userSection => 'ユーザー';
+
+  @override
+  String get loginAccount => 'ログイン';
+
+  @override
+  String get bindEmail => 'メール連携';
+
+  @override
+  String get syncData => 'データ同期';
+
+  @override
+  String get sound => 'サウンド';
+
+  @override
+  String get soundDesc => 'ゲーム音とフィードバック';
+
+  @override
+  String get vibration => 'バイブレーション';
+
+  @override
+  String get vibrationDesc => '触覚フィードバック';
+
+  @override
+  String get member => 'プロ';
+
+  @override
+  String get memberDesc => '全機能を解除';
+
+  @override
+  String get language => '言語';
+
+  @override
+  String get about => '情報';
+
+  @override
+  String get dailyReminder => 'デイリーリマインダー';
+
+  @override
+  String get reminderDesc => '毎日のトレーニングリマインダー';
+
+  @override
+  String get store => 'ストア';
+
+  @override
+  String get unlockAllModes => '全モードを解除';
+
+  @override
+  String get fullExperience => '完全なトレーニング体験';
+
+  @override
+  String get detailedStats => '詳細なトレーニング統計';
+
+  @override
+  String get freeFutureUpdates => '将来のモードも無料アップデート';
+
+  @override
+  String get fullUnlock => '完全解除';
+
+  @override
+  String get restorePurchases => '購入を復元';
+
+  @override
+  String get alreadyUnlocked => '解除済み';
+
+  @override
+  String get upgrade => 'アップグレード';
+
+  @override
+  String get cancelAnytime => 'いつでもキャンセル可';
+
+  @override
+  String get completeTraining => '完全なトレーニング計画';
+
+  @override
+  String get unlimitedTournament => 'トーナメント無制限';
+
+  @override
+  String get unlimitedChallenge => '友達チャレンジ無制限';
+
+  @override
+  String get fullHistory => '全履歴データ';
+
+  @override
+  String get adFree => '広告なし';
+
+  @override
+  String get badge => 'バッジ';
+
+  @override
+  String alreadyPro(Object plan) {
+    return 'すでに $plan プロ会員です';
+  }
+
+  @override
+  String get weekly => '週間';
+
+  @override
+  String get monthly => '月間';
+
+  @override
+  String get yearly => '年間';
+
+  @override
+  String get perMonth => '/月';
+
+  @override
+  String get perWeek => '/週';
+
+  @override
+  String get perYear => '/年';
+
+  @override
+  String get profile => 'プロフィール';
+
+  @override
+  String get attention => '注意力';
+
+  @override
+  String get memory => '記憶力';
+
+  @override
+  String get reaction => '反応力';
+
+  @override
+  String get inhibition => '抑制力';
+
+  @override
+  String get focus => '集中力';
+
+  @override
+  String get brainScore => '脳力スコア';
+
+  @override
+  String get recentUpdate => '最近の更新';
+
+  @override
+  String get scienceTitle => '科学的根拠';
+
+  @override
+  String get scienceDescription => 'アテンション・フォージのトレーニングは認知科学の古典的パラダイムに基づいています';
+
+  @override
+  String get weeklyTournament => '週間トーナメント';
+
+  @override
+  String get leaderboard => 'ランキング';
+
+  @override
+  String get noParticipants => '参加者はいません。あなたが最初です！';
+
+  @override
+  String get currentSeason => '今シーズン';
+
+  @override
+  String daysLeft(Object days) {
+    return '残り $days 日';
+  }
+
+  @override
+  String get myScore => '私の記録';
+
+  @override
+  String get scoreUnit => '点';
+
+  @override
+  String get me => '自分';
+
+  @override
+  String get player => 'プレイヤー';
+
+  @override
+  String get friendChallenge => '友達チャレンジ';
+
+  @override
+  String get myChallenges => 'マイチャレンジ';
+
+  @override
+  String get noChallenges => 'チャレンジ記録がありません';
+
+  @override
+  String get enterShareCode => '共有コードを入力';
+
+  @override
+  String get codeExample => '例：ABC123';
+
+  @override
+  String get view => '表示';
+
+  @override
+  String get pendingAccept => '承認待ち';
+
+  @override
+  String get ended => '終了';
+
+  @override
+  String get waitingOpponent => '対戦相手待ち';
+
+  @override
+  String get hasOpponent => '対戦相手あり';
+
+  @override
+  String get challengeDetail => 'チャレンジ詳細';
+
+  @override
+  String get challengeNotFound => 'チャレンジが見つかりません';
+
+  @override
+  String get initiator => '開始者';
+
+  @override
+  String get responder => '応戦者';
+
+  @override
+  String get inProgress => '進行中';
+
+  @override
+  String get waitingResponse => '友達の応答待ち';
+
+  @override
+  String get shareCode => '共有コード';
+
+  @override
+  String get copy => 'コピー';
+
+  @override
+  String get achievements => '実績';
+
+  @override
+  String get dailyChallenge => 'デイリーチャレンジ';
+
+  @override
+  String get completed => '完了';
+
+  @override
+  String get dailyScore => 'スコア';
+
+  @override
+  String get dailyRating => '評価';
+
+  @override
+  String get dailyGrade => 'グレード';
+
+  @override
+  String get trainingPlan => 'トレーニング計画';
+
+  @override
+  String get thisWeekPlan => '今週の計画';
+
+  @override
+  String get monday => '月';
+
+  @override
+  String get tuesday => '火';
+
+  @override
+  String get wednesday => '水';
+
+  @override
+  String get thursday => '木';
+
+  @override
+  String get friday => '金';
+
+  @override
+  String get saturday => '土';
+
+  @override
+  String get sunday => '日';
+
+  @override
+  String dayN(Object day) {
+    return '$day 日目';
+  }
+
+  @override
+  String fullPlanOnly(Object plan) {
+    return '完全計画は $plan 会員限定';
+  }
+
+  @override
+  String upgradeToView(Object days) {
+    return 'アップグレードして全 $days 日の計画を表示';
+  }
+
+  @override
+  String get todayRecommendation => '本日のおすすめ';
+
+  @override
+  String get startTraining => 'トレーニング開始';
+
+  @override
+  String get nextStep => '次へ';
+
+  @override
+  String get proFeature => 'プロ機能';
+
+  @override
+  String get radarChart => 'レーダーチャート';
+
+  @override
+  String moreDimensions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り $count つのディメンション',
+      one: '残り 1 つのディメンション',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trendChart => '推移グラフ';
+
+  @override
+  String get milestoneFirstGame => '初回クリア！';
+
+  @override
+  String get milestoneFirstGameSub => 'ブレインエイジ プロファイルを作成中。';
+
+  @override
+  String get milestoneTenGames => '10 ゲーム達成';
+
+  @override
+  String get milestoneKeepStreak => '連続記録を続けよう。';
+
+  @override
+  String milestoneAgeBracket(int prev, int curr) {
+    return 'ブレインエイジ: $prev → $curr';
+  }
+
+  @override
+  String get milestoneAgeBracketSub => '5 歳の区切りをまたぎました。';
+
+  @override
+  String get milestoneWeekStreak7 => '7 日連続！';
+
+  @override
+  String get milestoneWeekStreak7Sub => '継続が最大の成長を引き出します。';
+
+  @override
+  String get freeTrial => '7日間無料トライアル開始';
+
+  @override
+  String trialActiveBanner(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '✨ Free trial active — $days $_temp0 remaining';
+  }
+
+  @override
+  String get trialActiveSubtext =>
+      'Enjoy full Pro access. Upgrade anytime before it ends to keep it.';
+
+  @override
+  String get trialExpiredBanner => '⏰ Your 3-day free trial has ended';
+
+  @override
+  String get trialExpiredSubtext =>
+      'Subscribe now to continue accessing detailed analytics, history, and Pro-only insights.';
+
+  @override
+  String get abilityAssessment => 'Ability Check';
+
+  @override
+  String get abilityAssessmentSubtitle => '5-min cognitive profile';
+
+  @override
+  String get abilityAssessmentCta => 'Start';
+
+  @override
+  String get repairYesterday => 'Ad: back-fill';
+
+  @override
+  String get repairSuccess => 'Yesterday back-filled — streak preserved!';
+
+  @override
+  String get repairFailed => 'No missed day to back-fill.';
+
+  @override
+  String proOnly(Object plan) {
+    return '$plan 会員限定';
+  }
+
+  @override
+  String get upgradeNow => 'アップグレード';
+
+  @override
+  String get peak => 'ピーク';
+
+  @override
+  String get excellent => '優秀';
+
+  @override
+  String get good => '良好';
+
+  @override
+  String get needsExercise => '要トレーニング';
+
+  @override
+  String get needsAttention => '要注意';
+
+  @override
+  String youngerThanLast(Object years) {
+    return '前回より $years 歳若返り';
+  }
+
+  @override
+  String olderThanLast(Object years) {
+    return '前回より $years 歳増加、トレーニング強化が必要';
+  }
+
+  @override
+  String get sameAsLast => '前回と同じ';
+
+  @override
+  String get gameQuickTap => 'クイックタップ';
+
+  @override
+  String get gameQuickTapDesc => 'ターゲットをタップして反応速度をテスト';
+
+  @override
+  String get gameColorClash => 'カラークラッシュ';
+
+  @override
+  String get gameColorClashDesc => '文字の色を識別、単語の意味に惑わされない';
+
+  @override
+  String get gameDualNBack => 'デュアルNバック';
+
+  @override
+  String get gameDualNBackDesc => '二重課題でワーキングメモリを訓練';
+
+  @override
+  String get gameVisualSearch => 'ビジュアルサーチ';
+
+  @override
+  String get gameVisualSearchDesc => '異なるものを見つけ出す';
+
+  @override
+  String get gameFocusTrack => 'フォーカストラック';
+
+  @override
+  String get gameFocusTrackDesc => '持続的注意力トレーニング';
+
+  @override
+  String get variantStandard => '標準';
+
+  @override
+  String get variantStandardDesc => '標準モード';
+
+  @override
+  String get variantDoubleTap => 'ダブルタップ';
+
+  @override
+  String get variantDoubleTapDesc => 'ターゲット出現後にダブルタップ';
+
+  @override
+  String get variantTimed => '制限時間';
+
+  @override
+  String variantTimedDesc(Object seconds) {
+    return '$seconds 秒間でできるだけ多くタップ';
+  }
+
+  @override
+  String get variantReverse => 'リバース';
+
+  @override
+  String get variantReverseDesc => '色が一致したら不一致を選択';
+
+  @override
+  String get variantDistraction => '妨害';
+
+  @override
+  String get variantDistractionDesc => '背景に妨害文字';
+
+  @override
+  String get tapAppearingShape => '図形をタップ';
+
+  @override
+  String get tapHint => '図形が消える前にタップ。空白をタップすると減点';
+
+  @override
+  String get tapToClose => 'どこかをタップして閉じる';
+
+  @override
+  String get combo => 'コンボ';
+
+  @override
+  String comboDisplay(Object count) {
+    return '$count コンボ！';
+  }
+
+  @override
+  String get tapOneMore => 'あと一つ！';
+
+  @override
+  String get tapColorInstruction => '文字の色をタップ';
+
+  @override
+  String get colorRed => '赤';
+
+  @override
+  String get colorBlue => '青';
+
+  @override
+  String get colorGreen => '緑';
+
+  @override
+  String get colorYellow => '黄';
+
+  @override
+  String get colorPurple => '紫';
+
+  @override
+  String get colorOrange => '橙';
+
+  @override
+  String get position => '位置';
+
+  @override
+  String get letter => '文字';
+
+  @override
+  String get positionMatch => '位置マッチ';
+
+  @override
+  String get letterMatch => '文字マッチ';
+
+  @override
+  String trialProgress(Object current, Object total) {
+    return '$current/$total 回目';
+  }
+
+  @override
+  String matchPrevious(Object n) {
+    return '$n ステップ前と一致？';
+  }
+
+  @override
+  String get findDifferentOne => '異なるものを見つけて';
+
+  @override
+  String get tapWhenDotChanges => 'ドットが変わったらタップ';
+
+  @override
+  String hitRate(Object falseAlarms, Object hits, Object misses) {
+    return '成功 $hits · 失敗 $misses · 誤報 $falseAlarms';
+  }
+
+  @override
+  String get hits => '成功';
+
+  @override
+  String get misses => '失敗';
+
+  @override
+  String get falseAlarms => '誤報';
+
+  @override
+  String get pause => '一時停止';
+
+  @override
+  String get resume => '再開';
+
+  @override
+  String get restart => 'やり直す';
+
+  @override
+  String get registerFailed => '登録に失敗しました';
+
+  @override
+  String get loginFailed => 'ログインに失敗しました';
+
+  @override
+  String get bindEmailFailed => 'メール連携に失敗しました';
+
+  @override
+  String get challengeLoadFailed => 'チャレンジの読み込みに失敗しました';
+
+  @override
+  String get subscriptionStatusFailed => 'サブスクリプション状態の取得に失敗しました';
+
+  @override
+  String get tournamentLoadFailed => 'トーナメントデータの読み込みに失敗しました';
+
+  @override
+  String get comprehensiveTraining => '総合トレーニング';
+
+  @override
+  String get keepFit => '状態を維持';
+
+  @override
+  String improveArea(Object area) {
+    return '$area を強化';
+  }
+
+  @override
+  String currentScore(Object score) {
+    return '現在 $score 点';
+  }
+
+  @override
+  String get beginnerTraining => '初心者';
+
+  @override
+  String get strengthen => '強化';
+
+  @override
+  String get comprehensive => '総合';
+
+  @override
+  String get register => '登録';
+
+  @override
+  String get login => 'ログイン';
+
+  @override
+  String get nickname => 'ニックネーム（任意）';
+
+  @override
+  String get email => 'メールアドレス';
+
+  @override
+  String get password => 'パスワード';
+
+  @override
+  String get skipLogin => 'スキップ';
+
+  @override
+  String get anonymous => '匿名で使用';
+
+  @override
+  String get streakShort => '連続';
+
+  @override
+  String get checkIn => 'チェックイン';
+
+  @override
+  String get checkInSuccess => 'チェックイン完了！';
+
+  @override
+  String get dailyNew => 'NEW';
+
+  @override
+  String get recommendedTag => 'おすすめ';
+
+  @override
+  String get weekdayMon => '月';
+
+  @override
+  String get weekdayTue => '火';
+
+  @override
+  String get weekdayWed => '水';
+
+  @override
+  String get weekdayThu => '木';
+
+  @override
+  String get weekdayFri => '金';
+
+  @override
+  String get weekdaySat => '土';
+
+  @override
+  String get weekdaySun => '日';
+
+  @override
+  String get dayUnit => '日';
+
+  @override
+  String longestStreak(Object days) {
+    return '最高 $days 日';
+  }
+
+  @override
+  String get completedToday => '今日は完了！';
+
+  @override
+  String get legendary => 'レジェンド';
+
+  @override
+  String get master => 'マスター';
+
+  @override
+  String get persister => '継続者';
+
+  @override
+  String get beginnerStreak => 'ビギナー';
+
+  @override
+  String get startChallenge => 'チャレンジ開始';
+
+  @override
+  String get freeze => 'フリーズ';
+
+  @override
+  String get adFreeze => '広告視聴でフリーズ';
+
+  @override
+  String get adNotCompleted => '広告が完了しませんでした';
+
+  @override
+  String get achievementUnlocked => '実績解除！';
+
+  @override
+  String bonusPosition(Object score) {
+    return '+$score 位置';
+  }
+
+  @override
+  String bonusLetter(Object score) {
+    return '+$score 文字';
+  }
+
+  @override
+  String get scienceAttention => '注意力 — Posner手がかりパラダイム';
+
+  @override
+  String get scienceAttentionDesc => '空間的手がかりによる選択的注意と定位注意の訓練。';
+
+  @override
+  String get scienceMemory => '記憶力 — Dual N-Back';
+
+  @override
+  String get scienceMemoryDesc =>
+      '古典的なワーキングメモリ訓練。N-Backは流動性知能を向上させることが研究で示されています。';
+
+  @override
+  String get scienceInhibition => '抑制力 — Stroop効果';
+
+  @override
+  String get scienceInhibitionDesc => '色と単語が衝突するとき、脳は自動反応を抑制する必要があります。';
+
+  @override
+  String get scienceReaction => '反応力 — 選択反応時間';
+
+  @override
+  String get scienceReactionDesc => 'Hickの法則：選択肢が多いほど反応が遅くなる。迅速な意思決定を訓練。';
+
+  @override
+  String get scienceFocus => '集中力 — 持続的注意力';
+
+  @override
+  String get scienceFocusDesc => '持続的注意力は認知機能の基盤。追跡タスクで安定した集中力を養う。';
+
+  @override
+  String get abilityTracking => '能力追跡';
+
+  @override
+  String get tutorialDesc1 => '認知科学に基づく脳トレ\n5つのコアゲーム × 20レベル\n毎日10分で注意力と記憶力を向上';
+
+  @override
+  String get tutorialDesc2 =>
+      'Quick Tap — 反応力\nColor Clash — 抑制制御\nDual N-Back — 作業記憶\nVisual Search — 視覚探索\nFocus Track — 持続的注意力';
+
+  @override
+  String get tutorialDesc3 =>
+      '各セッション後に認知プロファイルを更新\nレーダーチャートで5次元の能力傾向\n継続ログインでトレーニングのリズムを維持';
+
+  @override
+  String get tutorialDesc4 =>
+      'モードを選んでレベル1からスタート\nデイリーチャレンジで追加報酬\nProにアップグレードして全機能を解放';
+
+  @override
+  String get recentTrend => '最近の傾向';
+
+  @override
+  String get benefitTrainingPlan => '完全なAIトレーニングプラン';
+
+  @override
+  String get benefitUnlimitedTournament => '無制限トーナメント';
+
+  @override
+  String get benefitUnlimitedChallenge => '無制限の友達チャレンジ';
+
+  @override
+  String get benefitFullHistory => '全履歴データ';
+
+  @override
+  String get benefitAdFree => '広告なし';
+
+  @override
+  String get benefitBadge => 'Proバッジ';
+
+  @override
+  String get scorePoints => '点';
+
+  @override
+  String get storeUnlockColorClash => 'Color Clash - 全20レベル';
+
+  @override
+  String get achieveFirstGame => '第一歩';
+
+  @override
+  String get achieveFirstGameDesc => '初めてのゲームを完了';
+
+  @override
+  String get achieveTenGames => '入門トレーニング';
+
+  @override
+  String get achieveTenGamesDesc => '10ゲーム完了';
+
+  @override
+  String get achieveHundredGames => '鉄板プレイヤー';
+
+  @override
+  String get achieveHundredGamesDesc => '100ゲーム完了';
+
+  @override
+  String get achieveFirstStar => '初めての輝き';
+
+  @override
+  String get achieveFirstStarDesc => '初めて3スターを獲得';
+
+  @override
+  String get achieveLevel5 => 'ちょっとした成果';
+
+  @override
+  String get achieveLevel5Desc => 'いずれかのモードでレベル5に到達';
+
+  @override
+  String get achieveLevel10 => '中級トレーニング';
+
+  @override
+  String get achieveLevel10Desc => 'いずれかのモードでレベル10に到達';
+
+  @override
+  String get achieveLevel20 => 'マスターレベル';
+
+  @override
+  String get achieveLevel20Desc => 'いずれかのモードでレベル20に到達';
+
+  @override
+  String get achieveStreak3 => '3日連続';
+
+  @override
+  String get achieveStreak3Desc => '3日間連続ログイン';
+
+  @override
+  String get achieveStreak7 => '1週間達人';
+
+  @override
+  String get achieveStreak7Desc => '7日間連続ログイン';
+
+  @override
+  String get achieveStreak30 => '月間スター';
+
+  @override
+  String get achieveStreak30Desc => '30日間連続ログイン';
+
+  @override
+  String get achieveAccuracy100 => 'パーフェクトヒット';
+
+  @override
+  String get achieveAccuracy100Desc => '1ゲームで100%正確率';
+
+  @override
+  String get achieveCombo10 => 'コンボマスター';
+
+  @override
+  String get achieveCombo10Desc => '1ゲームで10コンボ';
+
+  @override
+  String get achieveCombo30 => '電光石火';
+
+  @override
+  String get achieveCombo30Desc => '1ゲームで30コンボ';
+
+  @override
+  String get achieveQuickTapMaster => 'クイックハンド';
+
+  @override
+  String get achieveQuickTapMasterDesc => 'Quick Tap全20レベルクリア';
+
+  @override
+  String get achieveColorClashMaster => 'クールヘッド';
+
+  @override
+  String get achieveColorClashMasterDesc => 'Color Clash全20レベルクリア';
+
+  @override
+  String get achieveDaily5 => 'デイリーチャレンジャー';
+
+  @override
+  String get achieveDaily5Desc => 'デイリーチャレンジを5回完了';
+
+  @override
+  String get achieveDaily30 => 'デイリーチャンピオン';
+
+  @override
+  String get achieveDaily30Desc => 'デイリーチャレンジを30回完了';
+
+  @override
+  String get scienceFooter =>
+      '定期的なトレーニングは認知機能を大幅に向上させます（Ball et al., 2002）。\n毎日10〜15分が最適です。';
+
+  @override
+  String get currentAbility => '現在の能力';
+
+  @override
+  String get benefitDescTrainingPlan => '完全な5日間AIトレーニングプラン';
+
+  @override
+  String get benefitDescUnlimitedTournament => 'トーナメント無制限参加';
+
+  @override
+  String get benefitDescUnlimitedChallenge => '友達チャレンジ無制限';
+
+  @override
+  String get benefitDescFullHistory => '全履歴とトレンドチャート';
+
+  @override
+  String get benefitDescAdFree => '広告なしのトレーニング体験';
+
+  @override
+  String get benefitDescBadge => 'プロフィール専用バッジ';
+
+  @override
+  String get redirectingToPayment => '支払いページにリダイレクト中...';
+
+  @override
+  String autoRenew(Object price) {
+    return '$priceで自動更新 · いつでもキャンセル可能';
+  }
+
+  @override
+  String get emailRequired => 'メールアドレスを入力してください';
+
+  @override
+  String get emailInvalid => '有効なメールアドレスを入力してください';
+
+  @override
+  String get passwordRequired => 'パスワードを入力してください';
+
+  @override
+  String get passwordTooShort => 'パスワードは6文字以上必要です';
+
+  @override
+  String get showPassword => 'パスワードを表示';
+
+  @override
+  String get hidePassword => 'パスワードを非表示';
+
+  @override
+  String get copied => 'クリップボードにコピーしました';
+
+  @override
+  String get skip => 'スキップ';
+
+  @override
+  String get next => '次へ';
+
+  @override
+  String get howToPlay => '遊び方';
+
+  @override
+  String get difficulty => '難易度';
+
+  @override
+  String get trainsReaction => '鍛える：反応力と注意力';
+
+  @override
+  String get trainsInhibition => '鍛える：抑制制御';
+
+  @override
+  String get trainsWorkingMemory => '鍛える：作業記憶';
+
+  @override
+  String get trainsVisualAttention => '鍛える：視覚的注意';
+
+  @override
+  String get trainsSustainedAttention => '鍛える：持続的注意力';
+
+  @override
+  String get tutorialQuickTapDesc => '画面に現れる形状をタップします。\n反応が速く正確なほど、スコアが上がります。';
+
+  @override
+  String get tutorialQuickTapStep1 => 'ターゲットがランダムな位置に表示されます';
+
+  @override
+  String get tutorialQuickTapStep2 => '消える前に各ターゲットをタップしてください';
+
+  @override
+  String get tutorialQuickTapStep3 => 'レベルが上がると、ターゲットと妨害要素が増えます';
+
+  @override
+  String get tutorialQuickTapTip => '両側にターゲットが出たら、両手でタップすると速い！';
+
+  @override
+  String get tutorialColorClashDesc =>
+      '文字の色を選び、単語の意味を無視します。\n脳は自動的な読み取り反応を抑制する必要があります。';
+
+  @override
+  String get tutorialColorClashStep1 => '色付きの文字が画面に表示されます';
+
+  @override
+  String get tutorialColorClashStep2 => '文字の色（単語の意味ではない）に合ったボタンをタップ';
+
+  @override
+  String get tutorialColorClashStep3 => 'レベルが上がると色の選択肢が増え、時間が短くなります';
+
+  @override
+  String get tutorialColorClashTip => '文字ではなく色に集中。少し目を細めると効果的！';
+
+  @override
+  String get tutorialDualNBackDesc =>
+      'Nステップ前の位置と文字を両方記憶します。\n古典的な作業記憶トレーニングのパラダイムです。';
+
+  @override
+  String get tutorialDualNBackStep1 => 'グリッドを観察——マスが光り、文字が発音されます';
+
+  @override
+  String get tutorialDualNBackStep2 => '現在の位置がNステップ前と一致したらタップ';
+
+  @override
+  String get tutorialDualNBackStep3 => '現在の文字がNステップ前と一致したら同様にタップ';
+
+  @override
+  String get tutorialDualNBackTip => 'N=1から始めましょう。正解率80%に達すると自動的にNが上がります。';
+
+  @override
+  String get tutorialVisualSearchDesc =>
+      '他と異なるアイテムを見つけ出します。\n視覚的な走査力と識別力を鍛えます。';
+
+  @override
+  String get tutorialVisualSearchStep1 => '似たアイテムのグリッドが表示されます';
+
+  @override
+  String get tutorialVisualSearchStep2 => '1つだけ色・形・回転が異なります';
+
+  @override
+  String get tutorialVisualSearchStep3 => 'できるだけ早く異なるアイテムをタップ';
+
+  @override
+  String get tutorialVisualSearchTip => 'ランダムではなく、左から右、上から下へ体系的にスキャンしましょう。';
+
+  @override
+  String get tutorialFocusTrackDesc =>
+      '動くドットを追跡し、微妙な変化を検出します。\n持続的注意力と警戒力を鍛えます。';
+
+  @override
+  String get tutorialFocusTrackStep1 => '複数のドットがランダムに動きます';
+
+  @override
+  String get tutorialFocusTrackStep2 => '1つのドットが一瞬、大きさか色を変えます';
+
+  @override
+  String get tutorialFocusTrackStep3 => '時間切れ前に変化したドットをタップしてください';
+
+  @override
+  String get tutorialFocusTrackTip => '各ドットを追いかけず、広い視野で周辺視を使って変化を検知しましょう。';
+
+  @override
+  String get gotIt => 'Got It';
+
+  @override
+  String get dailyTutorialDesc =>
+      'A new challenge every day! Complete the daily challenge to earn bonus rewards and keep your streak going.';
+
+  @override
+  String get dailyTutorialBenefit => 'Bonus rewards & streak progress';
+
+  @override
+  String get dailyTutorialRule1 =>
+      'Each day you get a random game mode and level to play';
+
+  @override
+  String get dailyTutorialRule2 =>
+      'Complete the challenge to earn bonus points and stars';
+
+  @override
+  String get dailyTutorialRule3 =>
+      'Daily challenges reset at midnight — don\'t miss them!';
+
+  @override
+  String get dailyTutorialTip =>
+      'Daily challenges are the best way to maintain your training consistency and streak!';
+}

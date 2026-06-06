@@ -1,0 +1,4 @@
+ALTER TABLE players DROP COLUMN IF EXISTS email;
+ALTER TABLE players DROP COLUMN IF EXISTS password_hash;
+ALTER TABLE players DROP COLUMN IF EXISTS display_name;
+ALTER TABLE players DROP COLUMN IF EXISTS created_at;

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze *)",
+      "Bash(echo \"EXIT=$?\")",
+      "Read(//tmp/**)",
+      "Bash(flutter build *)",
+      "Bash(dart analyze *)",
+      "Bash(pkill -9 -f \"flutter pub\")",
+      "Bash(pkill -9 -f \"dart pub\")",
+      "Bash(pkill -9 -f \"flutter_tools\")",
+      "Bash(xcrun simctl *)",
+      "Bash(npx skills *)",
+      "Bash(flutter test *)",
+      "Bash(dart test *)",
+      "Bash(open -a Simulator)",
+      "Bash(flutter run *)",
+      "Bash(flutter clean *)",
+      "Bash(flutter gen-l10n *)"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  }
+}
