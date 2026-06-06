@@ -7,6 +7,7 @@ class GameScreen extends StatelessWidget {
   final GameMode mode;
   final int level;
   final bool isDaily;
+  final bool isAssessment;
   final GameVariant variant;
 
   const GameScreen({
@@ -14,6 +15,7 @@ class GameScreen extends StatelessWidget {
     required this.mode,
     required this.level,
     this.isDaily = false,
+    this.isAssessment = false,
     this.variant = GameVariants.standard,
   });
 
@@ -25,6 +27,7 @@ class GameScreen extends StatelessWidget {
         mode: mode,
         level: level,
         isDaily: isDaily,
+        isAssessment: isAssessment,
         variant: variant,
       ),
     );

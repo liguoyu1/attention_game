@@ -2297,6 +2297,44 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily challenges are the best way to maintain your training consistency and streak!'**
   String get dailyTutorialTip;
+
+  // ─── Assessment strings ──────────────────────────────
+
+  /// In en: 'Stage {n}/{total}: {mode}'
+  String assessmentStageIntro(Object stage, Object total, Object mode);
+
+  /// In en: 'Assessment Complete!'
+  String get assessmentCompleted;
+
+  /// In en: 'Start Test'
+  String get assessmentStart;
+
+  /// In en: 'Quit assessment? Progress will be lost.'
+  String get assessmentConfirmQuit;
+
+  /// In en: 'Stars'
+  String get starsShort;
+
+  /// In en: 'Difficulty: {level}'
+  String difficultyLabel(Object level);
+
+  /// In en: 'Detail Breakdown'
+  String get detailBreakdown;
+
+  /// In en: 'Average'
+  String get averageLabel;
+
+  /// In en: 'Home'
+  String get returnString;
+
+  /// In en: 'Overall Ability'
+  String get assessmentOverallLabel;
+
+  /// In en: '↑ {n} pts better than last time'
+  String assessmentTrendBetter(Object diff);
+
+  /// In en: '↓ {n} pts vs last time'
+  String assessmentTrendWorse(Object diff);
 }
 
 class _AppLocalizationsDelegate

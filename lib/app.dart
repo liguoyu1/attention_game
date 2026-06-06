@@ -10,6 +10,7 @@ import 'screens/game_screen.dart';
 import 'screens/store_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/assessment_screen.dart';
+import 'screens/assessment_play_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/tournament_screen.dart';
 import 'screens/challenge_screen.dart';
@@ -68,9 +69,10 @@ final GoRouter appRouter = GoRouter(
         final level = int.tryParse(state.pathParameters['level'] ?? '1') ?? 1;
         final extra = state.extra is Map ? state.extra as Map : <String, dynamic>{};
         final isDaily = extra['isDaily'] as bool? ?? false;
+        final isAssessment = extra['isAssessment'] as bool? ?? false;
         final variantId = extra['variant'] as String? ?? 'standard';
         final variant = GameVariants.byId(variantId);
-        return GameScreen(mode: mode, level: level, isDaily: isDaily, variant: variant);
+        return GameScreen(mode: mode, level: level, isDaily: isDaily, isAssessment: isAssessment, variant: variant);
       },
     ),
     GoRoute(
@@ -115,6 +117,11 @@ final GoRouter appRouter = GoRouter(
       path: '/assessment',
       name: 'assessment',
       builder: (_, _) => const AssessmentScreen(),
+    ),
+    GoRoute(
+      path: '/assessment-play',
+      name: 'assessmentPlay',
+      builder: (_, _) => const AssessmentPlayScreen(),
     ),
     GoRoute(
       path: '/login',

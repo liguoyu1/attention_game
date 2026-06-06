@@ -16,7 +16,15 @@
       "Bash(open -a Simulator)",
       "Bash(flutter run *)",
       "Bash(flutter clean *)",
-      "Bash(flutter gen-l10n *)"
+      "Bash(flutter gen-l10n *)",
+      "Bash(ssh -T git@github.com)",
+      "Bash(gh repo *)",
+      "Bash(# Need a token. Let's use SSH to push to a repo that needs to exist first. *)",
+      "Read(//Users/guoyuli/.ssh/**)",
+      "Bash(npx --yes skills find codegraph)",
+      "Bash(npx --yes skills find repo-map)",
+      "Bash(git branch *)",
+      "Bash(git add *)"
     ],
     "additionalDirectories": [
       "/tmp"

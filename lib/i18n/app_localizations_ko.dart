@@ -1184,4 +1184,41 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get dailyTutorialTip =>
       'Daily challenges are the best way to maintain your training consistency and streak!';
+
+  @override
+  String assessmentStageIntro(Object stage, Object total, Object mode) =>
+      '$stage/$total 스테이지: $mode';
+
+  @override
+  String get assessmentCompleted => '능력 테스트 완료!';
+
+  @override
+  String get assessmentStart => '테스트 시작';
+
+  @override
+  String get assessmentConfirmQuit => '테스트를 종료할까요? 진행 상황이 사라집니다.';
+
+  @override
+  String get starsShort => '별점';
+
+  @override
+  String difficultyLabel(Object level) => '난이도: $level';
+
+  @override
+  String get detailBreakdown => '세부 내역';
+
+  @override
+  String get averageLabel => '평균';
+
+  @override
+  String get returnString => '홈';
+
+  @override
+  String get assessmentOverallLabel => '종합 능력';
+
+  @override
+  String assessmentTrendBetter(Object diff) => '↑ 지난번보다 $diff점 향상';
+
+  @override
+  String assessmentTrendWorse(Object diff) => '↓ 지난번보다 $diff점 하락';
 }

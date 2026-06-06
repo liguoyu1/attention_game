@@ -9,6 +9,7 @@ import '../core/audio_manager.dart';
 import '../models/game_mode.dart';
 import '../models/game_result.dart';
 import '../screens/result_screen.dart';
+import '../providers/assessment_provider.dart';
 import '../providers/history_provider.dart';
 import '../providers/daily_provider.dart';
 import '../providers/leaderboard_provider.dart';
@@ -31,6 +32,7 @@ class GameShell extends ConsumerStatefulWidget {
   final GameMode mode;
   final int level;
   final bool isDaily;
+  final bool isAssessment;
   final GameVariant variant;
 
   const GameShell({
@@ -38,6 +40,7 @@ class GameShell extends ConsumerStatefulWidget {
     required this.mode,
     required this.level,
     this.isDaily = false,
+    this.isAssessment = false,
     this.variant = GameVariants.standard,
   });
 
@@ -186,6 +189,29 @@ class _GameShellState extends ConsumerState<GameShell>
       final recent = ref.read(historyProvider);
       ref.read(cognitiveProfileProvider.notifier).recompute(recent);
     });
+
+    // Assessment mode: record stage result and return result to caller
+    if (widget.isAssessment) {
+      safe('assessment.recordStageResult', () {
+        ref.read(assessmentProvider.notifier).recordStageResult(
+          mode: result.mode,
+          gameLevel: result.level,
+          score: result.score,
+          accuracy: result.accuracy,
+          stars: result.stars,
+        );
+      });
+      safe('audio.levelComplete', () {
+        AudioManager.instance.playLevelComplete();
+      });
+      Future.delayed(const Duration(milliseconds: 400), () {
+        if (!mounted) return;
+        Navigator.of(context).pop(result);
+      });
+      return;
+    }
+
+    // Normal (non-assessment) flow
     safe('tournament.submitScore', () {
       ref.read(tournamentProvider.notifier).submitScore(
         score: result.score,
@@ -223,8 +249,6 @@ class _GameShellState extends ConsumerState<GameShell>
       AudioManager.instance.playLevelComplete();
     });
     safe('interstitial', _tryShowInterstitial);
-
-    // Persist game count
     safe('gameCount.persist', _persistGameCount);
 
     Future.delayed(const Duration(milliseconds: 400), () {

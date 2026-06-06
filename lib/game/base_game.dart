@@ -63,6 +63,10 @@ abstract class BaseGame {
   Size canvasSize = Size.zero;
   GameStrings strings = GameStrings.dummy();
 
+  /// Abstract difficulty 1-100 used by assessment tests.
+  /// Subclasses should re-derive internal parameters when this changes.
+  int difficulty = 50;
+
   void Function(GameResult result)? onGameOver;
 
   /// Inject localized game strings (called after widget build).
@@ -87,6 +91,14 @@ abstract class BaseGame {
     ),
   });
 
+  /// Apply new abstract difficulty 1-100. Subclasses should update
+  /// internal parameters (target count, speed, distractor count, etc.)
+  /// and reset the current run state. Called between bisection
+  /// rounds in the assessment test.
+  void setDifficulty(int d) {
+    difficulty = d.clamp(1, 100);
+  }
+
   void startGame();
   void update(double dt);
   void render(Canvas canvas);
@@ -96,6 +108,13 @@ abstract class BaseGame {
     if (!gameState.isRunning) return;
     gameState.isRunning = false;
     onGameOver?.call(buildResult());
+  }
+
+  /// Assessment hot-reload: apply difficulty without stopping the game.
+  /// Resets spawn state, score, and begins a new round seamlessly.
+  void continueDifficulty(int d) {
+    setDifficulty(d);
+    gameState.reset();
   }
 
   int calculateStars(int score, double accuracy, int maxPossible) {

@@ -62,13 +62,24 @@ class FocusTrackGame extends BaseGame {
     required super.level,
     super.variant,
   }) {
-    final idx = (level - 1).clamp(0, FocusTrackConfig.totalLevels - 1);
+    _applyLevel(level);
+  }
+
+  void _applyLevel(int lvl) {
+    final idx = (lvl - 1).clamp(0, FocusTrackConfig.totalLevels - 1);
     _totalDurationMs = FocusTrackConfig.durationMs[idx];
     _subtlety = FocusTrackConfig.subtlety[idx];
     _changeCount = FocusTrackConfig.changeCount[idx];
     _isiMinMs = FocusTrackConfig.isiMin[idx];
     _isiMaxMs = FocusTrackConfig.isiMax[idx];
     _falseAlarmCount = FocusTrackConfig.falseAlarmCount[idx];
+  }
+
+  @override
+  void setDifficulty(int d) {
+    super.setDifficulty(d);
+    final gameLevel = ((d - 1) ~/ 5 + 1).clamp(1, 20);
+    _applyLevel(gameLevel);
   }
 
   @override

@@ -1203,4 +1203,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dailyTutorialTip =>
       'Daily challenges are the best way to maintain your training consistency and streak!';
+
+  @override
+  String assessmentStageIntro(Object stage, Object total, Object mode) =>
+      'Stage $stage/$total: $mode';
+
+  @override
+  String get assessmentCompleted => 'Assessment Complete!';
+
+  @override
+  String get assessmentStart => 'Start Test';
+
+  @override
+  String get assessmentConfirmQuit =>
+      'Quit assessment? Progress will be lost.';
+
+  @override
+  String get starsShort => 'Stars';
+
+  @override
+  String difficultyLabel(Object level) => 'Difficulty: $level';
+
+  @override
+  String get detailBreakdown => 'Detail Breakdown';
+
+  @override
+  String get averageLabel => 'Average';
+
+  @override
+  String get returnString => 'Home';
+
+  @override
+  String get assessmentOverallLabel => 'Overall Ability';
+
+  @override
+  String assessmentTrendBetter(Object diff) =>
+      '↑ $diff pts better than last time';
+
+  @override
+  String assessmentTrendWorse(Object diff) =>
+      '↓ $diff pts vs last time';
 }

@@ -70,12 +70,23 @@ class DualNBackGame extends BaseGame {
     required super.level,
     super.variant,
   }) {
-    final idx = (level - 1).clamp(0, DualNBackConfig.totalLevels - 1);
+    _applyLevel(level);
+  }
+
+  void _applyLevel(int lvl) {
+    final idx = (lvl - 1).clamp(0, DualNBackConfig.totalLevels - 1);
     _nBack = DualNBackConfig.nBack[idx];
     _gridSize = DualNBackConfig.gridSize[idx];
     _totalTrials = DualNBackConfig.trialCount[idx];
     _displayTimeMs = DualNBackConfig.displayTimeMs[idx];
     _isiMs = DualNBackConfig.isiMs[idx];
+  }
+
+  @override
+  void setDifficulty(int d) {
+    super.setDifficulty(d);
+    final gameLevel = ((d - 1) ~/ 5 + 1).clamp(1, 20);
+    _applyLevel(gameLevel);
   }
 
   @override

@@ -1177,4 +1177,41 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get dailyTutorialTip =>
       'Daily challenges are the best way to maintain your training consistency and streak!';
+
+  @override
+  String assessmentStageIntro(Object stage, Object total, Object mode) =>
+      '第$stage/$total ステージ: $mode';
+
+  @override
+  String get assessmentCompleted => '能力テスト完了！';
+
+  @override
+  String get assessmentStart => 'テスト開始';
+
+  @override
+  String get assessmentConfirmQuit => 'テストを終了しますか？進捗は失われます。';
+
+  @override
+  String get starsShort => '星';
+
+  @override
+  String difficultyLabel(Object level) => '難易度: $level';
+
+  @override
+  String get detailBreakdown => '詳細内訳';
+
+  @override
+  String get averageLabel => '平均';
+
+  @override
+  String get returnString => 'ホーム';
+
+  @override
+  String get assessmentOverallLabel => '総合能力';
+
+  @override
+  String assessmentTrendBetter(Object diff) => '↑ 前回より$diffポイント向上';
+
+  @override
+  String assessmentTrendWorse(Object diff) => '↓ 前回より$diffポイント低下';
 }

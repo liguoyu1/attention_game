@@ -32,12 +32,29 @@ class QuickTapGame extends BaseGame {
     required super.level,
     super.variant,
   }) {
-    final idx = (level - 1).clamp(0, QuickTapConfig.totalLevels - 1);
+    _applyLevel(level);
+  }
+
+  /// Map game level 1-20 to internal config.
+  /// Called by both constructor and setDifficulty.
+  void _applyLevel(int lvl) {
+    final idx = (lvl - 1).clamp(0, QuickTapConfig.totalLevels - 1);
     _totalTargets = QuickTapConfig.targetCount[idx];
     _lifetimeMs = QuickTapConfig.lifetimeMs[idx];
     _targetSize = QuickTapConfig.targetSize[idx];
     _distractors = QuickTapConfig.distractorCount[idx];
     _intervalMs = QuickTapConfig.intervalMs[idx];
+  }
+
+  /// Apply new abstract difficulty 1-100. Maps to game level 1-20
+  /// and re-derives all internal parameters; the next spawned
+  /// target uses the new params. No game state is reset.
+  @override
+  void setDifficulty(int d) {
+    super.setDifficulty(d);
+    // 1-100 abstract → 1-20 game level (every 5 abstract = 1 game)
+    final gameLevel = ((d - 1) ~/ 5 + 1).clamp(1, 20);
+    _applyLevel(gameLevel);
   }
 
   @override

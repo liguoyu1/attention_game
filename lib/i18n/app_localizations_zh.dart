@@ -1157,4 +1157,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailyTutorialTip => '每日挑战是保持训练连贯性和打卡的最佳方式！';
+
+  @override
+  String assessmentStageIntro(Object stage, Object total, Object mode) =>
+      '第$stage/$total关：$mode';
+
+  @override
+  String get assessmentCompleted => '能力测试完成！';
+
+  @override
+  String get assessmentStart => '开始测试';
+
+  @override
+  String get assessmentConfirmQuit => '退出测试？当前进度将丢失。';
+
+  @override
+  String get starsShort => '星级';
+
+  @override
+  String difficultyLabel(Object level) => '难度：$level';
+
+  @override
+  String get detailBreakdown => '详细明细';
+
+  @override
+  String get averageLabel => '平均';
+
+  @override
+  String get returnString => '返回首页';
+
+  @override
+  String get assessmentOverallLabel => '综合能力';
+
+  @override
+  String assessmentTrendBetter(Object diff) => '↑ 比上次提升$diff分';
+
+  @override
+  String assessmentTrendWorse(Object diff) => '↓ 比上次下降$diff分';
 }

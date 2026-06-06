@@ -36,14 +36,23 @@ class ColorClashGame extends BaseGame {
     required super.level,
     super.variant,
   }) {
-    final idx = (level - 1).clamp(0, ColorClashConfig.totalLevels - 1);
+    _applyLevel(level);
+  }
+
+  void _applyLevel(int lvl) {
+    final idx = (lvl - 1).clamp(0, ColorClashConfig.totalLevels - 1);
     _colorCount = ColorClashConfig.colorCount[idx];
     _displayTimeMs = ColorClashConfig.displayTimeMs[idx];
     _totalTrials = ColorClashConfig.trialsPerLevel[idx];
-    _useNegativePriming = level >= ColorClashConfig.negativePrimingStartLevel;
-
-    // Pick the first N colors by index
+    _useNegativePriming = lvl >= ColorClashConfig.negativePrimingStartLevel;
     _availableIndices = List.generate(_colorCount, (i) => i);
+  }
+
+  @override
+  void setDifficulty(int d) {
+    super.setDifficulty(d);
+    final gameLevel = ((d - 1) ~/ 5 + 1).clamp(1, 20);
+    _applyLevel(gameLevel);
   }
 
   @override
