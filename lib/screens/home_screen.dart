@@ -27,6 +27,7 @@ class HomeScreen extends ConsumerWidget {
     final streak = ref.watch(streakProvider);
     final profile = ref.watch(cognitiveProfileProvider);
     final daily = ref.watch(dailyProvider);
+    final sub = ref.watch(subscriptionProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -39,6 +40,10 @@ class HomeScreen extends ConsumerWidget {
               // ── Header ──
               _HomeHeader(),
               const SizedBox(height: 16),
+              // ── 会员过期提醒（付费订阅剩余 ≤3 天时展示）──
+              if (sub.showExpiryWarning)
+                _ExpiryWarningBanner(daysRemaining: sub.daysUntilExpiry),
+              if (sub.showExpiryWarning) const SizedBox(height: 12),
               // ── 脑年龄卡片 ──
               const _BrainAgeCard(),
               const SizedBox(height: 12),
@@ -497,6 +502,105 @@ class _DividerDot extends StatelessWidget {
 // ─── 里程碑数据 ─────────────────────────────────────────────────
 // Milestones are now configured on the server side (via
 // subscriptionProvider.milestones). No more hardcoded values.
+
+// ─── 会员过期提醒横幅 ────────────────────────────────────────────
+
+/// Banner shown on home screen when a paid subscription has ≤3 days
+/// remaining. Tapping it navigates to the Pro/payment screen. The
+/// user can dismiss it for the current session; it reappears on the
+/// next app launch.
+class _ExpiryWarningBanner extends ConsumerStatefulWidget {
+  final int daysRemaining;
+  const _ExpiryWarningBanner({required this.daysRemaining});
+
+  @override
+  ConsumerState<_ExpiryWarningBanner> createState() => _ExpiryWarningBannerState();
+}
+
+class _ExpiryWarningBannerState extends ConsumerState<_ExpiryWarningBanner> {
+  bool _dismissed = false;
+
+  String get _message {
+    final d = widget.daysRemaining;
+    if (d <= 1) return '⚠️ 你的 Pro 会员即将在明天到期，续费以继续享受全部功能';
+    return '⚠️ 你的 Pro 会员还有 $d 天到期，续费以继续享受全部功能';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_dismissed) return const SizedBox.shrink();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFEF3C7), Color(0xFFFDE68A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF59E0B).withAlpha(80)),
+      ),
+      child: Row(
+        children: [
+          // Icon
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF59E0B).withAlpha(30),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Center(
+              child: Text('⏰', style: TextStyle(fontSize: 18)),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Message + CTA
+          Expanded(
+            child: GestureDetector(
+              onTap: () => context.push('/pro'),
+              child: RichText(
+                text: TextSpan(
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF92400E),
+                  ),
+                  children: [
+                    TextSpan(text: _message),
+                    const TextSpan(
+                      text: ' 立即续费 →',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // Dismiss button
+          GestureDetector(
+            onTap: () => setState(() => _dismissed = true),
+            child: Container(
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF59E0B).withAlpha(30),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Icon(
+                Icons.close,
+                size: 14,
+                color: Color(0xFF92400E),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 // ─── 打卡庆祝弹窗 ───────────────────────────────────────────────
 

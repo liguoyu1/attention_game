@@ -26,11 +26,12 @@ type milestone struct {
 }
 
 type subscriptionStatusResponse struct {
-	IsPro      bool        `json:"isPro"`
-	Expiry     *string     `json:"expiry,omitempty"`
-	PriceLabel string      `json:"priceLabel,omitempty"`
-	Price      int         `json:"price,omitempty"`
-	Milestones []milestone `json:"milestones,omitempty"`
+	IsPro           bool        `json:"isPro"`
+	Expiry          *string     `json:"expiry,omitempty"`
+	DaysUntilExpiry int         `json:"daysUntilExpiry,omitempty"`
+	PriceLabel      string      `json:"priceLabel,omitempty"`
+	Price           int         `json:"price,omitempty"`
+	Milestones      []milestone `json:"milestones,omitempty"`
 }
 
 type stripeCheckoutRequest struct{}
@@ -72,6 +73,15 @@ func (h *Handler) HandleSubscriptionStatus(w http.ResponseWriter, r *http.Reques
 		resp.IsPro = true
 		expiry := sub.CurrentPeriodEnd.Format(time.RFC3339)
 		resp.Expiry = &expiry
+		// Calculate remaining days (calendar-day based, midnight boundary).
+		now := time.Now()
+		endDay := time.Date(sub.CurrentPeriodEnd.Year(), sub.CurrentPeriodEnd.Month(), sub.CurrentPeriodEnd.Day(), 0, 0, 0, 0, time.UTC)
+		today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+		remaining := int(endDay.Sub(today).Hours() / 24)
+		if remaining < 0 {
+			remaining = 0
+		}
+		resp.DaysUntilExpiry = remaining
 	}
 
 	h.respondJSON(w, http.StatusOK, resp)

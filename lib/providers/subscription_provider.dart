@@ -57,6 +57,12 @@ class SubscriptionState {
   /// [isPro] for the user-facing combined value.
   final bool backendIsPro;
   final DateTime? expiry;
+
+  /// Days until the paid subscription expires (0 = expired or not
+  /// subscribed). Computed by the server using calendar-day math.
+  /// When this is 1-3, the client shows an in-app renewal reminder.
+  final int daysUntilExpiry;
+
   final bool loading;
   final String? error;
 
@@ -77,6 +83,7 @@ class SubscriptionState {
   const SubscriptionState({
     this.backendIsPro = false,
     this.expiry,
+    this.daysUntilExpiry = 0,
     this.loading = false,
     this.error,
     this.trialStartedAt,
@@ -89,6 +96,11 @@ class SubscriptionState {
   /// User-facing Pro flag. True if the user has an active paid
   /// subscription OR is inside the 3-day free trial window.
   bool get isPro => backendIsPro || _isInTrial();
+
+  /// True when the paid subscription is about to expire (1-3 days
+  /// remaining) — the client should show a renewal reminder.
+  /// Only applies to real paid subs, not the free trial.
+  bool get showExpiryWarning => backendIsPro && !_isInTrial() && daysUntilExpiry >= 1 && daysUntilExpiry <= 3;
 
   /// Remaining days in the trial (0 when expired or not started).
   /// Uses calendar-day arithmetic so the trial expires at midnight
@@ -138,6 +150,7 @@ class SubscriptionNotifier extends Notifier<SubscriptionState> {
       if (data['expiry'] != null) {
         expiry = DateTime.tryParse(data['expiry'] as String);
       }
+      final daysUntilExpiry = data['daysUntilExpiry'] as int? ?? 0;
       final priceLabel = data['priceLabel'] as String? ?? '';
       final price = data['price'] as int? ?? 0;
 
@@ -155,6 +168,7 @@ class SubscriptionNotifier extends Notifier<SubscriptionState> {
       state = SubscriptionState(
         backendIsPro: backendIsPro,
         expiry: expiry,
+        daysUntilExpiry: daysUntilExpiry,
         priceLabel: priceLabel,
         price: price,
         milestones: milestones,
@@ -205,6 +219,7 @@ extension on SubscriptionState {
   SubscriptionState copyWith({
     bool? backendIsPro,
     DateTime? expiry,
+    int? daysUntilExpiry,
     bool? loading,
     String? error,
     DateTime? trialStartedAt,
@@ -216,6 +231,7 @@ extension on SubscriptionState {
       SubscriptionState(
         backendIsPro: backendIsPro ?? this.backendIsPro,
         expiry: expiry ?? this.expiry,
+        daysUntilExpiry: daysUntilExpiry ?? this.daysUntilExpiry,
         loading: loading ?? this.loading,
         error: error,
         trialStartedAt: trialStartedAt ?? this.trialStartedAt,
