@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"strconv"
+	"strings"
 	"time"
 
 	"attention-game-api/internal/db"
@@ -15,9 +17,20 @@ import (
 	"github.com/stripe/stripe-go/v79/webhook"
 )
 
+type milestone struct {
+	Days     int    `json:"days"`
+	Emoji    string `json:"emoji"`
+	Title    string `json:"title"`
+	Subtitle string `json:"subtitle"`
+	Color    string `json:"color"`
+}
+
 type subscriptionStatusResponse struct {
-	IsPro  bool    `json:"isPro"`
-	Expiry *string `json:"expiry,omitempty"`
+	IsPro      bool        `json:"isPro"`
+	Expiry     *string     `json:"expiry,omitempty"`
+	PriceLabel string      `json:"priceLabel,omitempty"`
+	Price      int         `json:"price,omitempty"`
+	Milestones []milestone `json:"milestones,omitempty"`
 }
 
 type stripeCheckoutRequest struct{}
@@ -45,7 +58,16 @@ func (h *Handler) HandleSubscriptionStatus(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	resp := subscriptionStatusResponse{IsPro: false}
+	resp := subscriptionStatusResponse{
+		IsPro:      false,
+		PriceLabel: os.Getenv("SUBSCRIPTION_PRICE_LABEL"),
+		Milestones: parseMilestonesFromEnv(),
+	}
+	if priceStr := os.Getenv("SUBSCRIPTION_PRICE"); priceStr != "" {
+		if p, err := strconv.Atoi(priceStr); err == nil {
+			resp.Price = p
+		}
+	}
 	if sub != nil {
 		resp.IsPro = true
 		expiry := sub.CurrentPeriodEnd.Format(time.RFC3339)
@@ -53,6 +75,52 @@ func (h *Handler) HandleSubscriptionStatus(w http.ResponseWriter, r *http.Reques
 	}
 
 	h.respondJSON(w, http.StatusOK, resp)
+}
+
+// parseMilestonesFromEnv reads MILESTONES env var in the format:
+// "days:emoji:title:subtitle:color|days:emoji:title:subtitle:color|..."
+// Color is in hex format like "#10B981".
+func parseMilestonesFromEnv() []milestone {
+	raw := os.Getenv("MILESTONES")
+	if raw == "" {
+		return defaultMilestones()
+	}
+	parts := strings.Split(raw, "|")
+	var result []milestone
+	for _, part := range parts {
+		fields := strings.SplitN(part, ":", 5)
+		if len(fields) < 5 {
+			continue
+		}
+		days, err := strconv.Atoi(fields[0])
+		if err != nil {
+			continue
+		}
+		result = append(result, milestone{
+			Days:     days,
+			Emoji:    fields[1],
+			Title:    fields[2],
+			Subtitle: fields[3],
+			Color:    fields[4],
+		})
+	}
+	if len(result) == 0 {
+		return defaultMilestones()
+	}
+	return result
+}
+
+func defaultMilestones() []milestone {
+	return []milestone{
+		{Days: 3, Emoji: "🌱", Title: "初露锋芒", Subtitle: "已连续 3 天训练，习惯正在养成！", Color: "#10B981"},
+		{Days: 7, Emoji: "🔥", Title: "一周达人", Subtitle: "坚持一周了，你的大脑正在变强！", Color: "#F59E0B"},
+		{Days: 14, Emoji: "⚡", Title: "两周战士", Subtitle: "连续两周！自律让你与众不同", Color: "#8B5CF6"},
+		{Days: 30, Emoji: "🏆", Title: "月度冠军", Subtitle: "整整一个月！你已经超越 90% 的人", Color: "#EF4444"},
+		{Days: 60, Emoji: "💎", Title: "钻石毅力", Subtitle: "两个月不间断，钢铁般的意志力", Color: "#3B82F6"},
+		{Days: 100, Emoji: "👑", Title: "百天王者", Subtitle: "100 天！这是传奇级别的坚持", Color: "#D97706"},
+		{Days: 200, Emoji: "🌟", Title: "璀璨星辰", Subtitle: "200 天如一日，你已经不是普通人了", Color: "#6366F1"},
+		{Days: 365, Emoji: "🎯", Title: "年度传说", Subtitle: "一整年！你的名字将被永远铭记", Color: "#059669"},
+	}
 }
 
 // HandleStripeCreateCheckout creates a Stripe Checkout Session for subscription.

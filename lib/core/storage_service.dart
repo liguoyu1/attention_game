@@ -215,11 +215,15 @@ class StorageService {
 
   /// True when the trial is active at [now]. Caller passes `now` so
   /// tests can pin a deterministic time.
+  /// Uses calendar-day arithmetic so the trial expires at midnight
+  /// of the 3rd day regardless of what time it was started.
   bool isTrialActive([DateTime? now]) {
     final start = loadTrialStart();
     if (start == null) return false;
     final n = now ?? DateTime.now();
-    return n.difference(start).inDays < _kTrialDays;
+    final startDay = DateTime(start.year, start.month, start.day);
+    final today = DateTime(n.year, n.month, n.day);
+    return today.difference(startDay).inDays < _kTrialDays;
   }
 
   int get trialDaysTotal => _kTrialDays;
@@ -231,7 +235,9 @@ class StorageService {
     final start = loadTrialStart();
     if (start == null) return 0;
     final n = now ?? DateTime.now();
-    final elapsed = n.difference(start).inDays;
+    final startDay = DateTime(start.year, start.month, start.day);
+    final today = DateTime(n.year, n.month, n.day);
+    final elapsed = today.difference(startDay).inDays;
     final remaining = _kTrialDays - elapsed;
     return remaining > 0 ? remaining : 0;
   }

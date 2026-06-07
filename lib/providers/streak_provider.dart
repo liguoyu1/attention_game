@@ -124,6 +124,24 @@ class StreakNotifier extends Notifier<StreakData> {
     await box.put('streak', fresh);
     state = fresh;
   }
+
+  /// Debug: set streak to simulate N days of continuous check-in.
+  /// Sets currentStreak=N, longestStreak=max(N, current), and back-dates
+  /// lastLoginDate so the next manual checkIn will be N+1.
+  Future<void> debugSetStreak(int days) async {
+    final now = DateTime.now();
+    final box = Hive.box<StreakData>('streak');
+    final fresh = StreakData(
+      currentStreak: days,
+      longestStreak: days > state.longestStreak ? days : state.longestStreak,
+      frozenDays: state.frozenDays,
+      // Back-date so next checkIn today won't auto-trigger
+      lastLoginDate: DateTime(now.year, now.month, now.day)
+          .subtract(Duration(days: 1)),
+    );
+    await box.put('streak', fresh);
+    state = fresh;
+  }
 }
 
 final streakProvider = NotifierProvider<StreakNotifier, StreakData>(

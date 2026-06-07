@@ -95,16 +95,19 @@ class _HomeHeader extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: Text(
-            AppLocalizations.of(context)!.homeTitle,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: AppColors.text,
-              letterSpacing: -0.3,
+          child: GestureDetector(
+            onLongPress: () => _showDebugPanel(context),
+            child: Text(
+              AppLocalizations.of(context)!.homeTitle,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: AppColors.text,
+                letterSpacing: -0.3,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ),
         _HeaderIconButton(
@@ -128,27 +131,52 @@ class _HomeHeader extends ConsumerWidget {
   }
 
   void _showStreakCheckIn(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context)!;
     final info = ref.read(streakInfoProvider);
     if (info.checkedInToday) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l.completedToday),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      // 已打卡 → 展示汇总
+      showModalBottomSheet(
+        context: context,
+        backgroundColor: AppColors.background,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        builder: (_) => _StreakSummarySheet(
+          streakDays: info.currentStreak,
+          longestStreak: info.longestStreak,
+          checkedWeekdays: info.checkedWeekdays,
         ),
       );
       return;
     }
+    // 执行打卡
     ref.read(streakProvider.notifier).checkIn();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l.checkInSuccess),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    // 刷新后的数据
+    final updatedInfo = ref.read(streakInfoProvider);
+    final milestones = ref.read(subscriptionProvider).milestones;
+    final milestone = MilestoneData.hit(updatedInfo.currentStreak, milestones);
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.background,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
+      builder: (_) => _CheckInCelebrationSheet(
+        streakDays: updatedInfo.currentStreak,
+        longestStreak: updatedInfo.longestStreak,
+        milestone: milestone,
+      ),
+    );
+  }
+
+  void _showDebugPanel(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.background,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => const _DebugStreakPanel(),
     );
   }
 }
@@ -460,6 +488,489 @@ class _DividerDot extends StatelessWidget {
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
+        ),
+      ),
+    );
+  }
+}
+
+// ─── 里程碑数据 ─────────────────────────────────────────────────
+// Milestones are now configured on the server side (via
+// subscriptionProvider.milestones). No more hardcoded values.
+
+// ─── 打卡庆祝弹窗 ───────────────────────────────────────────────
+
+class _CheckInCelebrationSheet extends StatefulWidget {
+  final int streakDays;
+  final int longestStreak;
+  final MilestoneData? milestone;
+
+  const _CheckInCelebrationSheet({
+    required this.streakDays,
+    required this.longestStreak,
+    this.milestone,
+  });
+
+  @override
+  State<_CheckInCelebrationSheet> createState() => _CheckInCelebrationSheetState();
+}
+
+class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _anim;
+  late Animation<double> _scale;
+  late Animation<double> _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    _anim = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+    _scale = Tween<double>(begin: 0.5, end: 1.0).animate(
+      CurvedAnimation(parent: _anim, curve: Curves.elasticOut),
+    );
+    _fade = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _anim, curve: const Interval(0.0, 0.3, curve: Curves.easeOut)),
+    );
+    _anim.forward();
+  }
+
+  @override
+  void dispose() {
+    _anim.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final m = widget.milestone;
+    final hasMilestone = m != null;
+    final milestoneColor = m != null ? Color(m.color) : Colors.transparent;
+
+    return AnimatedBuilder(
+      animation: _anim,
+      builder: (context, child) => FadeTransition(
+        opacity: _fade,
+        child: ScaleTransition(
+          scale: _scale,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 拖拽条
+                Container(
+                  width: 40, height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                // 火焰图标 + 天数
+                Container(
+                  width: 80, height: 80,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFFF6B35).withAlpha(80),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        hasMilestone ? m.emoji : '🔥',
+                        style: TextStyle(fontSize: hasMilestone ? 28 : 32),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${widget.streakDays}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          height: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // 标题
+                Text(
+                  hasMilestone ? '🎉 里程碑达成！' : '打卡成功！',
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.text,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  hasMilestone
+                      ? '连续 ${widget.streakDays} 天训练'
+                      : '已连续训练 ${widget.streakDays} 天',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                if (hasMilestone) ...[
+                  const SizedBox(height: 16),
+                  // 里程碑卡片
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [milestoneColor.withAlpha(30), milestoneColor.withAlpha(10)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: milestoneColor.withAlpha(60)),
+                    ),
+                    child: Row(
+                      children: [
+                        Text(m.emoji, style: const TextStyle(fontSize: 36)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                m.title,
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                  color: milestoneColor,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                m.subtitle,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                // 最长记录
+                if (widget.longestStreak > widget.streakDays) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    '🏅 历史最长记录：${widget.longestStreak} 天',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 24),
+                // 关闭按钮
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF6B35),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      elevation: 0,
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text(
+                      '继续训练',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── 已打卡汇总弹窗 ─────────────────────────────────────────────
+
+class _StreakSummarySheet extends StatelessWidget {
+  final int streakDays;
+  final int longestStreak;
+  final Set<int> checkedWeekdays;
+
+  const _StreakSummarySheet({
+    required this.streakDays,
+    required this.longestStreak,
+    required this.checkedWeekdays,
+  });
+
+  static const _weekdayLabels = ['一', '二', '三', '四', '五', '六', '日'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40, height: 4,
+            decoration: BoxDecoration(
+              color: AppColors.border,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 24),
+          // 已打卡图标
+          Container(
+            width: 72, height: 72,
+            decoration: BoxDecoration(
+              color: const Color(0xFF10B981).withAlpha(20),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Icon(Icons.check_circle_rounded, size: 40, color: Color(0xFF10B981)),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            '今日已打卡 ✅',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: AppColors.text,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '已连续 $streakDays 天训练',
+            style: const TextStyle(
+              fontSize: 15,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 20),
+          // 本周打卡状态
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '本周打卡',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: List.generate(7, (i) {
+                    final checked = checkedWeekdays.contains(i);
+                    return Column(
+                      children: [
+                        Container(
+                          width: 36, height: 36,
+                          decoration: BoxDecoration(
+                            color: checked
+                                ? const Color(0xFF10B981).withAlpha(20)
+                                : AppColors.border.withAlpha(60),
+                            borderRadius: BorderRadius.circular(10),
+                            border: checked
+                                ? Border.all(color: const Color(0xFF10B981).withAlpha(80))
+                                : null,
+                          ),
+                          child: Center(
+                            child: checked
+                                ? const Icon(Icons.check, size: 18, color: Color(0xFF10B981))
+                                : Text(
+                                    _weekdayLabels[i],
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          // 最长记录
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.emoji_events_rounded, size: 18, color: Color(0xFFF59E0B)),
+              const SizedBox(width: 6),
+              Text(
+                '历史最长：$longestStreak 天',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFF6B35),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                elevation: 0,
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text(
+                '好的',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── 调试面板：快速切换打卡天数 ─────────────────────────────────
+
+class _DebugStreakPanel extends StatelessWidget {
+  const _DebugStreakPanel();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40, height: 4,
+            decoration: BoxDecoration(
+              color: AppColors.border,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              const Icon(Icons.bug_report_rounded, size: 20, color: AppColors.warning),
+              const SizedBox(width: 8),
+              const Text(
+                '调试：设置打卡天数',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.text,
+                ),
+              ),
+              const Spacer(),
+              GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: Container(
+                  width: 28, height: 28,
+                  decoration: BoxDecoration(
+                    color: AppColors.border.withAlpha(100),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(Icons.close, size: 16, color: AppColors.textSecondary),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final days in [0, 1, 2, 3, 6, 7, 13, 14, 29, 30, 59, 60, 99, 100, 199, 200, 364, 365])
+                _DebugDayChip(days: days),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
+  }
+}
+
+class _DebugDayChip extends ConsumerWidget {
+  final int days;
+  const _DebugDayChip({required this.days});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentStreak = ref.watch(streakProvider).currentStreak;
+    final isActive = currentStreak == days;
+
+    return GestureDetector(
+      onTap: () {
+        ref.read(streakProvider.notifier).debugSetStreak(days);
+        Navigator.of(context).pop();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('已设置打卡天数为 $days 天'),
+            duration: const Duration(seconds: 1),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: isActive ? const Color(0xFFFF6B35).withAlpha(20) : AppColors.surface,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: isActive ? const Color(0xFFFF6B35) : AppColors.border,
+          ),
+        ),
+        child: Text(
+          days == 0 ? '清零' : '$days 天',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: isActive ? const Color(0xFFFF6B35) : AppColors.text,
+          ),
         ),
       ),
     );

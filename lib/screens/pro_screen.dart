@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/subscription_provider.dart';
-import '../services/pricing_config.dart';
 import '../i18n/app_localizations.dart';
 
 class ProScreen extends ConsumerWidget {
@@ -46,7 +45,7 @@ class ProScreen extends ConsumerWidget {
                       fontSize: 22,
                       fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
-              Text('${PricingConfig.getMonthlyPriceLabel()} · ${l10n.cancelAnytime}',
+              Text('${state.priceLabel} · ${l10n.cancelAnytime}',
                   style:
                       TextStyle(color: Colors.white.withAlpha(200), fontSize: 14)),
             ]),
@@ -107,7 +106,7 @@ class ProScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Text(l10n.autoRenew(PricingConfig.getMonthlyPriceLabel()),
+            Text(l10n.autoRenew(state.priceLabel),
                 style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                 textAlign: TextAlign.center),
           ],
