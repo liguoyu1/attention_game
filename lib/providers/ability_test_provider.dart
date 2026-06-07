@@ -69,9 +69,33 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     return _loadSession(today);
   }
 
+  /// Result of attempting to start a session.
+  enum StartSessionResult {
+    /// Session started successfully.
+    ok,
+    /// Non-Pro user has already completed a test today.
+    dailyLimitReached,
+    /// A session is already in progress today.
+    alreadyInProgress,
+  }
+
   /// Start a new ability test session with random mode order.
-  bool startSession() {
+  ///
+  /// [isPro] — whether the user has an active Pro subscription or trial.
+  /// Non-Pro users are limited to 1 completed test per day.
+  StartSessionResult startSession({required bool isPro}) {
     final today = _dateKey(DateTime.now());
+
+    // Non-Pro: check if already completed today
+    if (!isPro && hasCompletedToday) {
+      return StartSessionResult.dailyLimitReached;
+    }
+
+    // Check if there's already an active (in-progress) session today
+    final existing = _loadSession(today);
+    if (existing != null && !existing.completed) {
+      return StartSessionResult.alreadyInProgress;
+    }
 
     // Shuffle 5 modes
     final modes = List<GameMode>.from(GameMode.values);
@@ -83,7 +107,7 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
       currentModeIndex: 0,
     );
     _persist(session);
-    return true;
+    return StartSessionResult.ok;
   }
 
   /// Record the result of the current mode and advance to next.

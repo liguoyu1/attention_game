@@ -14,6 +14,7 @@ import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../models/game_result.dart';
 import '../providers/ability_test_provider.dart';
+import '../providers/subscription_provider.dart';
 
 enum _TestStage { intro, playing, roundResult, finalResult }
 
@@ -55,9 +56,23 @@ class _AbilityTestPlayScreenState
   }
 
   void _startTest() {
-    final ok = ref.read(abilityTestProvider.notifier).startSession();
-    if (!ok) return;
-    _startNextRound();
+    final isPro = ref.read(subscriptionProvider).isPro;
+    final result =
+        ref.read(abilityTestProvider.notifier).startSession(isPro: isPro);
+
+    switch (result) {
+      case StartSessionResult.ok:
+        _startNextRound();
+      case StartSessionResult.dailyLimitReached:
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('今日免费测试次数已用完，升级 Pro 即可无限测试')),
+          );
+        }
+      case StartSessionResult.alreadyInProgress:
+        // Resume existing session
+        _startNextRound();
+    }
   }
 
   void _startNextRound() {
