@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../providers/subscription_provider.dart';
 import '../i18n/app_localizations.dart';
 
 /// Ability-check landing screen. Eventually this becomes a 5-minute
@@ -7,12 +9,14 @@ import '../i18n/app_localizations.dart';
 /// profile. For now it's a placeholder that confirms the entry
 /// point exists, explains the value, and routes the player into a
 /// 30-second single-game sample.
-class AssessmentScreen extends StatelessWidget {
+class AssessmentScreen extends ConsumerWidget {
   const AssessmentScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final isPro = ref.watch(subscriptionProvider).isPro;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -69,13 +73,15 @@ class AssessmentScreen extends StatelessWidget {
               width: double.infinity,
               height: 50,
               child: FilledButton(
-                onPressed: () => context.goNamed(
-                  'game',
-                  pathParameters: {
-                    'mode': 'quickTap',
-                    'level': '1',
-                  },
-                ),
+                onPressed: isPro
+                    ? () => context.goNamed(
+                          'game',
+                          pathParameters: {
+                            'mode': 'quickTap',
+                            'level': '1',
+                          },
+                        )
+                    : () => context.push('/pro'),
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF6C63FF),
                   shape: RoundedRectangleBorder(
@@ -83,7 +89,7 @@ class AssessmentScreen extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  l.abilityAssessmentCta,
+                  isPro ? l.abilityAssessmentCta : l.upgradeNow,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

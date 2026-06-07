@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../providers/tournament_provider.dart';
+import '../providers/subscription_provider.dart';
 import '../models/tournament.dart';
+import '../widgets/pro_gate.dart';
 import '../i18n/app_localizations.dart';
 
 class TournamentScreen extends ConsumerWidget {
@@ -13,6 +16,7 @@ class TournamentScreen extends ConsumerWidget {
     final tournament = state.tournament;
     final my = state.myEntry;
     final l10n = AppLocalizations.of(context)!;
+    final isPro = ref.watch(subscriptionProvider).isPro;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -22,7 +26,9 @@ class TournamentScreen extends ConsumerWidget {
         elevation: 0,
         foregroundColor: const Color(0xFF1E293B),
       ),
-      body: state.loading
+      body: !isPro
+          ? _buildProGatePlaceholder(l10n)
+          : state.loading
           ? const Center(child: CircularProgressIndicator())
           : state.error != null
               ? Center(
@@ -59,6 +65,16 @@ class TournamentScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+    );
+  }
+
+  Widget _buildProGatePlaceholder(AppLocalizations l10n) {
+    return Center(
+      child: ProGate(
+        feature: l10n.weeklyTournament,
+        height: 300,
+        child: const SizedBox.shrink(),
+      ),
     );
   }
 

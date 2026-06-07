@@ -8,9 +8,11 @@ import '../providers/achievement_provider.dart';
 import '../providers/cognitive_provider.dart';
 import '../providers/progress_provider.dart';
 import '../providers/streak_provider.dart';
+import '../providers/subscription_provider.dart';
 import '../services/cognitive_age.dart';
 import '../widgets/star_rating.dart';
 import '../widgets/gradient_button.dart';
+import '../widgets/pro_gate.dart';
 import '../i18n/app_localizations.dart';
 
 class ResultScreen extends ConsumerStatefulWidget {
@@ -150,7 +152,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
               const SizedBox(height: 12),
 
               // ─── 大脑年龄变化 ───
-              Consumer(builder: (context, ref, _) {
+              ProGate(
+                feature: AppLocalizations.of(context)!.brainAge,
+                height: 72,
+                child: Consumer(builder: (context, ref, _) {
                 final profile = ref.watch(cognitiveProfileProvider);
                 final age = CognitiveAgeService.computeAge(profile);
                 final prevAge = profile.weeklyHistory.isNotEmpty

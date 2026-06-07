@@ -6,6 +6,7 @@ import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../providers/progress_provider.dart';
 import '../providers/iap_provider.dart';
+import '../providers/subscription_provider.dart';
 import '../widgets/level_card.dart';
 
 class LevelSelectScreen extends ConsumerWidget {
@@ -17,6 +18,7 @@ class LevelSelectScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final isPurchased = ref.watch(iapProvider);
+    final isPro = ref.watch(subscriptionProvider).isPro;
     final recommended = progress.adaptiveLevels[mode.name]?.recommendedLevel ?? -1;
 
     return Scaffold(
@@ -95,7 +97,8 @@ class LevelSelectScreen extends ConsumerWidget {
                   final canPlay = progress.isLevelUnlocked(mode, level) &&
                       (mode.isFree ||
                           level <= mode.freeLevelCount ||
-                          isPurchased);
+                          isPurchased ||
+                          isPro);
                   if (level == recommended) {
                     return Stack(
                       children: [
