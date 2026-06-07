@@ -11,6 +11,8 @@ import 'screens/store_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/assessment_screen.dart';
 import 'screens/assessment_play_screen.dart';
+import 'screens/ability_test_play_screen.dart';
+import 'screens/ability_test_result_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/tournament_screen.dart';
 import 'screens/challenge_screen.dart';
@@ -122,6 +124,16 @@ final GoRouter appRouter = GoRouter(
       path: '/assessment-play',
       name: 'assessmentPlay',
       builder: (_, _) => const AssessmentPlayScreen(),
+    ),
+    GoRoute(
+      path: '/ability-test',
+      name: 'abilityTest',
+      builder: (_, _) => const AbilityTestPlayScreen(),
+    ),
+    GoRoute(
+      path: '/ability-test-result',
+      name: 'abilityTestResult',
+      builder: (_, _) => const AbilityTestResultScreen(),
     ),
     GoRoute(
       path: '/login',

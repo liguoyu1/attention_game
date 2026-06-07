@@ -6,13 +6,127 @@ import '../i18n/app_localizations.dart';
 import '../providers/daily_provider.dart';
 
 class DailyCard extends ConsumerWidget {
-  const DailyCard({super.key});
+  final bool compact;
+  const DailyCard({super.key, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final challenge = ref.watch(dailyProvider);
     final storage = StorageService.instance;
+
+    final bgColors = challenge.completed
+        ? [const Color(0xFF10B981).withAlpha(18), const Color(0xFF059669).withAlpha(10)]
+        : [const Color(0xFF1E293B), const Color(0xFF334155)];
+    final shadowColor = (challenge.completed
+            ? const Color(0xFF10B981)
+            : const Color(0xFF1E293B))
+        .withAlpha(40);
+
+    if (compact) {
+      return GestureDetector(
+        onTap: challenge.completed
+            ? null
+            : () {
+                if (storage.hasSeenDailyTutorial()) {
+                  _startDailyChallenge(context, challenge);
+                } else {
+                  storage.markDailyTutorialSeen();
+                  context.push('/tutorial/daily');
+                }
+              },
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: bgColors,
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: shadowColor,
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: challenge.completed
+                      ? const Color(0xFF10B981).withAlpha(35)
+                      : Colors.white.withAlpha(20),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  challenge.completed
+                      ? Icons.emoji_events_rounded
+                      : Icons.auto_awesome_rounded,
+                  color: challenge.completed
+                      ? const Color(0xFF10B981)
+                      : const Color(0xFFF59E0B),
+                  size: 22,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                l.dailyChallenge,
+                style: TextStyle(
+                  color: Colors.white.withAlpha(230),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              if (challenge.completed)
+                Text(
+                  '${challenge.score}分 · ${challenge.stars ?? 0}/3⭐',
+                  style: TextStyle(
+                    color: Colors.white.withAlpha(180),
+                    fontSize: 11,
+                  ),
+                )
+              else
+                Text(
+                  '${challenge.mode.displayName} Lv.${challenge.level}',
+                  style: TextStyle(
+                    color: Colors.white.withAlpha(180),
+                    fontSize: 11,
+                  ),
+                ),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                decoration: BoxDecoration(
+                  color: challenge.completed
+                      ? const Color(0xFF10B981).withAlpha(35)
+                      : const Color(0xFFF59E0B).withAlpha(30),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Center(
+                  child: Text(
+                    challenge.completed ? l.completed : l.dailyNew,
+                    style: TextStyle(
+                      color: challenge.completed
+                          ? const Color(0xFF10B981)
+                          : const Color(0xFFF59E0B),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return GestureDetector(
       onTap: challenge.completed
@@ -29,19 +143,14 @@ class DailyCard extends ConsumerWidget {
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: challenge.completed
-                ? [const Color(0xFF10B981).withAlpha(18), const Color(0xFF059669).withAlpha(10)]
-                : [const Color(0xFF1E293B), const Color(0xFF334155)],
+            colors: bgColors,
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: (challenge.completed
-                      ? const Color(0xFF10B981)
-                      : const Color(0xFF1E293B))
-                  .withAlpha(40),
+              color: shadowColor,
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -49,7 +158,6 @@ class DailyCard extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            // Left: calendar icon
             Container(
               width: 52,
               height: 52,
@@ -70,7 +178,6 @@ class DailyCard extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 14),
-            // Info
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +220,6 @@ class DailyCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 6),
                   if (challenge.completed) ...[
-                    // Completed state: show score + stars
                     Row(
                       children: [
                         _ScoreChip(
@@ -130,7 +236,6 @@ class DailyCard extends ConsumerWidget {
                       ],
                     ),
                   ] else ...[
-                    // Pending state: show mode + level
                     Row(
                       children: [
                         Container(
@@ -177,7 +282,6 @@ class DailyCard extends ConsumerWidget {
                 ],
               ),
             ),
-            // Right arrow / check
             Container(
               width: 40,
               height: 40,

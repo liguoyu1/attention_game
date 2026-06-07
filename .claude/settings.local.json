@@ -24,7 +24,8 @@
       "Bash(npx --yes skills find codegraph)",
       "Bash(npx --yes skills find repo-map)",
       "Bash(git branch *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ],
     "additionalDirectories": [
       "/tmp"

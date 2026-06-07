@@ -86,6 +86,8 @@ class StorageService {
     await safeOpenTyped<StreakData>(_streakBox);
     await safeOpenTyped<CognitiveProfile>('profile');
     await safeOpenTyped<ProfileSnapshot>('profileHistory');
+    await safeOpenUntyped('assessment');
+    await safeOpenUntyped('ability_test');
     _instance = s;
   }
 
