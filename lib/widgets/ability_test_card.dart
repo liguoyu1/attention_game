@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/ability_test_provider.dart';
+import '../services/ad_service.dart';
 
 /// "Ability Test" entry card on the home screen.
 /// 5 modes in one session → per-dimension ability profile.
@@ -99,23 +100,26 @@ class AbilityTestCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white.withAlpha(25),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Center(
-                  child: Text(
-                    '开始测试',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
+              if (hasCompletedToday)
+                _buildWatchAdButton(context, ref, compact: true)
+              else
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withAlpha(25),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Center(
+                    child: Text(
+                      '开始测试',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -218,6 +222,10 @@ class AbilityTestCard extends ConsumerWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
+                  if (hasCompletedToday) ...[
+                    const SizedBox(height: 8),
+                    _buildWatchAdButton(context, ref, compact: false),
+                  ],
                 ],
               ),
             ),
@@ -239,5 +247,60 @@ class AbilityTestCard extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildWatchAdButton(
+      BuildContext context, WidgetRef ref, {required bool compact}) {
+    return GestureDetector(
+      onTap: () => _watchAdForExtraTest(context, ref),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+            horizontal: 8, vertical: compact ? 4 : 6),
+        decoration: BoxDecoration(
+          color: Colors.white.withAlpha(25),
+          borderRadius: BorderRadius.circular(compact ? 6 : 8),
+          border: Border.all(color: Colors.white.withAlpha(40)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.play_circle_fill_rounded,
+                color: Colors.white, size: 14),
+            const SizedBox(width: 4),
+            Text(
+              compact ? '看广告+' : '看广告再测一次',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _watchAdForExtraTest(
+      BuildContext context, WidgetRef ref) async {
+    final notifier = ref.read(abilityTestProvider.notifier);
+    final result = await notifier.watchAdForExtraAttempt(
+      adUnitId: 'ability_test_extra_attempt',
+    );
+
+    if (!context.mounted) return;
+
+    switch (result) {
+      case AdRewardResult.completed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('✅ 已获得一次额外测试机会！')),
+        );
+        context.push('/ability-test/play');
+      case AdRewardResult.skipped:
+      case AdRewardResult.failed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('广告未完成，请稍后再试')),
+        );
+    }
   }
 }

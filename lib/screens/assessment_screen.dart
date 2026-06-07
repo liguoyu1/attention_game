@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/ability_test_provider.dart';
 import '../providers/subscription_provider.dart';
+import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
 
 /// Ability-check landing screen. Eventually this becomes a 5-minute
@@ -88,7 +89,7 @@ class AssessmentScreen extends ConsumerWidget {
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
-                        '今日测试次数已用完，升级 Pro 即可无限测试',
+                        '今日测试次数已用完，看广告可追加一次，或升级 Pro 无限测试',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -128,32 +129,101 @@ class AssessmentScreen extends ConsumerWidget {
               ),
             ],
             const Spacer(),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: FilledButton(
-                onPressed: blocked
-                    ? () => context.push('/pro')
-                    : () => context.go('/ability-test/play'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF6C63FF),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+            if (blocked) ...[
+              // Watch ad button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: FilledButton.icon(
+                  onPressed: () => _watchAdForExtraTest(context, ref),
+                  icon: const Icon(Icons.play_circle_fill_rounded, size: 20),
+                  label: const Text(
+                    '看广告获得一次测试机会',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                child: Text(
-                  blocked ? l.upgradeNow : l.abilityAssessmentCta,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFF59E0B),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
               ),
-            ),
+              const SizedBox(height: 10),
+              // Upgrade button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: OutlinedButton(
+                  onPressed: () => context.push('/pro'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF6C63FF),
+                    side: const BorderSide(color: Color(0xFF6C63FF)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    l.upgradeNow,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ] else ...[
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: FilledButton(
+                  onPressed: () => context.go('/ability-test/play'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF6C63FF),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    l.abilityAssessmentCta,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _watchAdForExtraTest(
+      BuildContext context, WidgetRef ref) async {
+    final notifier = ref.read(abilityTestProvider.notifier);
+    final result = await notifier.watchAdForExtraAttempt(
+      adUnitId: 'ability_test_extra_attempt',
+    );
+
+    if (!context.mounted) return;
+
+    switch (result) {
+      case AdRewardResult.completed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('✅ 已获得一次额外测试机会！')),
+        );
+        context.go('/ability-test/play');
+      case AdRewardResult.skipped:
+      case AdRewardResult.failed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('广告未完成，请稍后再试')),
+        );
+    }
   }
 }
 

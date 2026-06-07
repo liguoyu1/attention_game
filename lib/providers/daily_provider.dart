@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 import '../models/game_mode.dart';
+import '../services/ad_service.dart';
 import '../services/api_client.dart';
 
 class DailyChallenge {
@@ -155,6 +156,38 @@ class DailyNotifier extends Notifier<DailyChallenge> {
     }
 
     ref.invalidateSelf();
+  }
+
+  /// Watch a rewarded ad to earn one extra daily challenge attempt.
+  /// Clears today's completion record so the user can play again.
+  /// Returns [AdRewardResult.completed] if the ad was watched fully.
+  Future<AdRewardResult> watchAdForExtraAttempt({
+    required String adUnitId,
+  }) async {
+    final result = await AdServiceManager.instance.showRewarded(
+      adUnitId: adUnitId,
+      onReward: () {
+        // Reward is granted in the callback
+      },
+    );
+
+    if (result == AdRewardResult.completed) {
+      // Clear today's completion so user can play again
+      final box = Hive.box<DailyCompletion>('daily');
+      await box.delete(state.id);
+      ref.invalidateSelf();
+    }
+
+    return result;
+  }
+
+  /// Whether the user has already used the ad extra attempt today.
+  bool get extraAttemptUsed {
+    // No extra attempt mechanism needed — the ad just clears completion.
+    // Once cleared, the user plays again. If they complete again, it's
+    // just a new completion. No limit on ad attempts (each requires
+    // watching an ad).
+    return false;
   }
 }
 

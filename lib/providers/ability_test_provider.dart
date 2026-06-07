@@ -7,6 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../models/ability_test_session.dart';
 import '../models/game_mode.dart';
+import '../services/ad_service.dart';
 
 /// Persisted ability test report.
 class AbilityTestReport {
@@ -235,6 +236,27 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
   bool get hasCompletedToday {
     final today = _dateKey(DateTime.now());
     return state?.completed == true && state?.dateKey == today;
+  }
+
+  /// Watch a rewarded ad to earn one extra ability test attempt today.
+  /// Clears today's session so the user can start a new test.
+  /// Returns [AdRewardResult.completed] if the ad was watched fully.
+  Future<AdRewardResult> watchAdForExtraAttempt({
+    required String adUnitId,
+  }) async {
+    final result = await AdServiceManager.instance.showRewarded(
+      adUnitId: adUnitId,
+      onReward: () {},
+    );
+
+    if (result == AdRewardResult.completed) {
+      final today = _dateKey(DateTime.now());
+      final box = Hive.box('ability_test');
+      await box.delete(today);
+      ref.invalidateSelf();
+    }
+
+    return result;
   }
 
   // ─── Persistence ────────────────────────────────────

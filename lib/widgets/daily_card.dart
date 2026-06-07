@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/daily_provider.dart';
+import '../services/ad_service.dart';
 
 class DailyCard extends ConsumerWidget {
   final bool compact;
@@ -101,27 +102,26 @@ class DailyCard extends ConsumerWidget {
                   ),
                 ),
               const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                decoration: BoxDecoration(
-                  color: challenge.completed
-                      ? const Color(0xFF10B981).withAlpha(35)
-                      : const Color(0xFFF59E0B).withAlpha(30),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Text(
-                    challenge.completed ? l.completed : l.dailyNew,
-                    style: TextStyle(
-                      color: challenge.completed
-                          ? const Color(0xFF10B981)
-                          : const Color(0xFFF59E0B),
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
+              if (challenge.completed)
+                _buildWatchAdButton(context, ref, compact: true)
+              else
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF59E0B).withAlpha(30),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Center(
+                    child: Text(
+                      l.dailyNew,
+                      style: const TextStyle(
+                        color: Color(0xFFF59E0B),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -233,6 +233,8 @@ class DailyCard extends ConsumerWidget {
                           value: '${challenge.stars ?? 0}/3',
                           color: const Color(0xFFF59E0B),
                         ),
+                        const Spacer(),
+                        _buildWatchAdButton(context, ref, compact: false),
                       ],
                     ),
                   ] else ...[
@@ -305,6 +307,65 @@ class DailyCard extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildWatchAdButton(
+      BuildContext context, WidgetRef ref, {required bool compact}) {
+    return GestureDetector(
+      onTap: () => _watchAdForDaily(context, ref),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: compact ? 6 : 10, vertical: compact ? 4 : 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF59E0B).withAlpha(30),
+          borderRadius: BorderRadius.circular(compact ? 6 : 8),
+          border: Border.all(color: const Color(0xFFF59E0B).withAlpha(60)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.play_circle_fill_rounded,
+                color: Color(0xFFF59E0B), size: 14),
+            const SizedBox(width: 4),
+            Text(
+              compact ? '看广告+' : '看广告再挑战一次',
+              style: const TextStyle(
+                color: Color(0xFFF59E0B),
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _watchAdForDaily(BuildContext context, WidgetRef ref) async {
+    final notifier = ref.read(dailyProvider.notifier);
+    final result = await notifier.watchAdForExtraAttempt(
+      adUnitId: 'daily_extra_attempt',
+    );
+
+    if (!context.mounted) return;
+
+    switch (result) {
+      case AdRewardResult.completed:
+        final challenge = ref.read(dailyProvider);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('✅ 已获得一次额外挑战机会！')),
+        );
+        if (StorageService.instance.hasSeenDailyTutorial()) {
+          _startDailyChallenge(context, challenge);
+        } else {
+          StorageService.instance.markDailyTutorialSeen();
+          context.push('/tutorial/daily');
+        }
+      case AdRewardResult.skipped:
+      case AdRewardResult.failed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('广告未完成，请稍后再试')),
+        );
+    }
   }
 
   void _startDailyChallenge(BuildContext context, DailyChallenge challenge) {
