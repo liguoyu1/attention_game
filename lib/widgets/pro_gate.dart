@@ -30,7 +30,7 @@ class ProGate extends ConsumerWidget {
         Container(
           height: height,
           decoration: BoxDecoration(
-            color: Colors.white.withAlpha(200),
+            color: Colors.white.withAlpha(235),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Center(

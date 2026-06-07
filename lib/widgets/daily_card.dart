@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,11 @@ class DailyCard extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final challenge = ref.watch(dailyProvider);
     final storage = StorageService.instance;
+    final extraAttemptUsed =
+        ref.watch(dailyProvider.notifier).extraAttemptUsed;
+    final showAdButton = challenge.completed && !extraAttemptUsed;
+
+    debugPrint('🟢 [DailyCard.build] completed=${challenge.completed}, extraAttemptUsed=$extraAttemptUsed, showAdButton=$showAdButton, score=${challenge.score}, stars=${challenge.stars}, mode=${challenge.mode.name}, level=${challenge.level}, compact=$compact');
 
     final bgColors = challenge.completed
         ? [const Color(0xFF10B981).withAlpha(18), const Color(0xFF059669).withAlpha(10)]
@@ -54,7 +60,7 @@ class DailyCard extends ConsumerWidget {
             ],
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
                 width: 40,
@@ -79,7 +85,9 @@ class DailyCard extends ConsumerWidget {
               Text(
                 l.dailyChallenge,
                 style: TextStyle(
-                  color: Colors.white.withAlpha(230),
+                  color: challenge.completed
+                      ? const Color(0xFF064E3B)
+                      : Colors.white.withAlpha(230),
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
@@ -88,9 +96,10 @@ class DailyCard extends ConsumerWidget {
               if (challenge.completed)
                 Text(
                   '${challenge.score}分 · ${challenge.stars ?? 0}/3⭐',
-                  style: TextStyle(
-                    color: Colors.white.withAlpha(180),
-                    fontSize: 11,
+                  style: const TextStyle(
+                    color: Color(0xFF047857),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
                   ),
                 )
               else
@@ -102,26 +111,31 @@ class DailyCard extends ConsumerWidget {
                   ),
                 ),
               const SizedBox(height: 10),
-              if (challenge.completed)
-                _buildWatchAdButton(context, ref, compact: true)
-              else
-                Container(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF59E0B).withAlpha(30),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Center(
-                    child: Text(
-                      l.dailyNew,
-                      style: const TextStyle(
-                        color: Color(0xFFF59E0B),
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
+              // Bottom area: always same height for alignment with AbilityTestCard
+              SizedBox(
+                height: 28,
+                child: showAdButton
+                    ? _buildWatchAdButton(context, ref, compact: true)
+                    : challenge.completed
+                        ? const SizedBox.shrink()
+                        : Container(
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF59E0B).withAlpha(30),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Center(
+                              child: Text(
+                                l.dailyNew,
+                                style: const TextStyle(
+                                  color: Color(0xFFF59E0B),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+              ),
             ],
           ),
         ),
@@ -234,7 +248,8 @@ class DailyCard extends ConsumerWidget {
                           color: const Color(0xFFF59E0B),
                         ),
                         const Spacer(),
-                        _buildWatchAdButton(context, ref, compact: false),
+                        if (showAdButton)
+                          _buildWatchAdButton(context, ref, compact: false),
                       ],
                     ),
                   ] else ...[
@@ -311,25 +326,26 @@ class DailyCard extends ConsumerWidget {
 
   Widget _buildWatchAdButton(
       BuildContext context, WidgetRef ref, {required bool compact}) {
+    final accentColor = const Color(0xFF059669);
     return GestureDetector(
       onTap: () => _watchAdForDaily(context, ref),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: compact ? 6 : 10, vertical: compact ? 4 : 6),
+        padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 10, vertical: compact ? 4 : 6),
         decoration: BoxDecoration(
-          color: const Color(0xFFF59E0B).withAlpha(30),
+          color: accentColor.withAlpha(25),
           borderRadius: BorderRadius.circular(compact ? 6 : 8),
-          border: Border.all(color: const Color(0xFFF59E0B).withAlpha(60)),
+          border: Border.all(color: accentColor.withAlpha(80)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.play_circle_fill_rounded,
-                color: Color(0xFFF59E0B), size: 14),
+            Icon(Icons.play_circle_fill_rounded,
+                color: accentColor, size: 14),
             const SizedBox(width: 4),
             Text(
               compact ? '看广告+' : '看广告再挑战一次',
-              style: const TextStyle(
-                color: Color(0xFFF59E0B),
+              style: TextStyle(
+                color: accentColor,
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
               ),
@@ -341,16 +357,19 @@ class DailyCard extends ConsumerWidget {
   }
 
   Future<void> _watchAdForDaily(BuildContext context, WidgetRef ref) async {
+    debugPrint('🟢 [DailyCard._watchAdForDaily] start');
     final notifier = ref.read(dailyProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
       adUnitId: 'daily_extra_attempt',
     );
 
+    debugPrint('🟢 [DailyCard._watchAdForDaily] result=$result');
     if (!context.mounted) return;
 
     switch (result) {
       case AdRewardResult.completed:
         final challenge = ref.read(dailyProvider);
+        debugPrint('🟢 [DailyCard._watchAdForDaily] after ad: completed=${challenge.completed}, score=${challenge.score}');
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('✅ 已获得一次额外挑战机会！')),
         );

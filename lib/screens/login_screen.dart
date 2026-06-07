@@ -54,16 +54,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final loading = authState.status == AuthStatus.loading;
     final l10n = AppLocalizations.of(context)!;
 
-    // Handle authenticated redirect safely (avoid building during navigation).
-    if (authState.isAuthenticated) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) context.go('/');
-      });
-      return Scaffold(
-        backgroundColor: AppColors.background,
-        body: const Center(child: CircularProgressIndicator()),
-      );
-    }
+    // Handle authenticated redirect — pop back to previous screen
+    ref.listen<AuthState>(authProvider, (prev, next) {
+      if (next.isAuthenticated && mounted) {
+        context.pop();
+      }
+    });
 
     return Scaffold(
       backgroundColor: AppColors.background,

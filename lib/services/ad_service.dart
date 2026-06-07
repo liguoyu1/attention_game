@@ -23,7 +23,9 @@ abstract class AdService {
   void dispose();
 }
 
-/// No-op implementation: does nothing, returns skipped/failed.
+/// No-op implementation: simulates a completed ad in debug mode.
+/// Returns [AdRewardResult.completed] in debug mode so dev/test flows work.
+/// In release mode returns [AdRewardResult.skipped] (ad SDK not integrated).
 /// Used when ad SDK is not integrated yet.
 class NoOpAdService implements AdService {
   @override
@@ -31,6 +33,11 @@ class NoOpAdService implements AdService {
     required String adUnitId,
     required VoidCallback onReward,
   }) async {
+    if (kDebugMode) {
+      debugPrint('AdService: debug mode — simulating completed rewarded ad');
+      onReward();
+      return AdRewardResult.completed;
+    }
     debugPrint('AdService: no-op rewarded ad');
     return AdRewardResult.skipped;
   }

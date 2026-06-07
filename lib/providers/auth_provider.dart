@@ -38,8 +38,10 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<void> _initialize() async {
     final token = StorageService.instance.getAuthToken();
     final playerId = StorageService.instance.getPlayerId();
-    if (token != null && playerId != null) {
-      final email = StorageService.instance.getEmail();
+    final email = StorageService.instance.getEmail();
+
+    if (token != null && playerId != null && email != null && email.isNotEmpty) {
+      // Has email → truly authenticated (registered/logged in)
       final displayName = StorageService.instance.getDisplayName();
       state = AuthState(
         status: AuthStatus.authenticated,
@@ -47,6 +49,13 @@ class AuthNotifier extends Notifier<AuthState> {
         playerId: playerId,
         email: email,
         displayName: displayName,
+      );
+    } else if (token != null && playerId != null) {
+      // Has token but no email → anonymous
+      state = AuthState(
+        status: AuthStatus.anonymous,
+        token: token,
+        playerId: playerId,
       );
     } else {
       state = const AuthState(status: AuthStatus.anonymous);
@@ -92,7 +101,11 @@ class AuthNotifier extends Notifier<AuthState> {
     final email = data['email'] as String?;
     final displayName = data['displayName'] as String?;
 
-    if (token != null) await StorageService.instance.saveAuthToken(token);
+    if (token != null) {
+      await StorageService.instance.saveAuthToken(token);
+      // Sync token to ApiClient so subsequent API calls use the JWT
+      await _api.setToken(token);
+    }
     if (playerId != null) await StorageService.instance.savePlayerId(playerId);
     if (email != null) await StorageService.instance.saveEmail(email);
     if (displayName != null) await StorageService.instance.saveDisplayName(displayName);

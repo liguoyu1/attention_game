@@ -37,7 +37,27 @@ class SettingsScreen extends ConsumerWidget {
                     auth.isAuthenticated ? (auth.email ?? '') : '${AppLocalizations.of(context)!.bindEmail}，${AppLocalizations.of(context)!.syncData}',
                     style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                   ),
-                  trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+                  trailing: auth.isAuthenticated
+                    ? TextButton(
+                        onPressed: () async {
+                          final confirmed = await showDialog<bool>(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              title: const Text('退出登录'),
+                              content: const Text('退出后数据不会丢失，可以随时重新登录。确定退出吗？'),
+                              actions: [
+                                TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
+                                TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('退出', style: TextStyle(color: Colors.red))),
+                              ],
+                            ),
+                          );
+                          if (confirmed == true) {
+                            await ref.read(authProvider.notifier).logout();
+                          }
+                        },
+                        child: const Text('退出', style: TextStyle(color: Colors.red, fontSize: 13)),
+                      )
+                    : const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
                   onTap: auth.isAuthenticated ? null : () => context.push('/login'),
                 ),
                 const Divider(height: 1, color: AppColors.border),

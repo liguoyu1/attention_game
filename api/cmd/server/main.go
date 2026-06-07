@@ -112,6 +112,9 @@ func main() {
 		r.With(middleware.OptionalAuthMiddleware(database)).Get("/challenges/{code}", h.HandleGetChallenge)
 		r.With(middleware.OptionalAuthMiddleware(database)).Post("/challenges/{code}/accept", h.HandleAcceptChallenge)
 
+		// Admin reset - no auth (dev only)
+		r.Post("/admin/reset", h.HandleResetData)
+
 		// Subscription webhook - no auth
 		r.Post("/subscriptions/stripe/webhook", h.HandleStripeWebhook)
 	})

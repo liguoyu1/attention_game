@@ -97,6 +97,10 @@ class SubscriptionState {
   /// subscription OR is inside the 3-day free trial window.
   bool get isPro => backendIsPro || _isInTrial();
 
+  /// True only when the user has a real paid subscription (backend).
+  /// Trial-only users do NOT qualify as paid Pro.
+  bool get isPaidPro => backendIsPro;
+
   /// True when the paid subscription is about to expire (1-3 days
   /// remaining) — the client should show a renewal reminder.
   /// Only applies to real paid subs, not the free trial.

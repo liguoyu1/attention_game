@@ -9,7 +9,7 @@ import '../models/game_mode.dart';
 /// Manages anonymous auth token and provides typed responses.
 class ApiClient {
   // Backend base URL — production: Railway deployment
-  static const String _defaultBaseUrl = 'https://app-server-production-39d1.up.railway.app';
+  static const String _defaultBaseUrl = 'https://attention-api-production.up.railway.app';
   static const String _tokenBox = 'auth';
   static const String _tokenKey = 'anonymousToken';
 
@@ -225,20 +225,53 @@ class ApiClient {
     });
   }
   // ─── Auth ────────────────────────────────────────────────
+
+  /// Send a POST without the anonymous auth header (used for register/login).
+  Future<Map<String, dynamic>> _postUnauthenticated(
+    String path,
+    Map<String, dynamic> body,
+  ) async {
+    final resp = await _http.post(
+      Uri.parse('$baseUrl$path'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(body),
+    );
+    if (resp.statusCode >= 400) {
+      throw ApiException(resp.statusCode, resp.body);
+    }
+    return jsonDecode(resp.body) as Map<String, dynamic>;
+  }
+
   Future<Map<String, dynamic>> register(String email, String password, {String? displayName}) async {
-    return _post('/v1/auth/register', {
+    final data = await _postUnauthenticated('/v1/auth/register', {
       'email': email,
       'password': password,
       // ignore: use_null_aware_elements
       if (displayName != null) 'displayName': displayName,
     });
+    // Replace anonymous token with JWT
+    final jwt = data['token'] as String?;
+    if (jwt != null) {
+      _token = jwt;
+      final box = await Hive.openBox(_tokenBox);
+      await box.put(_tokenKey, _obfuscate(jwt));
+    }
+    return data;
   }
 
   Future<Map<String, dynamic>> login(String email, String password) async {
-    return _post('/v1/auth/login', {
+    final data = await _postUnauthenticated('/v1/auth/login', {
       'email': email,
       'password': password,
     });
+    // Replace anonymous token with JWT
+    final jwt = data['token'] as String?;
+    if (jwt != null) {
+      _token = jwt;
+      final box = await Hive.openBox(_tokenBox);
+      await box.put(_tokenKey, _obfuscate(jwt));
+    }
+    return data;
   }
 
   Future<Map<String, dynamic>> linkEmail(String email, String password) async {
@@ -246,6 +279,22 @@ class ApiClient {
       'email': email,
       'password': password,
     });
+  }
+
+  // Token obfuscation helpers (mirror StorageService)
+  static const String _obfuscationKey = 'attention_forge_2024';
+  static String _obfuscate(String text) {
+    final keyBytes = utf8.encode(_obfuscationKey);
+    final textBytes = utf8.encode(text);
+    final result = List<int>.generate(textBytes.length, (i) => textBytes[i] ^ keyBytes[i % keyBytes.length]);
+    return base64Encode(result);
+  }
+
+  /// Expose token setter for AuthNotifier to sync after login/register.
+  Future<void> setToken(String token) async {
+    _token = token;
+    final box = await Hive.openBox(_tokenBox);
+    await box.put(_tokenKey, _obfuscate(token));
   }
 }
 

@@ -145,7 +145,7 @@ class _BenefitRow extends StatelessWidget {
                       color: Color(0xFF1E293B))),
               Text(subtitle,
                   style:
-                      const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                      const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
             ])),
       ]),
     );

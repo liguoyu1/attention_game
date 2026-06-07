@@ -25,8 +25,8 @@ class StreakCard extends ConsumerWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFFFF6B35).withAlpha(25),
-            const Color(0xFFF7A05B).withAlpha(15),
+            const Color(0xFFFF6B35).withAlpha(45),
+            const Color(0xFFF7A05B).withAlpha(30),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

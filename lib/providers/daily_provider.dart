@@ -78,11 +78,15 @@ class DailyNotifier extends Notifier<DailyChallenge> {
     final dateId =
         '${today.year}${today.month.toString().padLeft(2, '0')}${today.day.toString().padLeft(2, '0')}';
 
+    debugPrint('🔵 [DailyNotifier.build] dateId=$dateId');
+
     // Try remote first
     _fetchRemote(today, dateId);
 
     // Fallback: determine locally
-    return _buildLocal(today, dateId);
+    final local = _buildLocal(today, dateId);
+    debugPrint('🔵 [DailyNotifier.build] local: completed=${local.completed}, score=${local.score}, stars=${local.stars}, mode=${local.mode.name}, level=${local.level}');
+    return local;
   }
 
   DailyChallenge _buildLocal(DateTime today, String dateId) {
@@ -95,6 +99,11 @@ class DailyNotifier extends Notifier<DailyChallenge> {
     final level = (seed % maxLvl) + 1;
     final box = Hive.box<DailyCompletion>('daily');
     final completion = box.get(dateId);
+
+    // Debug: check extra attempt status
+    final extraKey = 'extra_$dateId';
+    final extraRaw = box.get(extraKey);
+    debugPrint('🔵 [DailyNotifier._buildLocal] completion=$completion, extraKey=$extraKey, extraRaw=$extraRaw (type=${extraRaw.runtimeType})');
 
     return DailyChallenge(
       date: today,
@@ -109,7 +118,9 @@ class DailyNotifier extends Notifier<DailyChallenge> {
 
   Future<void> _fetchRemote(DateTime today, String dateId) async {
     try {
+      debugPrint('🔵 [DailyNotifier._fetchRemote] fetching...');
       final data = await _api.getDailyChallenge();
+      debugPrint('🔵 [DailyNotifier._fetchRemote] response: $data');
       final modeStr = data['mode'] as String?;
       final mode = GameMode.values.firstWhere(
         (m) => m.name == modeStr,
@@ -122,6 +133,7 @@ class DailyNotifier extends Notifier<DailyChallenge> {
 
       final seed = int.tryParse(dateId) ?? today.millisecondsSinceEpoch;
 
+      debugPrint('🔵 [DailyNotifier._fetchRemote] setting state: completed=$completed, score=$score, stars=$stars');
       state = DailyChallenge(
         date: today,
         mode: mode,
@@ -132,11 +144,12 @@ class DailyNotifier extends Notifier<DailyChallenge> {
         stars: stars,
       );
     } catch (e) {
-      debugPrint('DailyNotifier: failed to fetch remote: $e');
+      debugPrint('🔴 [DailyNotifier._fetchRemote] failed: $e');
     }
   }
 
   Future<void> completeChallenge(int score, int stars) async {
+    debugPrint('🔵 [DailyNotifier.completeChallenge] score=$score, stars=$stars, dateId=${state.id}');
     // Save locally
     final box = Hive.box<DailyCompletion>('daily');
     await box.put(
@@ -147,47 +160,57 @@ class DailyNotifier extends Notifier<DailyChallenge> {
         stars: stars,
       ),
     );
+    debugPrint('🔵 [DailyNotifier.completeChallenge] saved to Hive, box key=${state.id}');
 
     // Submit to remote
     try {
       await _api.completeDailyChallenge(score: score, stars: stars);
     } catch (e) {
-      debugPrint('DailyNotifier: failed to submit completion: $e');
+      debugPrint('🔴 [DailyNotifier.completeChallenge] failed to submit: $e');
     }
 
     ref.invalidateSelf();
   }
 
+  /// Whether the user has already used the ad extra attempt today.
+  /// Keyed by date — automatically expires the next day.
+  /// Stored in 'settings' box to avoid type conflict with DailyCompletion box.
+  bool get extraAttemptUsed {
+    final box = Hive.box('settings');
+    final key = 'daily_extra_${state.id}';
+    final value = box.get(key, defaultValue: false);
+    debugPrint('🔵 [DailyNotifier.extraAttemptUsed] key=$key, value=$value (type=${value.runtimeType}), state.id=${state.id}');
+    return value == true;
+  }
+
   /// Watch a rewarded ad to earn one extra daily challenge attempt.
-  /// Clears today's completion record so the user can play again.
+  /// Records the extra attempt mark instead of deleting the completion.
+  /// The extra attempt expires at midnight (next day).
   /// Returns [AdRewardResult.completed] if the ad was watched fully.
   Future<AdRewardResult> watchAdForExtraAttempt({
     required String adUnitId,
   }) async {
+    debugPrint('🔵 [DailyNotifier.watchAdForExtraAttempt] start, state.id=${state.id}');
     final result = await AdServiceManager.instance.showRewarded(
       adUnitId: adUnitId,
-      onReward: () {
-        // Reward is granted in the callback
-      },
+      onReward: () {},
     );
 
+    debugPrint('🔵 [DailyNotifier.watchAdForExtraAttempt] ad result=$result');
     if (result == AdRewardResult.completed) {
-      // Clear today's completion so user can play again
-      final box = Hive.box<DailyCompletion>('daily');
-      await box.delete(state.id);
+      // Mark extra attempt as used for today (in settings box to avoid DailyCompletion type conflict)
+      final settingsBox = Hive.box('settings');
+      final extraKey = 'daily_extra_${state.id}';
+      await settingsBox.put(extraKey, true);
+      debugPrint('🔵 [DailyNotifier.watchAdForExtraAttempt] put $extraKey=true in settings box');
+      // Clear completion so the user can play again
+      final dailyBox = Hive.box<DailyCompletion>('daily');
+      await dailyBox.delete(state.id);
+      debugPrint('🔵 [DailyNotifier.watchAdForExtraAttempt] deleted ${state.id} from daily box');
       ref.invalidateSelf();
     }
 
     return result;
-  }
-
-  /// Whether the user has already used the ad extra attempt today.
-  bool get extraAttemptUsed {
-    // No extra attempt mechanism needed — the ad just clears completion.
-    // Once cleared, the user plays again. If they complete again, it's
-    // just a new completion. No limit on ad attempts (each requires
-    // watching an ad).
-    return false;
   }
 }
 

@@ -300,9 +300,22 @@ class _GameShellState extends ConsumerState<GameShell>
   }
 
   void _togglePause() {
-    setState(() => _isPaused = !_isPaused);
+    // Don't allow unpausing if game is already over
+    if (_isPaused && _result != null) {
+      debugPrint('🔵 [GameShell._togglePause] game already over, ignoring resume');
+      return;
+    }
+    debugPrint('🔵 [GameShell._togglePause] _isPaused=$_isPaused → ${!_isPaused}, _result=$_result, gameState.isRunning=${_game?.gameState.isRunning}, gameState.isPaused=${_game?.gameState.isPaused}');
+    final willPause = !_isPaused;
+    setState(() => _isPaused = willPause);
     if (_game != null) {
-      _game!.gameState.isPaused = _isPaused;
+      _game!.gameState.isPaused = willPause;
+    }
+    // Stop ticker when paused to avoid unnecessary rebuilds; restart on resume
+    if (willPause) {
+      _ticker.stop();
+    } else {
+      _ticker.start();
     }
   }
 
@@ -454,37 +467,56 @@ class _GameShellState extends ConsumerState<GameShell>
   }
 
   Widget _buildPauseOverlay() {
-    return Container(
-      color: Colors.black.withAlpha(120),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(AppLayout.paddingXl),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(AppLayout.radiusXl),
-              ),
-              child: Column(
-                children: [
-                  Text(_strings.pause, style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: AppLayout.paddingLg),
-                  _PauseButton(icon: Icons.play_arrow_rounded, label: _strings.resume, onTap: _togglePause),
-                  const SizedBox(height: AppLayout.paddingSm),
+    debugPrint('🔵 [GameShell._buildPauseOverlay] building, _isPaused=$_isPaused, _result=$_result');
+    return GestureDetector(
+      // Absorb taps on the background so they don't pass through
+      behavior: HitTestBehavior.opaque,
+      onTap: () {},
+      child: Container(
+        color: Colors.black.withAlpha(120),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(AppLayout.paddingXl),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(AppLayout.radiusXl),
+                ),
+                child: Column(
+                  children: [
+                    Text(_strings.pause, style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: AppLayout.paddingLg),
+                    _PauseButton(icon: Icons.play_arrow_rounded, label: _strings.resume, onTap: () {
+                      debugPrint('🔵 [PauseOverlay] RESUME tapped');
+                      _togglePause();
+                    }),
+                    const SizedBox(height: AppLayout.paddingSm),
                   _PauseButton(
                     icon: Icons.replay_rounded, label: _strings.restart, color: AppColors.warning,
-                    onTap: () { _ticker.stop(); context.go('/game/${widget.mode.name}/${widget.level}'); },
+                    onTap: () {
+                      debugPrint('🔵 [PauseOverlay] RESTART tapped');
+                      _ticker.stop();
+                      // Use pushReplacement to force a new GameShell instance
+                      context.pushReplacement('/game/${widget.mode.name}/${widget.level}');
+                    },
                   ),
                   const SizedBox(height: AppLayout.paddingSm),
                   _PauseButton(
                     icon: Icons.exit_to_app_rounded, label: _strings.exit, color: AppColors.error,
-                    onTap: () { _ticker.stop(); context.pop(); },
+                    onTap: () {
+                      debugPrint('🔵 [PauseOverlay] EXIT tapped');
+                      _ticker.stop();
+                      // Use go('/') to navigate home regardless of route stack
+                      context.go('/');
+                    },
                   ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

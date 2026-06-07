@@ -47,6 +47,16 @@ class AbilityTestReport {
   }
 }
 
+/// Result of attempting to start an ability test session.
+enum StartSessionResult {
+  /// Session started successfully.
+  ok,
+  /// Non-Pro user has already completed a test today and used extra attempt.
+  dailyLimitReached,
+  /// A session is already in progress today.
+  alreadyInProgress,
+}
+
 class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
   static const int _totalModes = 5;
 
@@ -70,25 +80,15 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     return _loadSession(today);
   }
 
-  /// Result of attempting to start a session.
-  enum StartSessionResult {
-    /// Session started successfully.
-    ok,
-    /// Non-Pro user has already completed a test today.
-    dailyLimitReached,
-    /// A session is already in progress today.
-    alreadyInProgress,
-  }
-
   /// Start a new ability test session with random mode order.
   ///
   /// [isPro] — whether the user has an active Pro subscription or trial.
-  /// Non-Pro users are limited to 1 completed test per day.
+  /// Non-Pro users are limited to 1 completed test per day + 1 ad extra attempt.
   StartSessionResult startSession({required bool isPro}) {
     final today = _dateKey(DateTime.now());
 
-    // Non-Pro: check if already completed today
-    if (!isPro && hasCompletedToday) {
+    // Non-Pro: check if already completed today and extra attempt also used
+    if (!isPro && hasCompletedToday && extraAttemptUsed) {
       return StartSessionResult.dailyLimitReached;
     }
 
@@ -238,8 +238,17 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     return state?.completed == true && state?.dateKey == today;
   }
 
+  /// Whether the user has already used the ad extra attempt today.
+  /// Keyed by date — automatically expires the next day.
+  bool get extraAttemptUsed {
+    final today = _dateKey(DateTime.now());
+    final box = Hive.box('ability_test');
+    return box.get('extra_$today', defaultValue: false) == true;
+  }
+
   /// Watch a rewarded ad to earn one extra ability test attempt today.
-  /// Clears today's session so the user can start a new test.
+  /// Records the extra attempt mark so the user can start a new test.
+  /// The extra attempt expires at midnight (next day).
   /// Returns [AdRewardResult.completed] if the ad was watched fully.
   Future<AdRewardResult> watchAdForExtraAttempt({
     required String adUnitId,
@@ -252,7 +261,7 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     if (result == AdRewardResult.completed) {
       final today = _dateKey(DateTime.now());
       final box = Hive.box('ability_test');
-      await box.delete(today);
+      await box.put('extra_$today', true);
       ref.invalidateSelf();
     }
 

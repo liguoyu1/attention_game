@@ -18,10 +18,15 @@ class AssessmentScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final isPro = ref.watch(subscriptionProvider).isPro;
-    final hasCompletedToday = ref.watch(abilityTestProvider)?.completed == true;
+    final session = ref.watch(abilityTestProvider);
+    final hasCompletedToday = session?.completed == true;
+    final extraAttemptUsed =
+        ref.watch(abilityTestProvider.notifier).extraAttemptUsed;
 
-    // Non-Pro + already tested today → blocked
-    final blocked = !isPro && hasCompletedToday;
+    // Non-Pro + already tested today + extra attempt also used → blocked
+    final blocked = !isPro && hasCompletedToday && extraAttemptUsed;
+    // Non-Pro + already tested today + extra attempt NOT yet used → can watch ad
+    final canWatchAd = !isPro && hasCompletedToday && !extraAttemptUsed;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -89,7 +94,34 @@ class AssessmentScreen extends ConsumerWidget {
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
-                        '今日测试次数已用完，看广告可追加一次，或升级 Pro 无限测试',
+                        '今日测试次数已用完，升级 Pro 即可无限测试',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF92400E),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (canWatchAd) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEF3C7),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFF59E0B).withAlpha(80)),
+                ),
+                child: Row(
+                  children: [
+                    const Text('🎬', style: TextStyle(fontSize: 16)),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        '今日免费次数已用完，看广告可追加一次（当日有效）',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -129,7 +161,7 @@ class AssessmentScreen extends ConsumerWidget {
               ),
             ],
             const Spacer(),
-            if (blocked) ...[
+            if (canWatchAd) ...[
               // Watch ad button
               SizedBox(
                 width: double.infinity,
@@ -138,7 +170,7 @@ class AssessmentScreen extends ConsumerWidget {
                   onPressed: () => _watchAdForExtraTest(context, ref),
                   icon: const Icon(Icons.play_circle_fill_rounded, size: 20),
                   label: const Text(
-                    '看广告获得一次测试机会',
+                    '看广告获得一次测试机会（当日有效）',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -162,6 +194,28 @@ class AssessmentScreen extends ConsumerWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF6C63FF),
                     side: const BorderSide(color: Color(0xFF6C63FF)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    l.upgradeNow,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ] else if (blocked) ...[
+              // Only upgrade button when fully blocked
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: FilledButton(
+                  onPressed: () => context.push('/pro'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF6C63FF),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -238,7 +292,7 @@ class _Bullet extends StatelessWidget {
       child: Row(
         children: [
           const Icon(Icons.check_circle_outline,
-              color: Color(0xFF6C63FF), size: 18),
+              color: Color(0xFF7C3AED), size: 18),
           const SizedBox(width: 10),
           Text(
             text,

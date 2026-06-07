@@ -36,3 +36,6 @@ macos/Flutter/ephemeral/
 *.tmp
 .env
 *.bak
+
+# API compiled binary
+api/server

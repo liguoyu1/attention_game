@@ -4,6 +4,7 @@ import '../models/player_progress.dart';
 import '../models/game_result.dart';
 import '../core/storage_service.dart';
 import '../providers/subscription_provider.dart';
+import '../services/ad_service.dart';
 
 class ProgressNotifier extends Notifier<PlayerProgress> {
   @override
@@ -18,15 +19,61 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
   bool canPlayLevel(GameMode mode, int level) {
     if (level == 1) return true;
 
-    // IAP or Pro subscription unlocks all paid-mode levels beyond free tier
-    if (!mode.isFree && level > mode.freeLevelCount) {
+    // Paid Pro or IAP unlocks all levels beyond free tier.
+    // Trial-only Pro does NOT unlock paid-mode levels.
+    if (level > mode.freeLevelCount) {
       if (StorageService.instance.loadIsPurchased()) return true;
-      // Pro subscribers also get access to all levels
-      if (ref.read(subscriptionProvider).isPro) return true;
+      if (ref.read(subscriptionProvider).isPaidPro) return true;
     }
 
     // Sequential unlock: previous level must be completed
     return state.getOrCreateLevel(mode, level).unlocked;
+  }
+
+  /// Check whether a level is locked and can be unlocked via ad
+  bool canAdUnlock(GameMode mode, int level) {
+    if (level == 1) return false;
+    // Already unlocked
+    if (canPlayLevel(mode, level)) return false;
+    // Must be beyond free tier
+    if (level <= mode.freeLevelCount) return false;
+    // IAP/paid-Pro users don't need ad unlock
+    if (StorageService.instance.loadIsPurchased()) return false;
+    if (ref.read(subscriptionProvider).isPaidPro) return false;
+    return true;
+  }
+
+  /// Unlock the next [count] locked levels in this mode via ad reward.
+  /// Returns the number of levels actually unlocked.
+  int unlockLevelsViaAd(GameMode mode, int count) {
+    int unlocked = 0;
+    for (int level = 1; level <= mode.totalLevels; level++) {
+      if (unlocked >= count) break;
+      if (!canAdUnlock(mode, level)) continue;
+      final ld = state.getOrCreateLevel(mode, level);
+      ld.unlocked = true;
+      unlocked++;
+    }
+    if (unlocked > 0) {
+      state = PlayerProgress.copyWith(state)..ensureInitialUnlocks();
+      save();
+    }
+    return unlocked;
+  }
+
+  /// Show rewarded ad to unlock levels. Returns number of levels unlocked (-1 on failure).
+  Future<int> watchAdToUnlockLevels(GameMode mode) async {
+    final count = mode.adUnlockCount;
+    final result = await AdServiceManager.instance.showRewarded(
+      adUnitId: 'ca-app-pub-3940256099942544/5224354917',
+      onReward: () {
+        unlockLevelsViaAd(mode, count);
+      },
+    );
+    if (result == AdRewardResult.completed) {
+      return count;
+    }
+    return -1;
   }
 
   Future<GameResult> recordResult(GameResult result, {bool isDaily = false}) async {

@@ -51,13 +51,15 @@ class HomeScreen extends ConsumerWidget {
               _StatsBar(),
               const SizedBox(height: 12),
               // ── 每日挑战 + 综合能力测试（并列）──
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Expanded(child: DailyCard(compact: true)),
-                  SizedBox(width: 10),
-                  Expanded(child: AbilityTestCard(compact: true)),
-                ],
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: const [
+                    Expanded(child: DailyCard(compact: true)),
+                    SizedBox(width: 10),
+                    Expanded(child: AbilityTestCard(compact: true)),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
               // ── 分隔：能力测试与训练模式 ──
@@ -114,10 +116,6 @@ class _HomeHeader extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-        ),
-        _HeaderIconButton(
-          icon: Icons.shopping_cart_outlined,
-          onTap: () => context.push('/store'),
         ),
         _HeaderIconButton(
           icon: Icons.assessment_outlined,
@@ -482,7 +480,7 @@ class _DividerDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 1,
+      width: 2,
       height: 28,
       decoration: BoxDecoration(
         gradient: LinearGradient(

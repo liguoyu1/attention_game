@@ -245,32 +245,35 @@ enum GameMode {
   }
 
   bool get isFree {
-    switch (this) {
-      case GameMode.quickTap:
-        return true;
-      case GameMode.colorClash:
-        return false;
-      case GameMode.dualNBack:
-        return false;
-      case GameMode.visualSearch:
-        return false;
-      case GameMode.focusTrack:
-        return false;
-    }
+    return false;
   }
 
   int get freeLevelCount {
     switch (this) {
       case GameMode.quickTap:
-        return 20;
+        return 10;
       case GameMode.colorClash:
-        return 15;
+        return 3;
       case GameMode.dualNBack:
-        return 15;
+        return 3;
       case GameMode.visualSearch:
-        return 15;
+        return 3;
       case GameMode.focusTrack:
-        return 15;
+        return 3;
+    }
+  }
+
+  /// Number of levels unlocked per ad watch.
+  /// QuickTap & ColorClash: 3 levels/ad, others: 2 levels/ad.
+  int get adUnlockCount {
+    switch (this) {
+      case GameMode.quickTap:
+      case GameMode.colorClash:
+        return 3;
+      case GameMode.dualNBack:
+      case GameMode.visualSearch:
+      case GameMode.focusTrack:
+        return 2;
     }
   }
 

@@ -15,6 +15,9 @@ class AbilityTestCard extends ConsumerWidget {
     final session = ref.watch(abilityTestProvider);
     final hasCompletedToday = session?.completed == true;
     final inProgress = session != null && !session.completed;
+    final extraAttemptUsed =
+        ref.watch(abilityTestProvider.notifier).extraAttemptUsed;
+    final showAdButton = hasCompletedToday && !extraAttemptUsed;
 
     if (compact) {
       return GestureDetector(
@@ -37,7 +40,7 @@ class AbilityTestCard extends ConsumerWidget {
             ],
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
                 width: 40,
@@ -77,7 +80,7 @@ class AbilityTestCard extends ConsumerWidget {
                         style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
                       ),
                     ),
-                  if (hasCompletedToday)
+                  if (hasCompletedToday && !showAdButton)
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                       decoration: BoxDecoration(
@@ -100,26 +103,31 @@ class AbilityTestCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              if (hasCompletedToday)
-                _buildWatchAdButton(context, ref, compact: true)
-              else
-                Container(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withAlpha(25),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      '开始测试',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
+              // Bottom area: always same height for alignment with DailyCard
+              SizedBox(
+                height: 28,
+                child: showAdButton
+                    ? _buildWatchAdButton(context, ref, compact: true)
+                    : hasCompletedToday
+                        ? const SizedBox.shrink()
+                        : Container(
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withAlpha(25),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                '开始测试',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+              ),
             ],
           ),
         ),
@@ -193,7 +201,7 @@ class AbilityTestCard extends ConsumerWidget {
                             ),
                           ),
                         ),
-                      if (hasCompletedToday)
+                      if (hasCompletedToday && !showAdButton)
                         Container(
                           margin: const EdgeInsets.only(left: 8),
                           padding: const EdgeInsets.symmetric(
@@ -222,7 +230,7 @@ class AbilityTestCard extends ConsumerWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  if (hasCompletedToday) ...[
+                  if (showAdButton) ...[
                     const SizedBox(height: 8),
                     _buildWatchAdButton(context, ref, compact: false),
                   ],
@@ -254,7 +262,7 @@ class AbilityTestCard extends ConsumerWidget {
     return GestureDetector(
       onTap: () => _watchAdForExtraTest(context, ref),
       child: Container(
-        padding: const EdgeInsets.symmetric(
+        padding: EdgeInsets.symmetric(
             horizontal: 8, vertical: compact ? 4 : 6),
         decoration: BoxDecoration(
           color: Colors.white.withAlpha(25),

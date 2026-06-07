@@ -198,6 +198,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                   ),
                 );
               }),
+              ),
 
               const Spacer(flex: 2),
 
