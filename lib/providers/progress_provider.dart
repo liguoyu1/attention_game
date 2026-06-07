@@ -3,6 +3,7 @@ import '../models/game_mode.dart';
 import '../models/player_progress.dart';
 import '../models/game_result.dart';
 import '../core/storage_service.dart';
+import '../providers/subscription_provider.dart';
 
 class ProgressNotifier extends Notifier<PlayerProgress> {
   @override
@@ -17,9 +18,11 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
   bool canPlayLevel(GameMode mode, int level) {
     if (level == 1) return true;
 
-    // IAP unlocks all Color Clash levels beyond free tier
+    // IAP or Pro subscription unlocks all paid-mode levels beyond free tier
     if (!mode.isFree && level > mode.freeLevelCount) {
       if (StorageService.instance.loadIsPurchased()) return true;
+      // Pro subscribers also get access to all levels
+      if (ref.read(subscriptionProvider).isPro) return true;
     }
 
     // Sequential unlock: previous level must be completed
