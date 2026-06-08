@@ -37,5 +37,8 @@ macos/Flutter/ephemeral/
 .env
 *.bak
 
+# Resources (screenshots, reference images)
+resource/
+
 # API compiled binary
 api/server
