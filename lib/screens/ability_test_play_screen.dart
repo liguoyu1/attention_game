@@ -65,8 +65,9 @@ class _AbilityTestPlayScreenState
         _startNextRound();
       case StartSessionResult.dailyLimitReached:
         if (mounted) {
+          final l10n = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('今日免费测试次数已用完，升级 Pro 即可无限测试')),
+            SnackBar(content: Text(l10n.dailyTestLimitReached)),
           );
         }
       case StartSessionResult.alreadyInProgress:
@@ -283,24 +284,24 @@ class _AbilityTestPlayScreenState
           const SizedBox(height: 40),
           const Text('🧪', style: TextStyle(fontSize: 64)),
           const SizedBox(height: 20),
-          const Text('综合能力测试',
-              style: TextStyle(
+          Text(l.abilityTestWelcome,
+              style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
                   color: AppColors.text)),
           const SizedBox(height: 12),
-          const Text('5 种模式随机出题 · 测试你的各项能力',
+          Text(l.abilityTestWelcomeSub,
               style:
-                  TextStyle(fontSize: 16, color: AppColors.textSecondary)),
+                  const TextStyle(fontSize: 16, color: AppColors.textSecondary)),
           const SizedBox(height: 32),
-          _infoCard('🎯', '随机顺序',
-              '5 种模式在一个关卡中随机出现，全面评估你的认知能力'),
+          _infoCard('🎯', l.infoCardRandom,
+              l.infoCardRandomDesc),
           const SizedBox(height: 12),
-          _infoCard('📊', '能力评估',
-              '根据结果评估反应力、抑制控制、工作记忆、视觉注意力、持续专注力'),
+          _infoCard('📊', l.infoCardAssessment,
+              l.infoCardAssessmentDesc),
           const SizedBox(height: 12),
-          _infoCard('📈', '能力报告',
-              '查看各项能力分数和等级，了解你的优势和待提升方向'),
+          _infoCard('📈', l.infoCardReport,
+              l.infoCardReportDesc),
           const SizedBox(height: 12),
           if (modeOrder.isNotEmpty)
             Container(
@@ -314,8 +315,8 @@ class _AbilityTestPlayScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('本轮测试顺序',
-                      style: TextStyle(
+                  Text(l.testOrder,
+                      style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textSecondary)),
@@ -344,7 +345,7 @@ class _AbilityTestPlayScreenState
                           const SizedBox(width: 10),
                           Icon(m.icon, size: 18, color: m.color),
                           const SizedBox(width: 8),
-                          Text(m.displayName,
+                          Text(m.localizedDisplayName(l),
                               style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
@@ -367,8 +368,8 @@ class _AbilityTestPlayScreenState
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14)),
               ),
-              child: const Text('开始测试',
-                  style: TextStyle(
+              child: Text(l.startTest,
+                  style: const TextStyle(
                       fontSize: 18, fontWeight: FontWeight.w700)),
             ),
           ),
@@ -424,13 +425,13 @@ class _AbilityTestPlayScreenState
                 Icon(_currentMode!.icon,
                     size: 64, color: _currentMode!.color.withAlpha(40)),
                 const SizedBox(height: 16),
-                Text(_currentMode!.displayName,
+                Text(_currentMode!.localizedDisplayName(l),
                     style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                         color: _currentMode!.color)),
                 const SizedBox(height: 4),
-                Text('第 $_roundNumber / 5 关',
+                Text(l.roundNOf5(_roundNumber),
                     style: const TextStyle(
                         fontSize: 14,
                         color: AppColors.textSecondary)),
@@ -455,8 +456,8 @@ class _AbilityTestPlayScreenState
                 ),
               ),
               const SizedBox(height: 8),
-              const Text('准备开始',
-                  style: TextStyle(
+              Text(l.ready,
+                  style: const TextStyle(
                       fontSize: 16, color: AppColors.textSecondary)),
             ],
           ),
@@ -519,6 +520,7 @@ class _AbilityTestPlayScreenState
   }
 
   Widget _buildPlayingHud() {
+    final l = AppLocalizations.of(context)!;
     return Row(
       children: [
         _buildProgressBar(),
@@ -538,7 +540,7 @@ class _AbilityTestPlayScreenState
                     size: 16, color: _currentMode!.color),
                 const SizedBox(width: 6),
                 Text(
-                  _currentMode!.displayName,
+                  _currentMode!.localizedDisplayName(l),
                   style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -601,7 +603,7 @@ class _AbilityTestPlayScreenState
         children: [
           const Text('✅', style: TextStyle(fontSize: 48)),
           const SizedBox(height: 16),
-          Text('$_roundNumber/5 完成',
+          Text(l.roundComplete(_roundNumber),
               style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -630,12 +632,12 @@ class _AbilityTestPlayScreenState
                             )),
                   ),
                   const SizedBox(height: 8),
-                  Text('得分: ${result.score}',
+                  Text(l.scoreLabel(result.score),
                       style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: AppColors.text)),
-                  Text('正确率: ${(result.accuracy * 100).toInt()}%',
+                  Text(l.accuracyLabel((result.accuracy * 100).toInt()),
                       style: const TextStyle(
                           fontSize: 14,
                           color: AppColors.textSecondary)),
@@ -643,8 +645,8 @@ class _AbilityTestPlayScreenState
               ),
             ),
           const SizedBox(height: 24),
-          const Text('准备下一关...',
-              style: TextStyle(
+          Text(l.preparingNextRound,
+              style: const TextStyle(
                   fontSize: 14, color: AppColors.textSecondary)),
         ],
       ),
@@ -658,14 +660,14 @@ class _AbilityTestPlayScreenState
         children: [
           const Text('🎉', style: TextStyle(fontSize: 56)),
           const SizedBox(height: 16),
-          const Text('测试完成！',
-              style: TextStyle(
+          Text(l.testComplete,
+              style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
                   color: AppColors.text)),
           const SizedBox(height: 8),
-          const Text('正在生成能力报告...',
-              style: TextStyle(
+          Text(l.generatingReport,
+              style: const TextStyle(
                   fontSize: 16, color: AppColors.textSecondary)),
           const SizedBox(height: 32),
           SizedBox(
@@ -678,8 +680,8 @@ class _AbilityTestPlayScreenState
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14)),
               ),
-              child: const Text('查看报告',
-                  style: TextStyle(
+              child: Text(l.viewReport,
+                  style: const TextStyle(
                       fontSize: 18, fontWeight: FontWeight.w700)),
             ),
           ),
@@ -692,12 +694,12 @@ class _AbilityTestPlayScreenState
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('确认退出'),
-        content: const Text('退出将丢失当前测试进度，确定要退出吗？'),
+        title: Text(l.confirmQuit),
+        content: Text(l.confirmQuitMsg),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('继续测试')),
+              child: Text(l.continueTest)),
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();
@@ -705,7 +707,7 @@ class _AbilityTestPlayScreenState
             },
             style:
                 TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('退出'),
+            child: Text(l.exit),
           ),
         ],
       ),

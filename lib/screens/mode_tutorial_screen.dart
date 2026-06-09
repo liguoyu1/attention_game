@@ -146,7 +146,7 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
           const SizedBox(height: 28),
           // Title
           Text(
-            mode.displayName,
+            mode.localizedDisplayName(l),
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,

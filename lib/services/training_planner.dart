@@ -16,8 +16,19 @@ class TrainingRecommendation {
   });
 }
 
+/// Dimension labels (used by planner, displayed via i18n in UI).
+const Map<String, String> dimLabelMap = {
+  'attention': 'Attention',
+  'memory': 'Memory',
+  'reaction': 'Reaction',
+  'inhibition': 'Inhibition',
+  'focus': 'Focus',
+};
+
 /// Rule-based training planner.
 /// Algorithm: find weakest dimension → recommend best game mode for it.
+/// NOTE: reason strings are i18n keys. Callers should translate them
+/// using AppLocalizations before displaying.
 class TrainingPlanner {
   static const _dimensionToMode = {
     'attention': GameMode.visualSearch,
@@ -28,6 +39,7 @@ class TrainingPlanner {
   };
 
   /// Get today's top recommendation.
+  /// reason uses keys: 'trainingReasonKeepFit', 'trainingReasonImprove'
   static TrainingRecommendation recommendDay(CognitiveProfile profile, int todayGamesPlayed) {
     final dims = _getOrderedDimensions(profile);
 
@@ -37,7 +49,7 @@ class TrainingPlanner {
       return TrainingRecommendation(
         mode: mode,
         level: _recommendLevel(profile, mode),
-        reason: '综合训练 · 保持状态',
+        reason: 'trainingReasonKeepFit',
         priority: 1,
       );
     }
@@ -48,19 +60,20 @@ class TrainingPlanner {
     return TrainingRecommendation(
       mode: mode,
       level: _recommendLevel(profile, mode),
-      reason: '提升${_dimLabel(weakestDim.key)}（当前 ${weakestDim.value}分）',
+      reason: 'trainingReasonImprove:${dimLabelMap[weakestDim.key] ?? weakestDim.key}:${weakestDim.value}',
       priority: 1,
     );
   }
 
   /// Get a full week plan (5 days).
+  /// reason uses keys: 'trainingReasonBeginner', 'trainingReasonStrengthen', 'trainingReasonComprehensive'
   static List<TrainingRecommendation> recommendWeek(CognitiveProfile profile) {
     final dims = _getOrderedDimensions(profile);
     final recommendations = <TrainingRecommendation>[];
 
     if (dims.isEmpty) {
       return GameMode.values.take(5).toList().asMap().entries.map((e) {
-        return TrainingRecommendation(mode: e.value, level: 1, reason: '起步训练', priority: e.key + 1);
+        return TrainingRecommendation(mode: e.value, level: 1, reason: 'trainingReasonBeginner', priority: e.key + 1);
       }).toList();
     }
 
@@ -69,7 +82,7 @@ class TrainingPlanner {
       final mode = _dimensionToMode[weakDims[i].key] ?? GameMode.quickTap;
       recommendations.add(TrainingRecommendation(
         mode: mode, level: _recommendLevel(profile, mode),
-        reason: '强化${_dimLabel(weakDims[i].key)}', priority: i + 1,
+        reason: 'trainingReasonStrengthen:${dimLabelMap[weakDims[i].key] ?? weakDims[i].key}', priority: i + 1,
       ));
     }
 
@@ -77,7 +90,7 @@ class TrainingPlanner {
     for (int i = 0; i < 2 && i < remainingModes.length; i++) {
       recommendations.add(TrainingRecommendation(
         mode: remainingModes[i], level: _recommendLevel(profile, remainingModes[i]),
-        reason: '综合训练', priority: recommendations.length + 1,
+        reason: 'trainingReasonComprehensive', priority: recommendations.length + 1,
       ));
     }
     return recommendations;
@@ -100,12 +113,29 @@ class TrainingPlanner {
     if (avg < 70) return (mode.difficulty * 4 + 4).round().clamp(5, 12);
     return (mode.difficulty * 5 + 6).round().clamp(8, 18);
   }
+}
 
-  static String _dimLabel(String key) {
-    switch (key) {
-      case 'attention': return '注意力'; case 'memory': return '记忆力';
-      case 'reaction': return '反应力'; case 'inhibition': return '抑制力';
-      case 'focus': return '专注力'; default: return key;
-    }
+/// Resolve a reason string from TrainingPlanner into a displayable i18n string.
+String resolveReason(String reason, dynamic l10n) {
+  if (reason == 'trainingReasonKeepFit') {
+    return l10n.trainingReasonKeepFit;
   }
+  if (reason == 'trainingReasonBeginner') {
+    return l10n.trainingReasonBeginner;
+  }
+  if (reason == 'trainingReasonComprehensive') {
+    return l10n.trainingReasonComprehensive;
+  }
+  if (reason.startsWith('trainingReasonImprove:')) {
+    final parts = reason.split(':');
+    final dim = parts.length > 1 ? parts[1] : '';
+    final score = parts.length > 2 ? parts[2] : '';
+    return '${l10n.trainingReasonImprove(dim)}（${l10n.trainingReasonCurrentScore(score)}）';
+  }
+  if (reason.startsWith('trainingReasonStrengthen:')) {
+    final parts = reason.split(':');
+    final dim = parts.length > 1 ? parts[1] : '';
+    return l10n.trainingReasonStrengthen(dim);
+  }
+  return reason;
 }

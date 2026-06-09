@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../i18n/app_localizations.dart';
 import '../providers/ability_test_provider.dart';
 import '../services/ad_service.dart';
 
@@ -12,6 +13,7 @@ class AbilityTestCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final session = ref.watch(abilityTestProvider);
     final hasCompletedToday = session?.completed == true;
     final inProgress = session != null && !session.completed;
@@ -58,10 +60,10 @@ class AbilityTestCard extends ConsumerWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      '综合能力测试',
-                      style: TextStyle(
+                      l.abilityTest,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -75,9 +77,9 @@ class AbilityTestCard extends ConsumerWidget {
                         color: Colors.orange.withAlpha(180),
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: const Text(
-                        '进行中',
-                        style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
+                      child: Text(
+                        l.inProgress,
+                        style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
                       ),
                     ),
                   if (hasCompletedToday && !showAdButton)
@@ -87,23 +89,22 @@ class AbilityTestCard extends ConsumerWidget {
                         color: Colors.green.withAlpha(180),
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: const Text(
-                        '已完成',
-                        style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
+                      child: Text(
+                        l.completed,
+                        style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
                       ),
                     ),
                 ],
               ),
               const SizedBox(height: 4),
               Text(
-                '5种模式 · 评估能力分',
+                l.abilityTestSubtitle,
                 style: TextStyle(
                   color: Colors.white.withAlpha(200),
                   fontSize: 11,
                 ),
               ),
               const SizedBox(height: 10),
-              // Bottom area: always same height for alignment with DailyCard
               SizedBox(
                 height: 28,
                 child: showAdButton
@@ -116,10 +117,10 @@ class AbilityTestCard extends ConsumerWidget {
                               color: Colors.white.withAlpha(25),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Center(
+                            child: Center(
                               child: Text(
-                                '开始测试',
-                                style: TextStyle(
+                                l.startTest,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
@@ -175,9 +176,9 @@ class AbilityTestCard extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      const Text(
-                        '综合能力测试',
-                        style: TextStyle(
+                      Text(
+                        l.abilityTest,
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
@@ -192,9 +193,9 @@ class AbilityTestCard extends ConsumerWidget {
                             color: Colors.orange.withAlpha(180),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text(
-                            '进行中',
-                            style: TextStyle(
+                          child: Text(
+                            l.inProgress,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -210,9 +211,9 @@ class AbilityTestCard extends ConsumerWidget {
                             color: Colors.green.withAlpha(180),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text(
-                            '已完成',
-                            style: TextStyle(
+                          child: Text(
+                            l.completed,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -223,7 +224,7 @@ class AbilityTestCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '5种模式随机出题 · 评估各项能力分',
+                    l.abilityTestSubtitleFull,
                     style: TextStyle(
                       color: Colors.white.withAlpha(220),
                       fontSize: 12,
@@ -259,6 +260,7 @@ class AbilityTestCard extends ConsumerWidget {
 
   Widget _buildWatchAdButton(
       BuildContext context, WidgetRef ref, {required bool compact}) {
+    final l = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: () => _watchAdForExtraTest(context, ref),
       child: Container(
@@ -276,7 +278,7 @@ class AbilityTestCard extends ConsumerWidget {
                 color: Colors.white, size: 14),
             const SizedBox(width: 4),
             Text(
-              compact ? '看广告+' : '看广告再测一次',
+              compact ? l.abilityTestAdButton : l.abilityTestAdButtonFull,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 11,
@@ -291,6 +293,7 @@ class AbilityTestCard extends ConsumerWidget {
 
   Future<void> _watchAdForExtraTest(
       BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context)!;
     final notifier = ref.read(abilityTestProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
       adUnitId: 'ability_test_extra_attempt',
@@ -301,13 +304,13 @@ class AbilityTestCard extends ConsumerWidget {
     switch (result) {
       case AdRewardResult.completed:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('✅ 已获得一次额外测试机会！')),
+          SnackBar(content: Text(l.adRewardAbilityTest)),
         );
         context.push('/ability-test/play');
       case AdRewardResult.skipped:
       case AdRewardResult.failed:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('广告未完成，请稍后再试')),
+          SnackBar(content: Text(l.adFailed)),
         );
     }
   }

@@ -2335,6 +2335,130 @@ abstract class AppLocalizations {
 
   /// In en: '↓ {n} pts vs last time'
   String assessmentTrendWorse(Object diff);
+
+  // ─── New keys for home/settings hardcoded string replacement ──
+
+  /// Expiry warning: tomorrow
+  String get expiryWarningTomorrow;
+  /// Expiry warning: N days
+  String expiryWarningDays(Object days);
+  /// Renew now CTA
+  String get renewNow;
+  /// Milestone reached title
+  String get milestoneReached;
+  /// Check-in done title
+  String get checkInDone;
+  /// Streak days row
+  String streakDaysRow(Object count);
+  /// Continue training button
+  String get continueTrainingBtn;
+  /// This week check-in label
+  String get thisWeekCheckIn;
+  /// Longest record label
+  String longestRecord(Object days);
+  /// Debug streak panel title
+  String get debugStreakTitle;
+  /// Debug streak set message
+  String debugStreakSet(Object days);
+  /// Logout dialog title
+  String get logoutTitle;
+  /// Logout confirmation message
+  String get logoutConfirmMsg;
+  /// Logout button text
+  String get logoutBtn;
+  /// Select language
+  String get selectLanguage;
+
+  // ─── Ability Test & Assessment i18n ───
+
+  String get abilityTest;
+  String get abilityTestSubtitle;
+  String get abilityTestSubtitleFull;
+  String get startTest;
+  String get abilityLevelExcellent;
+  String get abilityLevelGood;
+  String get abilityLevelAverage;
+  String get abilityLevelNeedsWork;
+  String get abilityLevelBeginner;
+  String trainingReasonImprove(Object dim);
+  String trainingReasonCurrentScore(Object score);
+  String get trainingReasonBeginner;
+  String trainingReasonStrengthen(Object dim);
+  String get trainingReasonComprehensive;
+  String get trainingReasonKeepFit;
+  String get dailyAdButton;
+  String get dailyAdButtonFull;
+  String get adRewardDaily;
+  String get adFailed;
+  String get abilityTestAdButton;
+  String get abilityTestAdButtonFull;
+  String get adRewardAbilityTest;
+  String get dailyTestLimitReached;
+  String get abilityTestWelcome;
+  String get abilityTestWelcomeSub;
+  String get infoCardRandom;
+  String get infoCardRandomDesc;
+  String get infoCardAssessment;
+  String get infoCardAssessmentDesc;
+  String get infoCardReport;
+  String get infoCardReportDesc;
+  String get testOrder;
+  String roundNOf5(Object n);
+  String get ready;
+  String roundComplete(Object n);
+  String scoreLabel(Object score);
+  String accuracyLabel(Object pct);
+  String get preparingNextRound;
+  String get testComplete;
+  String get generatingReport;
+  String get viewReport;
+  String get confirmQuit;
+  String get confirmQuitMsg;
+  String get continueTest;
+  String get abilityReport;
+  String get noTestData;
+  String get backToHome;
+  String get overallAbilityScore;
+  String estimatedBrainAge(Object age);
+  String get dimensionScores;
+  String get reactionDim;
+  String get inhibitionDim;
+  String get workingMemoryDim;
+  String get visualAttentionDim;
+  String get sustainedFocusDim;
+  String get dimReactionDesc;
+  String get dimInhibitionDesc;
+  String get dimMemoryDesc;
+  String get dimVisualDesc;
+  String get dimFocusDesc;
+  String get modePerformance;
+  String scoreRow(Object score, Object pct, Object stars);
+  String get improvementTips;
+  String get tipReaction;
+  String get tipInhibition;
+  String get tipMemory;
+  String get tipVisual;
+  String get tipFocus;
+  String get tipDefault;
+  String get saved;
+  String get saveReport;
+  String get retest;
+  String get reportSaved;
+  String get dailyOnce;
+  String get todayTestLimit;
+  String get todayFreeAdAvailable;
+  String get freeUserDailyLimit;
+  String get watchAdForTest;
+  String get assessBullet1;
+  String get assessBullet2;
+  String get assessBullet3;
+  String get assessBullet4;
+  String get assessBullet5;
+  String abstractLevel(Object level, Object low, Object high);
+  String compositeHud(Object score);
+  String abilityHud(Object score);
+  String adUnlockLevels(Object count);
+  String unlockedNLevels(Object count);
 }
 
 class _AppLocalizationsDelegate

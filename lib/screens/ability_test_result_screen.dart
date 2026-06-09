@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
+import '../i18n/app_localizations.dart';
 import '../models/ability_test_session.dart';
 import '../models/game_mode.dart';
 import '../providers/ability_test_provider.dart';
@@ -45,15 +46,15 @@ class _AbilityTestResultScreenState
     if (_saved) return;
     _saved = true;
 
-    // 能力测试结果已通过 ability_test_provider._saveReport 保存到独立的能力测试报告历史中
-    // 不与训练模式的 history / cognitive profile 混合
+    final l = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('能力报告已保存')),
+      SnackBar(content: Text(l.reportSaved)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final session = ref.watch(abilityTestProvider);
     if (session == null || session.profile == null) {
       return Scaffold(
@@ -62,14 +63,14 @@ class _AbilityTestResultScreenState
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('暂无测试数据',
-                  style: TextStyle(
+              Text(l.noTestData,
+                  style: const TextStyle(
                       fontSize: 18,
                       color: AppColors.textSecondary)),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => context.go('/'),
-                child: const Text('返回首页'),
+                child: Text(l.backToHome),
               ),
             ],
           ),
@@ -94,8 +95,8 @@ class _AbilityTestResultScreenState
                 const Text('🧪',
                     style: TextStyle(fontSize: 48)),
                 const SizedBox(height: 8),
-                const Text('综合能力报告',
-                    style: TextStyle(
+                Text(l.abilityReport,
+                    style: const TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
                         color: AppColors.text)),
@@ -109,23 +110,23 @@ class _AbilityTestResultScreenState
                 const SizedBox(height: 20),
 
                 // Overall score card
-                _buildOverallCard(profile),
+                _buildOverallCard(profile, l),
                 const SizedBox(height: 20),
 
                 // Radar / dimension scores
-                _buildDimensionScores(profile),
+                _buildDimensionScores(profile, l),
                 const SizedBox(height: 20),
 
                 // Per-mode breakdown
-                _buildModeBreakdown(results),
+                _buildModeBreakdown(results, l),
                 const SizedBox(height: 16),
 
                 // Tips
-                _buildTips(profile),
+                _buildTips(profile, l),
                 const SizedBox(height: 24),
 
                 // Actions
-                _buildActions(session),
+                _buildActions(session, l),
                 const SizedBox(height: 24),
               ],
             ),
@@ -135,7 +136,7 @@ class _AbilityTestResultScreenState
     );
   }
 
-  Widget _buildOverallCard(AbilityTestProfile profile) {
+  Widget _buildOverallCard(AbilityTestProfile profile, AppLocalizations l) {
     final overall = profile.overall.round();
     final level = AbilityLevel.forScore(overall);
     final brainAge = _estimateBrainAge(profile);
@@ -174,7 +175,7 @@ class _AbilityTestResultScreenState
                 children: [
                   Text(level.emoji,
                       style: const TextStyle(fontSize: 28)),
-                  Text(level.englishName,
+                  Text(level.displayName,
                       style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white70)),
@@ -183,7 +184,7 @@ class _AbilityTestResultScreenState
             ],
           ),
           const SizedBox(height: 8),
-          Text('综合能力分',
+          Text(l.overallAbilityScore,
               style: const TextStyle(
                   fontSize: 14, color: Colors.white70)),
           const SizedBox(height: 12),
@@ -194,7 +195,7 @@ class _AbilityTestResultScreenState
               color: Colors.white.withAlpha(30),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text('🧠 估计脑年龄: ~$brainAge 岁',
+            child: Text(l.estimatedBrainAge(brainAge),
                 style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -216,37 +217,37 @@ class _AbilityTestResultScreenState
     return 70;
   }
 
-  Widget _buildDimensionScores(AbilityTestProfile profile) {
+  Widget _buildDimensionScores(AbilityTestProfile profile, AppLocalizations l) {
     final dimensions = [
-      ('反应力', profile.reaction, '⚡', 'Quick Tap 测试反应速度与处理能力',
+      (l.reactionDim, profile.reaction, '⚡', l.dimReactionDesc,
           GameMode.quickTap.color),
-      ('抑制控制', profile.inhibition, '🎯', 'Color Clash 测试干扰抑制能力',
+      (l.inhibitionDim, profile.inhibition, '🎯', l.dimInhibitionDesc,
           GameMode.colorClash.color),
-      ('工作记忆', profile.memory, '🧩', 'Dual N-Back 测试工作记忆',
+      (l.workingMemoryDim, profile.memory, '🧩', l.dimMemoryDesc,
           GameMode.dualNBack.color),
-      ('视觉注意力', profile.visualAttention, '🔍',
-          'Visual Search 测试视觉搜索与注意', GameMode.visualSearch.color),
-      ('持续专注', profile.focus, '👁️', 'Focus Track 测试持续注意力',
+      (l.visualAttentionDim, profile.visualAttention, '🔍',
+          l.dimVisualDesc, GameMode.visualSearch.color),
+      (l.sustainedFocusDim, profile.focus, '👁️', l.dimFocusDesc,
           GameMode.focusTrack.color),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('各项能力分',
-            style: TextStyle(
+        Text(l.dimensionScores,
+            style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppColors.text)),
         const SizedBox(height: 12),
         ...dimensions.map((d) => _buildDimensionBar(
-              d.$1, d.$2, d.$3, d.$4, d.$5)),
+              d.$1, d.$2, d.$3, d.$4, d.$5, l)),
       ],
     );
   }
 
   Widget _buildDimensionBar(
-      String name, int score, String emoji, String desc, Color color) {
+      String name, int score, String emoji, String desc, Color color, AppLocalizations l) {
     final level = AbilityLevel.forScore(score);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -283,7 +284,7 @@ class _AbilityTestResultScreenState
                   color: color.withAlpha(25),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(level.englishName,
+                child: Text(level.displayName,
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -310,7 +311,7 @@ class _AbilityTestResultScreenState
     );
   }
 
-  Widget _buildModeBreakdown(Map<String, AbilityTestModeResult> results) {
+  Widget _buildModeBreakdown(Map<String, AbilityTestModeResult> results, AppLocalizations l) {
     if (results.isEmpty) return const SizedBox.shrink();
 
     // Sort by normalized score descending
@@ -321,18 +322,18 @@ class _AbilityTestResultScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('各模式表现',
-            style: TextStyle(
+        Text(l.modePerformance,
+            style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppColors.text)),
         const SizedBox(height: 12),
-        ...entries.map((e) => _buildModeRow(e.value)),
+        ...entries.map((e) => _buildModeRow(e.value, l)),
       ],
     );
   }
 
-  Widget _buildModeRow(AbilityTestModeResult r) {
+  Widget _buildModeRow(AbilityTestModeResult r, AppLocalizations l) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -358,13 +359,13 @@ class _AbilityTestResultScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(r.mode.displayName,
+                Text(r.mode.localizedDisplayName(l),
                     style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text)),
                 Text(
-                    '得分 ${r.score} · 正确率 ${(r.accuracy * 100).toInt()}% · ⭐${r.stars}',
+                    l.scoreRow(r.score, (r.accuracy * 100).toInt(), r.stars),
                     style: const TextStyle(
                         fontSize: 11,
                         color: AppColors.textSecondary)),
@@ -389,9 +390,9 @@ class _AbilityTestResultScreenState
     );
   }
 
-  Widget _buildTips(AbilityTestProfile profile) {
+  Widget _buildTips(AbilityTestProfile profile, AppLocalizations l) {
     final weakest = profile.weakestDimension;
-    final tip = _tipForDimension(weakest);
+    final tip = _tipForDimension(weakest, l);
 
     return Container(
       width: double.infinity,
@@ -409,8 +410,8 @@ class _AbilityTestResultScreenState
               const Text('💡',
                   style: TextStyle(fontSize: 20)),
               const SizedBox(width: 8),
-              const Text('提升建议',
-                  style: TextStyle(
+              Text(l.improvementTips,
+                  style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.text)),
@@ -425,24 +426,24 @@ class _AbilityTestResultScreenState
     );
   }
 
-  String _tipForDimension(String dim) {
+  String _tipForDimension(String dim, AppLocalizations l) {
     switch (dim) {
       case 'reaction':
-        return '多练习 Quick Tap 可以提高反应速度和处理能力。建议每天进行 10-15 分钟反应力训练。';
+        return l.tipReaction;
       case 'inhibition':
-        return 'Color Clash 是训练抑制控制的最佳方式。尝试在干扰环境下保持专注，提升抗干扰能力。';
+        return l.tipInhibition;
       case 'memory':
-        return 'Dual N-Back 已证明可以提升工作记忆。坚持每天训练，逐步提高 N 值。';
+        return l.tipMemory;
       case 'visualAttention':
-        return 'Visual Search 有助于提升视觉搜索效率。尝试在复杂场景中快速定位目标。';
+        return l.tipVisual;
       case 'focus':
-        return 'Focus Track 训练持续注意力。建议在安静环境中进行，逐步延长专注时间。';
+        return l.tipFocus;
       default:
-        return '持续练习各项训练，全面提升认知能力。';
+        return l.tipDefault;
     }
   }
 
-  Widget _buildActions(AbilityTestSession session) {
+  Widget _buildActions(AbilityTestSession session, AppLocalizations l) {
     return Column(
       children: [
         // Sync to cognitive profile
@@ -452,7 +453,7 @@ class _AbilityTestResultScreenState
           child: FilledButton.icon(
             onPressed: _saved ? null : _saveToProfile,
             icon: Icon(_saved ? Icons.check : Icons.save_rounded),
-            label: Text(_saved ? '已保存' : '保存报告'),
+            label: Text(_saved ? l.saved : l.saveReport),
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.secondary,
               shape: RoundedRectangleBorder(
@@ -468,7 +469,7 @@ class _AbilityTestResultScreenState
                 onPressed: () =>
                     context.go('/ability-test'),
                 icon: const Icon(Icons.replay_rounded),
-                label: const Text('重新测试'),
+                label: Text(l.retest),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.text,
                   side:
@@ -485,7 +486,7 @@ class _AbilityTestResultScreenState
               child: OutlinedButton.icon(
                 onPressed: () => context.go('/'),
                 icon: const Icon(Icons.home_rounded),
-                label: const Text('返回首页'),
+                label: Text(l.backToHome),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.text,
                   side:

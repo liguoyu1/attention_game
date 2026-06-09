@@ -520,12 +520,14 @@ class _ExpiryWarningBannerState extends ConsumerState<_ExpiryWarningBanner> {
 
   String get _message {
     final d = widget.daysRemaining;
-    if (d <= 1) return '⚠️ 你的 Pro 会员即将在明天到期，续费以继续享受全部功能';
-    return '⚠️ 你的 Pro 会员还有 $d 天到期，续费以继续享受全部功能';
+    final l = AppLocalizations.of(context)!;
+    if (d <= 1) return l.expiryWarningTomorrow;
+    return l.expiryWarningDays(d);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     if (_dismissed) return const SizedBox.shrink();
 
     return Container(
@@ -568,9 +570,9 @@ class _ExpiryWarningBannerState extends ConsumerState<_ExpiryWarningBanner> {
                   ),
                   children: [
                     TextSpan(text: _message),
-                    const TextSpan(
-                      text: ' 立即续费 →',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+                    TextSpan(
+                      text: ' ${l.renewNow}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -647,6 +649,7 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final m = widget.milestone;
     final hasMilestone = m != null;
     final milestoneColor = m != null ? Color(m.color) : Colors.transparent;
@@ -712,7 +715,7 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                 const SizedBox(height: 16),
                 // 标题
                 Text(
-                  hasMilestone ? '🎉 里程碑达成！' : '打卡成功！',
+                  hasMilestone ? l.milestoneReached : l.checkInDone,
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -721,9 +724,7 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  hasMilestone
-                      ? '连续 ${widget.streakDays} 天训练'
-                      : '已连续训练 ${widget.streakDays} 天',
+                  l.streakDaysRow(widget.streakDays),
                   style: const TextStyle(
                     fontSize: 15,
                     color: AppColors.textSecondary,
@@ -780,7 +781,7 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                 if (widget.longestStreak > widget.streakDays) ...[
                   const SizedBox(height: 12),
                   Text(
-                    '🏅 历史最长记录：${widget.longestStreak} 天',
+                    l.longestRecord(widget.longestStreak),
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,
@@ -803,9 +804,9 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                       elevation: 0,
                     ),
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text(
-                      '继续训练',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    child: Text(
+                      l.continueTrainingBtn,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -831,10 +832,13 @@ class _StreakSummarySheet extends StatelessWidget {
     required this.checkedWeekdays,
   });
 
-  static const _weekdayLabels = ['一', '二', '三', '四', '五', '六', '日'];
-
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final weekdayLabels = [
+      l.weekdayMon, l.weekdayTue, l.weekdayWed,
+      l.weekdayThu, l.weekdayFri, l.weekdaySat, l.weekdaySun,
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
       child: Column(
@@ -858,9 +862,9 @@ class _StreakSummarySheet extends StatelessWidget {
             child: const Icon(Icons.check_circle_rounded, size: 40, color: Color(0xFF10B981)),
           ),
           const SizedBox(height: 16),
-          const Text(
-            '今日已打卡 ✅',
-            style: TextStyle(
+          Text(
+            l.completedToday,
+            style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
               color: AppColors.text,
@@ -868,7 +872,7 @@ class _StreakSummarySheet extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '已连续 $streakDays 天训练',
+            l.streakDaysRow(streakDays),
             style: const TextStyle(
               fontSize: 15,
               color: AppColors.textSecondary,
@@ -887,9 +891,9 @@ class _StreakSummarySheet extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  '本周打卡',
-                  style: TextStyle(
+                Text(
+                  l.thisWeekCheckIn,
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
@@ -917,7 +921,7 @@ class _StreakSummarySheet extends StatelessWidget {
                             child: checked
                                 ? const Icon(Icons.check, size: 18, color: Color(0xFF10B981))
                                 : Text(
-                                    _weekdayLabels[i],
+                                    weekdayLabels[i],
                                     style: const TextStyle(
                                       fontSize: 13,
                                       color: AppColors.textSecondary,
@@ -940,7 +944,7 @@ class _StreakSummarySheet extends StatelessWidget {
               const Icon(Icons.emoji_events_rounded, size: 18, color: Color(0xFFF59E0B)),
               const SizedBox(width: 6),
               Text(
-                '历史最长：$longestStreak 天',
+                l.longestRecord(longestStreak),
                 style: const TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,
@@ -961,9 +965,9 @@ class _StreakSummarySheet extends StatelessWidget {
                 elevation: 0,
               ),
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text(
-                '好的',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+              child: Text(
+                l.ok,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -980,6 +984,7 @@ class _DebugStreakPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
       child: Column(
@@ -997,9 +1002,9 @@ class _DebugStreakPanel extends StatelessWidget {
             children: [
               const Icon(Icons.bug_report_rounded, size: 20, color: AppColors.warning),
               const SizedBox(width: 8),
-              const Text(
-                '调试：设置打卡天数',
-                style: TextStyle(
+              Text(
+                l.debugStreakTitle,
+                style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                   color: AppColors.text,
@@ -1043,14 +1048,16 @@ class _DebugDayChip extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentStreak = ref.watch(streakProvider).currentStreak;
     final isActive = currentStreak == days;
+    final l = AppLocalizations.of(context)!;
 
     return GestureDetector(
       onTap: () {
         ref.read(streakProvider.notifier).debugSetStreak(days);
         Navigator.of(context).pop();
+        final l2 = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('已设置打卡天数为 $days 天'),
+            content: Text(l2?.debugStreakSet(days) ?? 'Set to $days'),
             duration: const Duration(seconds: 1),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -1067,7 +1074,7 @@ class _DebugDayChip extends ConsumerWidget {
           ),
         ),
         child: Text(
-          days == 0 ? '清零' : '$days 天',
+          days == 0 ? l.dayUnit : '${days}${l.dayUnit}',
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,

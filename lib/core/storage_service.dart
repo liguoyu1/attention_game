@@ -351,4 +351,11 @@ class StorageService {
   Future<void> saveMilestonesAck(List<String> ids) async {
     await _settingsBoxRef.put('milestones_acknowledged', jsonEncode(ids));
   }
+
+  // ─── Generic settings ─────────────────────────────────────
+  String? getSetting(String key) => _settingsBoxRef.get(key) as String?;
+  Future<void> saveSetting(String key, String value) =>
+      _settingsBoxRef.put(key, value);
+  Future<void> deleteSetting(String key) =>
+      _settingsBoxRef.delete(key);
 }

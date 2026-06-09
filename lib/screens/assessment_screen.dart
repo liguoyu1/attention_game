@@ -76,9 +76,9 @@ class AssessmentScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
-            const _Bullet('5 quick mini-games'),
-            const _Bullet('Personalized brain-age baseline'),
-            const _Bullet('No streak pressure — pure calibration'),
+            _Bullet(l.assessBullet1),
+            _Bullet(l.assessBullet2),
+            _Bullet(l.assessBullet3),
             if (blocked) ...[
               const SizedBox(height: 12),
               Container(
@@ -92,10 +92,10 @@ class AssessmentScreen extends ConsumerWidget {
                   children: [
                     const Text('⏰', style: TextStyle(fontSize: 16)),
                     const SizedBox(width: 8),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        '今日测试次数已用完，升级 Pro 即可无限测试',
-                        style: TextStyle(
+                        l.todayTestLimit,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF92400E),
@@ -119,10 +119,10 @@ class AssessmentScreen extends ConsumerWidget {
                   children: [
                     const Text('🎬', style: TextStyle(fontSize: 16)),
                     const SizedBox(width: 8),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        '今日免费次数已用完，看广告可追加一次（当日有效）',
-                        style: TextStyle(
+                        l.todayFreeAdAvailable,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF92400E),
@@ -146,10 +146,10 @@ class AssessmentScreen extends ConsumerWidget {
                   children: [
                     const Text('💡', style: TextStyle(fontSize: 16)),
                     const SizedBox(width: 8),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        '免费用户每天可测试 1 次，升级 Pro 即可无限测试',
-                        style: TextStyle(
+                        l.freeUserDailyLimit,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF6D28D9),
@@ -169,9 +169,9 @@ class AssessmentScreen extends ConsumerWidget {
                 child: FilledButton.icon(
                   onPressed: () => _watchAdForExtraTest(context, ref),
                   icon: const Icon(Icons.play_circle_fill_rounded, size: 20),
-                  label: const Text(
-                    '看广告获得一次测试机会（当日有效）',
-                    style: TextStyle(
+                  label: Text(
+                    l.watchAdForTest,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                     ),
@@ -259,6 +259,7 @@ class AssessmentScreen extends ConsumerWidget {
 
   Future<void> _watchAdForExtraTest(
       BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context)!;
     final notifier = ref.read(abilityTestProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
       adUnitId: 'ability_test_extra_attempt',
@@ -269,13 +270,13 @@ class AssessmentScreen extends ConsumerWidget {
     switch (result) {
       case AdRewardResult.completed:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('✅ 已获得一次额外测试机会！')),
+          SnackBar(content: Text(l.adRewardAbilityTest)),
         );
         context.go('/ability-test/play');
       case AdRewardResult.skipped:
       case AdRewardResult.failed:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('广告未完成，请稍后再试')),
+          SnackBar(content: Text(l.adFailed)),
         );
     }
   }
@@ -283,7 +284,7 @@ class AssessmentScreen extends ConsumerWidget {
 
 class _Bullet extends StatelessWidget {
   final String text;
-  const _Bullet(this.text);
+  const _Bullet(this.text, {super.key});
 
   @override
   Widget build(BuildContext context) {

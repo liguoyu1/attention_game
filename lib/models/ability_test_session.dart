@@ -172,20 +172,7 @@ enum AbilityLevel {
     return beginner;
   }
 
-  String get displayName {
-    switch (this) {
-      case excellent:
-        return '卓越';
-      case good:
-        return '优秀';
-      case average:
-        return '一般';
-      case needsWork:
-        return '待提升';
-      case beginner:
-        return '入门';
-    }
-  }
+  String get displayName => englishName;
 
   String get englishName {
     switch (this) {

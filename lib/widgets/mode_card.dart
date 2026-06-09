@@ -14,6 +14,7 @@ class ModeCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final progress = ref.watch(progressProvider);
     final earnedStars = progress.getStarsForMode(mode);
     final totalStars = mode.totalLevels * 3;
@@ -71,7 +72,7 @@ class ModeCard extends ConsumerWidget {
                   Row(
                     children: [
                       Text(
-                        mode.displayName,
+                        mode.localizedDisplayName(l),
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -89,7 +90,7 @@ class ModeCard extends ConsumerWidget {
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Text(
-                          mode.englishName,
+                          mode.localizedDisplayName(l),
                           style: TextStyle(
                             fontSize: 9,
                             fontWeight: FontWeight.w600,

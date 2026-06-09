@@ -95,7 +95,7 @@ class DailyCard extends ConsumerWidget {
               const SizedBox(height: 4),
               if (challenge.completed)
                 Text(
-                  '${challenge.score}分 · ${challenge.stars ?? 0}/3⭐',
+                  '${challenge.score}${l.scorePoints} · ${challenge.stars ?? 0}/3⭐',
                   style: const TextStyle(
                     color: Color(0xFF047857),
                     fontSize: 12,
@@ -104,7 +104,7 @@ class DailyCard extends ConsumerWidget {
                 )
               else
                 Text(
-                  '${challenge.mode.displayName} Lv.${challenge.level}',
+                  '${challenge.mode.localizedDisplayName(l)} Lv.${challenge.level}',
                   style: TextStyle(
                     color: Colors.white.withAlpha(180),
                     fontSize: 11,
@@ -274,7 +274,7 @@ class DailyCard extends ConsumerWidget {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                challenge.mode.displayName,
+                                challenge.mode.localizedDisplayName(l),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 11,
@@ -326,6 +326,7 @@ class DailyCard extends ConsumerWidget {
 
   Widget _buildWatchAdButton(
       BuildContext context, WidgetRef ref, {required bool compact}) {
+    final l = AppLocalizations.of(context)!;
     final accentColor = const Color(0xFF059669);
     return GestureDetector(
       onTap: () => _watchAdForDaily(context, ref),
@@ -343,7 +344,7 @@ class DailyCard extends ConsumerWidget {
                 color: accentColor, size: 14),
             const SizedBox(width: 4),
             Text(
-              compact ? '看广告+' : '看广告再挑战一次',
+              compact ? l.dailyAdButton : l.dailyAdButtonFull,
               style: TextStyle(
                 color: accentColor,
                 fontSize: 11,
@@ -357,6 +358,7 @@ class DailyCard extends ConsumerWidget {
   }
 
   Future<void> _watchAdForDaily(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context)!;
     debugPrint('🟢 [DailyCard._watchAdForDaily] start');
     final notifier = ref.read(dailyProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
@@ -371,7 +373,7 @@ class DailyCard extends ConsumerWidget {
         final challenge = ref.read(dailyProvider);
         debugPrint('🟢 [DailyCard._watchAdForDaily] after ad: completed=${challenge.completed}, score=${challenge.score}');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('✅ 已获得一次额外挑战机会！')),
+          SnackBar(content: Text(l.adRewardDaily)),
         );
         if (StorageService.instance.hasSeenDailyTutorial()) {
           _startDailyChallenge(context, challenge);
@@ -382,7 +384,7 @@ class DailyCard extends ConsumerWidget {
       case AdRewardResult.skipped:
       case AdRewardResult.failed:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('广告未完成，请稍后再试')),
+          SnackBar(content: Text(l.adFailed)),
         );
     }
   }

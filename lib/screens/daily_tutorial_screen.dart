@@ -142,9 +142,9 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
                 size: 44, color: Color(0xFFF59E0B)),
           ),
           const SizedBox(height: 28),
-          const Text(
-            '每日挑战',
-            style: TextStyle(
+          Text(
+            l.dailyChallenge,
+            style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,
               color: Colors.white,
@@ -158,9 +158,9 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
               color: const Color(0xFFF59E0B).withAlpha(25),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Text(
-              '每日一次',
-              style: TextStyle(
+            child: Text(
+              l.dailyOnce,
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFFF59E0B),

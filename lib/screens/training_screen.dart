@@ -85,9 +85,9 @@ class TrainingScreen extends ConsumerWidget {
           child: Text(AppLocalizations.of(context)!.todayRecommendation, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
         ),
         const SizedBox(height: 12),
-        Text('${rec.mode.displayName} Lv.${rec.level}', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
+        Text('${rec.mode.localizedDisplayName(AppLocalizations.of(context)!)} Lv.${rec.level}', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
-        Text(rec.reason, style: TextStyle(color: Colors.white.withAlpha(180), fontSize: 13)),
+        Text(resolveReason(rec.reason, AppLocalizations.of(context)!), style: TextStyle(color: Colors.white.withAlpha(180), fontSize: 13)),
         const SizedBox(height: 16),
         FilledButton.icon(
           onPressed: () => context.goNamed('game', pathParameters: {'mode': rec.mode.name, 'level': '${rec.level}'}),
@@ -149,8 +149,8 @@ class TrainingScreen extends ConsumerWidget {
           Container(padding: const EdgeInsets.all(6), decoration: BoxDecoration(color: rec.mode.color.withAlpha(20), borderRadius: BorderRadius.circular(8)), child: Icon(rec.mode.icon, size: 18, color: rec.mode.color)),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${rec.mode.displayName} Lv.${rec.level}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E293B))),
-            Text(rec.reason, style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+            Text('${rec.mode.localizedDisplayName(AppLocalizations.of(context)!)} Lv.${rec.level}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E293B))),
+            Text(resolveReason(rec.reason, AppLocalizations.of(context)!), style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
           ])),
           const Icon(Icons.chevron_right, size: 18, color: Color(0xFFCBD5E1)),
         ]),

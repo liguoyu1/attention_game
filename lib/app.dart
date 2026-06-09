@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'core/theme.dart';
 import 'i18n/app_localizations.dart';
 import 'models/game_mode.dart';
+import 'providers/locale_provider.dart';
 import 'widgets/milestone_overlay.dart';
 import 'screens/home_screen.dart';
 import 'screens/level_select_screen.dart';
@@ -169,11 +171,13 @@ final GoRouter appRouter = GoRouter(
 /// Private navigator key for GoRouter.
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
-class AttentionForgeApp extends StatelessWidget {
+class AttentionForgeApp extends ConsumerWidget {
   const AttentionForgeApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentLocale = ref.watch(localeProvider);
+
     return MaterialApp.router(
       title: 'Attention Forge',
       theme: AppTheme.light,
@@ -181,18 +185,7 @@ class AttentionForgeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: _defaultLocale,
-      localeResolutionCallback: (locale, supportedLocales) {
-        // Honor device locale; fall back to English if unsupported.
-        if (locale != null) {
-          for (final sl in supportedLocales) {
-            if (sl.languageCode == locale.languageCode) {
-              return sl;
-            }
-          }
-        }
-        return supportedLocales.first;
-      },
+      locale: currentLocale,
       builder: (context, child) {
         // Stack the global milestone overlay on top of the routed child
         // so celebrations survive navigation and tab switches.
@@ -211,14 +204,4 @@ class AttentionForgeApp extends StatelessWidget {
       },
     );
   }
-}
-
-/// Default locale based on device, with English as fallback.
-Locale get _defaultLocale {
-  final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
-  const supported = ['en', 'zh', 'ja', 'ko'];
-  if (supported.contains(deviceLocale.languageCode)) {
-    return deviceLocale;
-  }
-  return const Locale('en');
 }

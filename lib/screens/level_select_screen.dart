@@ -16,6 +16,7 @@ class LevelSelectScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final progress = ref.watch(progressProvider);
     final isPurchased = ref.watch(iapProvider);
     final isPaidPro = ref.watch(subscriptionProvider).isPaidPro;
@@ -23,7 +24,7 @@ class LevelSelectScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(mode.displayName),
+        title: Text(mode.localizedDisplayName(l)),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
           onPressed: () => context.pop(),
@@ -60,7 +61,7 @@ class LevelSelectScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          mode.englishName,
+                          mode.localizedDisplayName(l),
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium
@@ -68,7 +69,7 @@ class LevelSelectScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          mode.description,
+                          mode.localizedDescription(l),
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ],
@@ -180,6 +181,7 @@ class _AdUnlockBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final isPaidPro = ref.watch(subscriptionProvider).isPaidPro;
     final isPurchased = ref.watch(iapProvider);
     if (isPaidPro || isPurchased) return const SizedBox.shrink();
@@ -203,7 +205,7 @@ class _AdUnlockBanner extends ConsumerWidget {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('已解锁 $unlocked 关！'),
+                content: Text(l.unlockedNLevels(unlocked)),
                 backgroundColor: AppColors.success,
                 duration: const Duration(seconds: 2),
               ),
@@ -234,7 +236,7 @@ class _AdUnlockBanner extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                '看广告解锁 $count 关',
+                l.adUnlockLevels(count),
                 style: const TextStyle(
                   color: Color(0xFF4F46E5),
                   fontSize: 13,

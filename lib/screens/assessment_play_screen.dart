@@ -248,13 +248,13 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           const SizedBox(height: 20),
           Text(l.abilityAssessment, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.text)),
           const SizedBox(height: 12),
-          Text('5 ${l.abilityAssessmentSubtitle}', style: const TextStyle(fontSize: 16, color: AppColors.textSecondary)),
+          Text(l.abilityTestSubtitleFull, style: const TextStyle(fontSize: 16, color: AppColors.textSecondary)),
           const SizedBox(height: 32),
-          _bullet('5 模式 · 顺序随机 · 二分法'),
-          _bullet('每模式最多 7 轮定位能力'),
-          _bullet('通过 → 缩高区 / 失败 → 缩低区'),
-          _bullet('能力分 = 收敛区间中点'),
-          _bullet('综合分 = 几何平均 · 趋势 = EMA 动量'),
+          _bullet(l.assessBullet1),
+          _bullet(l.assessBullet2),
+          _bullet(l.assessBullet3),
+          _bullet(l.assessBullet4),
+          _bullet(l.assessBullet5),
           const Spacer(),
           SizedBox(
             width: double.infinity, height: 52,
@@ -340,6 +340,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
   }
 
   Widget _buildHud() {
+    final l = AppLocalizations.of(context)!;
     final session = ref.watch(assessmentProvider).freeSession;
     final modeIdx = session.currentModeIndex;
     final totalModes = session.modeOrder.length;
@@ -363,11 +364,11 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  _currentMode?.displayName ?? '',
+                  _currentMode?.localizedDisplayName(l) ?? '',
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.text),
                 ),
                 Text(
-                  '抽象 Lv.$_currentAbstract · 区间 ${_low}–$_high',
+                  l.abstractLevel(_currentAbstract, _low, _high),
                   style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 4),
@@ -397,7 +398,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
             children: [
               Text('$ability',
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.text, height: 1)),
-              Text('综合 $composite',
+              Text(l.compositeHud(composite),
                   style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
             ],
           ),
@@ -509,6 +510,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
   }
 
   Widget _modeRow(GameMode mode, int ability, double momentum) {
+    final l = AppLocalizations.of(context)!;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -528,8 +530,8 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(mode.displayName, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
-                Text('能力 $ability', style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                Text(mode.localizedDisplayName(l), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
+                Text(l.abilityHud(ability), style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
               ],
             ),
           ),

@@ -5,6 +5,7 @@ import '../core/constants.dart';
 import '../core/storage_service.dart';
 import '../providers/settings_provider.dart';
 import '../providers/auth_provider.dart';
+import '../providers/locale_provider.dart';
 import '../i18n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -13,10 +14,11 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    final l = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.settings),
+        title: Text(l.settings),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
           onPressed: () => context.pop(),
@@ -32,9 +34,9 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: Icon(auth.isAuthenticated ? Icons.person : Icons.person_outline,
                     color: const Color(0xFF6C63FF)),
-                  title: Text(auth.isAuthenticated ? (auth.displayName ?? auth.email ?? AppLocalizations.of(context)!.userSection) : AppLocalizations.of(context)!.loginAccount),
+                  title: Text(auth.isAuthenticated ? (auth.displayName ?? auth.email ?? l.userSection) : l.loginAccount),
                   subtitle: Text(
-                    auth.isAuthenticated ? (auth.email ?? '') : '${AppLocalizations.of(context)!.bindEmail}，${AppLocalizations.of(context)!.syncData}',
+                    auth.isAuthenticated ? (auth.email ?? '') : '${l.bindEmail}，${l.syncData}',
                     style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                   ),
                   trailing: auth.isAuthenticated
@@ -43,11 +45,11 @@ class SettingsScreen extends ConsumerWidget {
                           final confirmed = await showDialog<bool>(
                             context: context,
                             builder: (ctx) => AlertDialog(
-                              title: const Text('退出登录'),
-                              content: const Text('退出后数据不会丢失，可以随时重新登录。确定退出吗？'),
+                              title: Text(l.logoutTitle),
+                              content: Text(l.logoutConfirmMsg),
                               actions: [
-                                TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
-                                TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('退出', style: TextStyle(color: Colors.red))),
+                                TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                                TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.logoutBtn, style: const TextStyle(color: Colors.red))),
                               ],
                             ),
                           );
@@ -55,7 +57,7 @@ class SettingsScreen extends ConsumerWidget {
                             await ref.read(authProvider.notifier).logout();
                           }
                         },
-                        child: const Text('退出', style: TextStyle(color: Colors.red, fontSize: 13)),
+                        child: Text(l.logoutBtn, style: const TextStyle(color: Colors.red, fontSize: 13)),
                       )
                     : const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
                   onTap: auth.isAuthenticated ? null : () => context.push('/login'),
@@ -65,16 +67,16 @@ class SettingsScreen extends ConsumerWidget {
             }),
             _SettingTile(
               icon: Icons.volume_up_rounded,
-              title: AppLocalizations.of(context)!.sound,
-              subtitle: AppLocalizations.of(context)!.soundDesc,
+              title: l.sound,
+              subtitle: l.soundDesc,
               value: settings.soundEnabled,
               onChanged: (_) => ref.read(settingsProvider.notifier).toggleSound(),
             ),
             const Divider(height: 1, color: AppColors.border),
             _SettingTile(
               icon: Icons.vibration_rounded,
-              title: AppLocalizations.of(context)!.vibration,
-              subtitle: AppLocalizations.of(context)!.vibrationDesc,
+              title: l.vibration,
+              subtitle: l.vibrationDesc,
               value: settings.hapticEnabled,
               onChanged: (_) =>
                   ref.read(settingsProvider.notifier).toggleHaptic(),
@@ -82,25 +84,42 @@ class SettingsScreen extends ConsumerWidget {
             const Divider(height: 1, color: AppColors.border),
             ListTile(
               leading: const Icon(Icons.auto_awesome, color: Color(0xFF8B5CF6)),
-              title: Text(AppLocalizations.of(context)!.member),
-              subtitle: Text(AppLocalizations.of(context)!.memberDesc, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+              title: Text(l.member),
+              subtitle: Text(l.memberDesc, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
               trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
               onTap: () => context.push('/pro'),
             ),
             const Divider(height: 1, color: AppColors.border),
             ListTile(
               leading: const Icon(Icons.science_outlined, color: Color(0xFF8B5CF6)),
-              title: Text(AppLocalizations.of(context)!.scienceTitle),
-              subtitle: Text(AppLocalizations.of(context)!.scienceDescription, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+              title: Text(l.scienceTitle),
+              subtitle: Text(l.scienceDescription, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
               trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
               onTap: () => context.push('/science'),
+            ),
+            const Divider(height: 1, color: AppColors.border),
+            Consumer(
+              builder: (context, ref, _) {
+                final currentLocale = ref.watch(localeProvider);
+                final currentLang = languageOptions.firstWhere(
+                  (o) => o.code == currentLocale.languageCode,
+                  orElse: () => languageOptions[0],
+                );
+                return ListTile(
+                  leading: const Icon(Icons.language, color: Color(0xFF8B5CF6)),
+                  title: Text(l.selectLanguage),
+                  subtitle: Text(currentLang.label, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                  trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+                  onTap: () => _showLanguagePicker(context, ref),
+                );
+              },
             ),
             const Divider(height: 1, color: AppColors.border),
             StatefulBuilder(
               builder: (context, setState) => _SettingTile(
                 icon: Icons.notifications_outlined,
-                title: AppLocalizations.of(context)!.dailyReminder,
-                subtitle: AppLocalizations.of(context)!.reminderDesc,
+                title: l.dailyReminder,
+                subtitle: l.reminderDesc,
                 value: StorageService.instanceOrNull?.getNotificationsEnabled() ?? false,
                 onChanged: (_) {
                   final current = StorageService.instanceOrNull?.getNotificationsEnabled() ?? false;
@@ -112,7 +131,7 @@ class SettingsScreen extends ConsumerWidget {
             const Divider(height: 1, color: AppColors.border),
             const Spacer(),
             Text(
-              '${AppLocalizations.of(context)!.appName} v1.0.0',
+              '${l.appName} v1.0.0', // version is universal
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: AppLayout.paddingLg),
@@ -121,6 +140,58 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+void _showLanguagePicker(BuildContext context, WidgetRef ref) {
+  final currentLocale = ref.read(localeProvider);
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: AppColors.background,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (ctx) {
+      final l = AppLocalizations.of(ctx)!;
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40, height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              l.selectLanguage,
+              style: const TextStyle(
+                fontSize: 18, fontWeight: FontWeight.w700,
+                color: AppColors.text,
+              ),
+            ),
+            const SizedBox(height: 16),
+            ...languageOptions.map((opt) {
+              final isSelected = currentLocale.languageCode == opt.code;
+              return ListTile(
+                title: Text(opt.label, style: const TextStyle(fontSize: 16)),
+                trailing: isSelected
+                    ? const Icon(Icons.check, color: Color(0xFF6C63FF))
+                    : null,
+                onTap: () {
+                  ref.read(localeProvider.notifier).setLocale(opt.code);
+                  Navigator.pop(ctx);
+                },
+              );
+            }),
+            const SizedBox(height: 12),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 class _SettingTile extends StatelessWidget {

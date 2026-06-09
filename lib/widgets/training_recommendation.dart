@@ -61,7 +61,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${rec.mode.displayName} Lv.${rec.level}',
+                    '${rec.mode.localizedDisplayName(l)} Lv.${rec.level}',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -71,7 +71,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
                     maxLines: 1,
                   ),
                   Text(
-                    rec.reason,
+                    resolveReason(rec.reason, l),
                     style: const TextStyle(
                       fontSize: 11,
                       color: Color(0xFF94A3B8),
