@@ -31,7 +31,8 @@ class MilestoneState {
 class MilestoneNotifier extends Notifier<MilestoneState> {
   @override
   MilestoneState build() {
-    final acked = StorageService.instance.getMilestonesAck().toSet();
+    final store = StorageService.instanceOrNull;
+    final acked = store?.getMilestonesAck().toSet() ?? <String>{};
     // Dev-only sanity hook. Enable with
     //   flutter build ios --simulator --dart-define=SEED_MILESTONE=1
     // so the overlay can be verified end-to-end without playing a
@@ -117,7 +118,7 @@ class MilestoneNotifier extends Notifier<MilestoneState> {
     final nextPending = state.pending.where((e) => e.id != event.id).toList();
     final nextAcked = {...state.acknowledged, event.id};
     state = state.copyWith(pending: nextPending, acknowledged: nextAcked);
-    await StorageService.instance.saveMilestonesAck(nextAcked.toList());
+    StorageService.instanceOrNull?.saveMilestonesAck(nextAcked.toList());
   }
 
   /// Clear the pending queue (called when the overlay widget mounts
@@ -129,7 +130,7 @@ class MilestoneNotifier extends Notifier<MilestoneState> {
         ? <String>{}
         : {...state.acknowledged, ...state.pending.map((e) => e.id)};
     state = state.copyWith(pending: const [], acknowledged: acked);
-    StorageService.instance.saveMilestonesAck(acked.toList());
+    StorageService.instanceOrNull?.saveMilestonesAck(acked.toList());
   }
 
   bool _seen(String id) => state.acknowledged.contains(id);

@@ -13,16 +13,10 @@ class StreakNotifier extends Notifier<StreakData> {
       return fresh;
     }
 
-    // Auto check-in on build (app open)
-    final now = DateTime.now();
-    final updated = raw.checkIn(now);
-    if (updated) {
-      raw.save();
-    }
-
-    // Return the in-box object so subsequent `state` mutations persist via
-    // `state.save()`. We use `state = state` (below) to nudge Riverpod's
-    // state-change detection when needed.
+    // No auto check-in on build — the user must actively tap the fire
+    // icon or complete a daily challenge to trigger checkIn. This keeps
+    // the canRepairYesterday flow functional: if yesterday was missed, the
+    // repair button shows on the next manual check-in.
     return raw;
   }
 

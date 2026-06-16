@@ -13,7 +13,9 @@ class AchievementNotifier extends Notifier<Map<String, AchievementState>> {
   }
 
   void _load() {
-    final raw = StorageService.instance.getAchievements();
+    final store = StorageService.instanceOrNull;
+    if (store == null) return;
+    final raw = store.getAchievements();
     if (raw == null) {
       final map = <String, AchievementState>{};
       for (final a in allAchievements) {
@@ -36,8 +38,10 @@ class AchievementNotifier extends Notifier<Map<String, AchievementState>> {
   }
 
   void _save() {
+    final store = StorageService.instanceOrNull;
+    if (store == null) return;
     final list = state.values.map((s) => s.toJson()).toList();
-    StorageService.instance.saveAchievements(jsonEncode(list));
+    store.saveAchievements(jsonEncode(list));
   }
 
   /// Check and unlock achievements after a game result.
@@ -45,8 +49,9 @@ class AchievementNotifier extends Notifier<Map<String, AchievementState>> {
     GameResult result,
     int totalGames,
     int streak,
-    Map<String, int> modeLevels,
-  ) {
+    Map<String, int> modeLevels, {
+    int dailyCompletedCount = 0,
+  }) {
     bool changed = false;
 
     for (final def in allAchievements) {
@@ -73,7 +78,7 @@ class AchievementNotifier extends Notifier<Map<String, AchievementState>> {
           meets = (modeLevels[def.gameMode] ?? 0) >= def.threshold;
           break;
         case AchievementType.dailyChallenge:
-          // tracked separately — simplified check
+          meets = dailyCompletedCount >= def.threshold;
           break;
         case AchievementType.totalScore:
           meets = result.score >= def.threshold;

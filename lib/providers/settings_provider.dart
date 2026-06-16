@@ -19,7 +19,8 @@ class Settings {
 class SettingsNotifier extends Notifier<Settings> {
   @override
   Settings build() {
-    final store = StorageService.instance;
+    final store = StorageService.instanceOrNull;
+    if (store == null) return const Settings();
     return Settings(
       soundEnabled: store.loadSoundEnabled(),
       hapticEnabled: store.loadHapticEnabled(),
@@ -28,13 +29,13 @@ class SettingsNotifier extends Notifier<Settings> {
 
   Future<void> toggleSound() async {
     final newVal = !state.soundEnabled;
-    await StorageService.instance.saveSoundEnabled(newVal);
+    StorageService.instanceOrNull?.saveSoundEnabled(newVal);
     state = state.copyWith(soundEnabled: newVal);
   }
 
   Future<void> toggleHaptic() async {
     final newVal = !state.hapticEnabled;
-    await StorageService.instance.saveHapticEnabled(newVal);
+    StorageService.instanceOrNull?.saveHapticEnabled(newVal);
     state = state.copyWith(hapticEnabled: newVal);
   }
 }

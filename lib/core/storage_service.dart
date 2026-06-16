@@ -10,6 +10,27 @@ import '../models/streak_data.dart';
 import '../models/cognitive_profile.dart';
 import '../providers/daily_provider.dart';
 
+/// Safe alternative to [Hive.box] that returns `null` instead of throwing.
+/// Callers should check the result or use `?.` chaining.
+Box<dynamic>? safeBox(String name) {
+  try {
+    if (!Hive.isBoxOpen(name)) return null;
+    return Hive.box(name);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Typed variant for non-nullable scenarios — returns a fallback if unavailable.
+Box<T>? safeBoxT<T>(String name) {
+  try {
+    if (!Hive.isBoxOpen(name)) return null;
+    return Hive.box<T>(name);
+  } catch (_) {
+    return null;
+  }
+}
+
 class StorageService {
   static const String _progressBox = 'progress';
   static const String _settingsBox = 'settings';
@@ -358,4 +379,14 @@ class StorageService {
       _settingsBoxRef.put(key, value);
   Future<void> deleteSetting(String key) =>
       _settingsBoxRef.delete(key);
+
+  // ─── Daily challenge counter ───────────────────────────────
+  int getDailyChallengeCount() {
+    final v = _settingsBoxRef.get('dailyChallengeCount');
+    return (v is int) ? v : 0;
+  }
+
+  Future<void> incrementDailyChallengeCount() async {
+    await _settingsBoxRef.put('dailyChallengeCount', getDailyChallengeCount() + 1);
+  }
 }

@@ -18,12 +18,14 @@ import '../providers/tournament_provider.dart';
 import '../providers/streak_provider.dart';
 import '../providers/milestone_provider.dart';
 import '../core/storage_service.dart';
+import '../services/ad_config.dart';
 import 'base_game.dart';
 import 'quick_tap/quick_tap_game.dart';
 import 'color_clash/color_clash_game.dart';
 import 'dual_n_back/dual_n_back_game.dart';
 import 'visual_search/visual_search_game.dart';
 import 'focus_track/focus_track_game.dart';
+import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
 import 'game_strings.dart';
@@ -229,7 +231,7 @@ class _GameShellState extends ConsumerState<GameShell>
       final currentAge = cognitiveNotifier.lastComputedAge;
       final previousAge = cognitiveNotifier.previousAge;
       final streakData = ref.read(streakProvider);
-      final gameCount = (StorageService.instance.loadGameCount() + 1);
+      final gameCount = (StorageService.instanceOrNull?.loadGameCount() ?? 0) + 1;
       ref.read(milestoneProvider.notifier).evaluate(
             gameCount: gameCount,
             currentAge: currentAge,
@@ -292,9 +294,12 @@ class _GameShellState extends ConsumerState<GameShell>
 
   void _tryShowInterstitial() {
     _gameCount++;
+    // Pro users get ad-free experience
+    final sub = ref.read(subscriptionProvider);
+    if (sub.isPro) return;
     if (_gameCount % 3 == 0) {
       AdServiceManager.instance.showInterstitial(
-        adUnitId: 'ca-app-pub-3940256099942544/1033173712',
+        adUnitId: AdConfig.interstitialGame,
       );
     }
   }
@@ -357,8 +362,35 @@ class _GameShellState extends ConsumerState<GameShell>
     _strings = GameStrings.from(l10n);
     _game?.setStrings(_strings);
 
-
-    return Container(
+    return PopScope(
+      canPop: _result != null,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l10n.confirmQuit),
+            content: Text(l10n.confirmQuitMsg),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(l10n.cancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: Text(l10n.confirmQuit),
+              ),
+            ],
+          ),
+        );
+        if (confirmed == true && context.mounted) {
+          _ticker.stop();
+          if (context.canPop()) {
+            context.pop();
+          }
+        }
+      },
+      child: Container(
       color: AppColors.background,
       child: Stack(
         children: [
@@ -399,6 +431,7 @@ class _GameShellState extends ConsumerState<GameShell>
           if (_showTutorial) _buildTutorialOverlay(),
         ],
       ),
+    ),
     );
   }
 

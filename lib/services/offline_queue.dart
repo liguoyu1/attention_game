@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import '../core/storage_service.dart';
 
 class QueuedRequest {
@@ -26,7 +27,9 @@ class QueuedRequest {
 class OfflineQueue {
   static final OfflineQueue instance = OfflineQueue._();
   OfflineQueue._();
-  
+
+  static const String _baseUrl = 'https://attention-api-production.up.railway.app';
+
   final List<QueuedRequest> _queue = [];
   bool _processing = false;
 
@@ -42,14 +45,37 @@ class OfflineQueue {
     while (_queue.isNotEmpty) {
       final req = _queue.first;
       try {
-        // Attempt to send — simplified
-        req.retryCount++;
-        _queue.removeAt(0);
-        debugPrint('OfflineQueue: processed ${req.method} ${req.path}');
+        final uri = Uri.parse('$_baseUrl${req.path}');
+        late http.Response response;
+        switch (req.method.toUpperCase()) {
+          case 'GET':
+            response = await http.get(uri).timeout(const Duration(seconds: 10));
+          case 'POST':
+            response = await http
+                .post(uri, headers: {'Content-Type': 'application/json'}, body: req.body != null ? jsonEncode(req.body) : null)
+                .timeout(const Duration(seconds: 10));
+          case 'PUT':
+            response = await http
+                .put(uri, headers: {'Content-Type': 'application/json'}, body: req.body != null ? jsonEncode(req.body) : null)
+                .timeout(const Duration(seconds: 10));
+          case 'DELETE':
+            response = await http.delete(uri).timeout(const Duration(seconds: 10));
+          default:
+            throw UnsupportedError('Unsupported HTTP method: ${req.method}');
+        }
+        if (response.statusCode >= 200 && response.statusCode < 300) {
+          _queue.removeAt(0);
+          debugPrint('OfflineQueue: sent ${req.method} ${req.path} (${response.statusCode})');
+        } else {
+          throw http.ClientException('HTTP ${response.statusCode}: ${response.body}');
+        }
       } catch (e) {
+        req.retryCount++;
         if (req.retryCount >= 3) {
           _queue.removeAt(0);
-          debugPrint('OfflineQueue: dropped ${req.path} after 3 retries');
+          debugPrint('OfflineQueue: dropped ${req.path} after 3 retries: $e');
+        } else {
+          debugPrint('OfflineQueue: retry ${req.retryCount} for ${req.path}: $e');
         }
         break;
       }

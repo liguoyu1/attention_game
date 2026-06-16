@@ -5,6 +5,7 @@ import 'core/theme.dart';
 import 'i18n/app_localizations.dart';
 import 'models/game_mode.dart';
 import 'providers/locale_provider.dart';
+import 'providers/connectivity_provider.dart';
 import 'widgets/milestone_overlay.dart';
 import 'screens/home_screen.dart';
 import 'screens/level_select_screen.dart';
@@ -171,12 +172,61 @@ final GoRouter appRouter = GoRouter(
 /// Private navigator key for GoRouter.
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
+/// Application-level error boundary widget.
+/// Catches unhandled Flutter errors and shows a graceful recovery screen
+/// instead of a white screen of death.
+class _ErrorBoundary extends StatelessWidget {
+  final FlutterErrorDetails details;
+  const _ErrorBoundary(this.details);
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFFF8FAFC),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('⚠️', style: TextStyle(fontSize: 48)),
+              const SizedBox(height: 16),
+              Text(
+                '出了点问题',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700, color: const Color(0xFF1E293B),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '应用遇到了意外错误，请重启应用。',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: const Color(0xFF64748B), fontSize: 14),
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: () => _rootNavigatorKey.currentState?.popAndPushNamed('/'),
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('重新启动'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF6C63FF),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class AttentionForgeApp extends ConsumerWidget {
   const AttentionForgeApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentLocale = ref.watch(localeProvider);
+    final isOnline = ref.watch(connectivityProvider).valueOrNull ?? true;
 
     return MaterialApp.router(
       title: 'Attention Forge',
@@ -187,11 +237,41 @@ class AttentionForgeApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       locale: currentLocale,
       builder: (context, child) {
-        // Stack the global milestone overlay on top of the routed child
-        // so celebrations survive navigation and tab switches.
+        // Global error boundary — catches unhandled flutter errors
+        ErrorWidget.builder = (details) => _ErrorBoundary(details);
+
         return Stack(
           children: [
             child ?? const SizedBox.shrink(),
+            // Offline banner at top
+            if (!isOnline)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Material(
+                  color: const Color(0xFFFEF3C7),
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.wifi_off_rounded, size: 16, color: Color(0xFF92400E)),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              '网络已断开，部分功能不可用',
+                              style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            // Global milestone overlay on top
             const Positioned(
               top: 0,
               left: 0,

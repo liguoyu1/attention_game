@@ -36,13 +36,15 @@ class AuthNotifier extends Notifier<AuthState> {
   }
 
   Future<void> _initialize() async {
-    final token = StorageService.instance.getAuthToken();
-    final playerId = StorageService.instance.getPlayerId();
-    final email = StorageService.instance.getEmail();
+    final store = StorageService.instanceOrNull;
+    if (store == null) return;
+    final token = store.getAuthToken();
+    final playerId = store.getPlayerId();
+    final email = store.getEmail();
 
     if (token != null && playerId != null && email != null && email.isNotEmpty) {
       // Has email → truly authenticated (registered/logged in)
-      final displayName = StorageService.instance.getDisplayName();
+      final displayName = store.getDisplayName();
       state = AuthState(
         status: AuthStatus.authenticated,
         token: token,
@@ -102,13 +104,13 @@ class AuthNotifier extends Notifier<AuthState> {
     final displayName = data['displayName'] as String?;
 
     if (token != null) {
-      await StorageService.instance.saveAuthToken(token);
+      StorageService.instanceOrNull?.saveAuthToken(token);
       // Sync token to ApiClient so subsequent API calls use the JWT
       await _api.setToken(token);
     }
-    if (playerId != null) await StorageService.instance.savePlayerId(playerId);
-    if (email != null) await StorageService.instance.saveEmail(email);
-    if (displayName != null) await StorageService.instance.saveDisplayName(displayName);
+    if (playerId != null) StorageService.instanceOrNull?.savePlayerId(playerId);
+    if (email != null) StorageService.instanceOrNull?.saveEmail(email);
+    if (displayName != null) StorageService.instanceOrNull?.saveDisplayName(displayName);
 
     state = AuthState(
       status: AuthStatus.authenticated,
@@ -120,7 +122,7 @@ class AuthNotifier extends Notifier<AuthState> {
   }
 
   Future<void> logout() async {
-    await StorageService.instance.clearAuth();
+    StorageService.instanceOrNull?.clearAuth();
     state = const AuthState(status: AuthStatus.anonymous);
   }
 }

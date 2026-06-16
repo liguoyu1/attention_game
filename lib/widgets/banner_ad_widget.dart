@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../core/constants.dart';
+import '../providers/subscription_provider.dart';
+import '../services/ad_config.dart';
 
 /// Banner ad widget matching the home screen card style.
-class BannerAdWidget extends StatefulWidget {
+/// Automatically hides when the user has an active Pro subscription or trial.
+class BannerAdWidget extends ConsumerStatefulWidget {
   const BannerAdWidget({super.key});
 
   @override
-  State<BannerAdWidget> createState() => _BannerAdWidgetState();
+  ConsumerState<BannerAdWidget> createState() => _BannerAdWidgetState();
 }
 
-class _BannerAdWidgetState extends State<BannerAdWidget> {
+class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
 
@@ -21,8 +25,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   }
 
   void _createBannerAd() {
+    _bannerAd?.dispose();
     _bannerAd = BannerAd(
-      adUnitId: _testAdUnitId,
+      adUnitId: AdConfig.bannerGame,
       size: AdSize.largeBanner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -46,6 +51,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
+    // Pro users get ad-free experience
+    final isPro = ref.watch(subscriptionProvider).isPro;
+    if (isPro) return const SizedBox.shrink();
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -71,6 +80,3 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     );
   }
 }
-
-/// Test banner ad unit ID — replace with your own in production.
-const String _testAdUnitId = 'ca-app-pub-3940256099942544/2934735716';

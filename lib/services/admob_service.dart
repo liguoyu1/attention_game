@@ -1,13 +1,12 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'ad_config.dart';
 import 'ad_service.dart';
 
-/// Google AdMob implementation of AdService.
+/// Google AdMob 广告服务实现。
 ///
-/// Test ad unit IDs (Android/iOS):
-///   Rewarded: ca-app-pub-3940256099942544/5224354917
-///   Interstitial: ca-app-pub-3940256099942544/1033173712
+/// Ad Unit ID 统一从 [AdConfig] 读取。
 class GoogleAdMobService implements AdService {
   final String rewardedAdUnitId;
   final String interstitialAdUnitId;
@@ -18,8 +17,8 @@ class GoogleAdMobService implements AdService {
   bool _isLoadingInterstitial = false;
 
   GoogleAdMobService({
-    this.rewardedAdUnitId = 'ca-app-pub-3940256099942544/5224354917',
-    this.interstitialAdUnitId = 'ca-app-pub-3940256099942544/1033173712',
+    this.rewardedAdUnitId = AdConfig.rewardedFreeze,
+    this.interstitialAdUnitId = AdConfig.interstitialGame,
   }) {
     _loadRewarded();
     _loadInterstitial();
@@ -74,15 +73,8 @@ class GoogleAdMobService implements AdService {
     }
 
     final completer = Completer<AdRewardResult>();
-    ad.show(
-      onUserEarnedReward: (ad, reward) {
-        debugPrint('AdMob: user earned reward: ${reward.amount} ${reward.type}');
-        onReward();
-        completer.complete(AdRewardResult.completed);
-      },
-    );
 
-    // Override the dismissed callback to handle skip/fail
+    // Set callbacks BEFORE show() to avoid race (user closing ad before override)
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (dismissedAd) {
         _rewardedAd = null;
@@ -100,7 +92,24 @@ class GoogleAdMobService implements AdService {
       },
     );
 
-    return completer.future;
+    ad.show(
+      onUserEarnedReward: (ad, reward) {
+        debugPrint('AdMob: user earned reward: ${reward.amount} ${reward.type}');
+        onReward();
+        completer.complete(AdRewardResult.completed);
+      },
+    );
+
+    // 1s timeout: 广告1s不返回则跳过，避免卡UI
+    return completer.future.timeout(
+      const Duration(seconds: 1),
+      onTimeout: () {
+        debugPrint('AdMob: rewarded ad timeout (1s) treating as skipped');
+        _rewardedAd = null;
+        _loadRewarded();
+        return AdRewardResult.skipped;
+      },
+    );
   }
 
   @override

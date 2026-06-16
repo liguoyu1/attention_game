@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/daily_provider.dart';
+import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 
 class DailyCard extends ConsumerWidget {
@@ -15,10 +16,11 @@ class DailyCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final challenge = ref.watch(dailyProvider);
-    final storage = StorageService.instance;
+    final storage = StorageService.instanceOrNull;
     final extraAttemptUsed =
         ref.watch(dailyProvider.notifier).extraAttemptUsed;
-    final showAdButton = challenge.completed && !extraAttemptUsed;
+    final isPro = ref.watch(subscriptionProvider).isPro;
+    final showAdButton = !isPro && challenge.completed && !extraAttemptUsed;
 
     debugPrint('🟢 [DailyCard.build] completed=${challenge.completed}, extraAttemptUsed=$extraAttemptUsed, showAdButton=$showAdButton, score=${challenge.score}, stars=${challenge.stars}, mode=${challenge.mode.name}, level=${challenge.level}, compact=$compact');
 
@@ -32,13 +34,13 @@ class DailyCard extends ConsumerWidget {
 
     if (compact) {
       return GestureDetector(
-        onTap: challenge.completed
+        onTap: (challenge.completed && !isPro)
             ? null
             : () {
-                if (storage.hasSeenDailyTutorial()) {
+                if (storage?.hasSeenDailyTutorial() ?? false) {
                   _startDailyChallenge(context, challenge);
                 } else {
-                  storage.markDailyTutorialSeen();
+                  storage?.markDailyTutorialSeen();
                   context.push('/tutorial/daily');
                 }
               },
@@ -143,13 +145,13 @@ class DailyCard extends ConsumerWidget {
     }
 
     return GestureDetector(
-      onTap: challenge.completed
+      onTap: (challenge.completed && !isPro)
           ? null
           : () {
-              if (storage.hasSeenDailyTutorial()) {
+              if (storage?.hasSeenDailyTutorial() ?? false) {
                 _startDailyChallenge(context, challenge);
               } else {
-                storage.markDailyTutorialSeen();
+                storage?.markDailyTutorialSeen();
                 context.push('/tutorial/daily');
               }
             },
@@ -375,10 +377,10 @@ class DailyCard extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l.adRewardDaily)),
         );
-        if (StorageService.instance.hasSeenDailyTutorial()) {
+        if (StorageService.instanceOrNull?.hasSeenDailyTutorial() ?? false) {
           _startDailyChallenge(context, challenge);
         } else {
-          StorageService.instance.markDailyTutorialSeen();
+          StorageService.instanceOrNull?.markDailyTutorialSeen();
           context.push('/tutorial/daily');
         }
       case AdRewardResult.skipped:

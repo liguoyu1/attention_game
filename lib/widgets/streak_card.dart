@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/streak_provider.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
 class StreakCard extends ConsumerWidget {
@@ -171,7 +172,7 @@ class _AdFreezeButton extends ConsumerWidget {
   Future<void> _watchAdForFreeze(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context)!;
     final result = await AdServiceManager.instance.showRewarded(
-      adUnitId: 'ca-app-pub-3940256099942544/5224354917',
+      adUnitId: AdConfig.rewardedFreeze,
       onReward: () {
         ref.read(streakProvider.notifier).addFreeze(1);
       },

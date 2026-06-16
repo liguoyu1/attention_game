@@ -151,7 +151,8 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
     if (_gameOver) return;
     _gameOver = true;
 
-    final mode = _currentMode!;
+    final mode = _currentMode;
+    if (mode == null) return;
     final gameLevel = ((_currentAbstract - 1) ~/ 5 + 1).clamp(1, 20);
     ref.read(assessmentProvider.notifier).recordStageResult(
       mode: mode,
@@ -492,6 +493,23 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           const SizedBox(height: 18),
           ...perMode.map((e) => _modeRow(e.$1, e.$2, trend.momentum[e.$1.name] ?? 0.0)),
           const SizedBox(height: 24),
+          // Bonus session button — only after free session completed
+          SizedBox(
+            width: double.infinity, height: 52,
+            child: FilledButton(
+              onPressed: () {
+                ref.read(assessmentProvider.notifier).unlockBonusSession();
+                ref.invalidate(assessmentProvider);
+                // Refresh screen to start bonus session
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF8B5CF6),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              ),
+              child: Text('${l.abilityAssessment}（+）', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            ),
+          ),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity, height: 52,
             child: FilledButton(

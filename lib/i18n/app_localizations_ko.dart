@@ -434,47 +434,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get milestoneWeekStreak7Sub => '꾸준함이 가장 큰 성장을 만듭니다.';
 
   @override
-  String get freeTrial => '7일 무료 체험 시작';
-
-  @override
   String trialActiveBanner(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'days',
-      one: 'day',
-    );
-    return '✨ Free trial active — $days $_temp0 remaining';
+    return '✨ 무료 체험 중 — $days일 남음';
   }
 
   @override
-  String get trialActiveSubtext =>
-      'Enjoy full Pro access. Upgrade anytime before it ends to keep it.';
+  String get trialActiveSubtext => 'Pro 모든 기능을 즐기세요. 종료 전에 언제든지 업그레이드할 수 있습니다.';
 
   @override
-  String get trialExpiredBanner => '⏰ Your 3-day free trial has ended';
+  String get trialExpiredBanner => '⏰ 3일 무료 체험이 종료되었습니다';
 
   @override
-  String get trialExpiredSubtext =>
-      'Subscribe now to continue accessing detailed analytics, history, and Pro-only insights.';
+  String get trialExpiredSubtext => '상세 분석, 기록, Pro 전용 인사이트에 계속 액세스하려면 지금 구독하세요.';
 
   @override
-  String get abilityAssessment => 'Ability Check';
+  String get abilityAssessment => '능력 체크';
 
   @override
-  String get abilityAssessmentSubtitle => '5-min cognitive profile';
+  String get abilityAssessmentSubtitle => '5분 인지 프로필';
 
   @override
-  String get abilityAssessmentCta => 'Start';
+  String get abilityAssessmentCta => '시작';
 
   @override
-  String get repairYesterday => 'Ad: back-fill';
+  String get repairYesterday => '광고로 보충';
 
   @override
-  String get repairSuccess => 'Yesterday back-filled — streak preserved!';
+  String get repairSuccess => '어제 분을 보충 — 연속 기록 유지!';
 
   @override
-  String get repairFailed => 'No missed day to back-fill.';
+  String get repairFailed => '보충이 필요한 날이 없습니다.';
 
   @override
   String proOnly(Object plan) {
@@ -802,6 +791,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adNotCompleted => '광고가 완료되지 않았습니다';
 
   @override
+  String get adRepairYesterday => '광고 시청하여 어제 복구';
+
+  @override
   String get achievementUnlocked => '업적 해제!';
 
   @override
@@ -824,8 +816,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scienceMemory => '기억력 — Dual N-Back';
 
   @override
-  String get scienceMemoryDesc =>
-      '고전적 작업 기억 훈련. 연구에 따르면 N-Back이 유동 지능을 향상시킵니다.';
+  String get scienceMemoryDesc => '고전적 작업 기억 훈련. 연구에 따르면 N-Back이 유동 지능을 향상시킵니다.';
 
   @override
   String get scienceInhibition => '억제력 — Stroop 효과';
@@ -837,34 +828,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scienceReaction => '반응력 — 선택 반응 시간';
 
   @override
-  String get scienceReactionDesc =>
-      'Hick의 법칙: 선택지가 많을수록 반응이 느려집니다. 빠른 의사결정 훈련.';
+  String get scienceReactionDesc => 'Hick의 법칙: 선택지가 많을수록 반응이 느려집니다. 빠른 의사결정 훈련.';
 
   @override
   String get scienceFocus => '집중력 — 지속적 주의력';
 
   @override
-  String get scienceFocusDesc =>
-      '지속적 주의력은 인지 기능의 기초입니다. 추적 과제를 통해 안정적인 집중력 훈련.';
+  String get scienceFocusDesc => '지속적 주의력은 인지 기능의 기초입니다. 추적 과제를 통해 안정적인 집중력 훈련.';
 
   @override
   String get abilityTracking => '능력 추적';
 
   @override
-  String get tutorialDesc1 =>
-      '인지과학 기반 두뇌 훈련\n5가지 핵심 게임 × 20레벨\n매일 10분, 집중력과 기억력 향상';
+  String get tutorialDesc1 => '인지과학 기반 두뇌 훈련\n5가지 핵심 게임 × 20레벨\n매일 10분, 집중력과 기억력 향상';
 
   @override
-  String get tutorialDesc2 =>
-      'Quick Tap — 반응력\nColor Clash — 억제 통제\nDual N-Back — 작업 기억\nVisual Search — 시각 탐색\nFocus Track — 지속적 주의력';
+  String get tutorialDesc2 => 'Quick Tap — 반응력\nColor Clash — 억제 통제\nDual N-Back — 작업 기억\nVisual Search — 시각 탐색\nFocus Track — 지속적 주의력';
 
   @override
-  String get tutorialDesc3 =>
-      '각 세션 후 인지 프로필 업데이트\n레이더 차트로 5차원 능력 추세\n연속 로그인으로 훈련 리듬 유지';
+  String get tutorialDesc3 => '각 세션 후 인지 프로필 업데이트\n레이더 차트로 5차원 능력 추세\n연속 로그인으로 훈련 리듬 유지';
 
   @override
-  String get tutorialDesc4 =>
-      '모드를 선택하고 1레벨부터 시작\n일일 도전 완료로 추가 보상\nPro 업그레이드로 모든 기능 해제';
+  String get tutorialDesc4 => '모드를 선택하고 1레벨부터 시작\n일일 도전 완료로 추가 보상\nPro 업그레이드로 모든 기능 해제';
 
   @override
   String get recentTrend => '최근 추세';
@@ -996,8 +981,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get achieveDaily30Desc => '일일 도전 30회 완료';
 
   @override
-  String get scienceFooter =>
-      '정기적인 훈련은 인지 기능을 크게 향상시킵니다 (Ball et al., 2002).\n매일 10-15분이 가장 좋습니다.';
+  String get scienceFooter => '정기적인 훈련은 인지 기능을 크게 향상시킵니다 (Ball et al., 2002).\n매일 10-15분이 가장 좋습니다.';
 
   @override
   String get currentAbility => '현재 능력';
@@ -1022,6 +1006,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get redirectingToPayment => '결제 페이지로 이동 중...';
+
+  @override
+  String get freeTrial => '7일 무료 체험 시작';
 
   @override
   String autoRenew(Object price) {
@@ -1077,8 +1064,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainsSustainedAttention => '훈련: 지속적 주의력';
 
   @override
-  String get tutorialQuickTapDesc =>
-      '화면에 나타나는 도형을 탭하세요.\n반응이 빠르고 정확할수록 점수가 높아집니다.';
+  String get tutorialQuickTapDesc => '화면에 나타나는 도형을 탭하세요.\n반응이 빠르고 정확할수록 점수가 높아집니다.';
 
   @override
   String get tutorialQuickTapStep1 => '타겟 도형이 무작위 위치에 나타납니다';
@@ -1093,8 +1079,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialQuickTapTip => '양쪽에 타겟이 나타나면 양손으로 탭하면 더 빠릅니다!';
 
   @override
-  String get tutorialColorClashDesc =>
-      '단어의 의미를 무시하고 글자의 색상을 선택하세요.\n두뇌는 자동적인 읽기 반응을 억제해야 합니다.';
+  String get tutorialColorClashDesc => '단어의 의미를 무시하고 글자의 색상을 선택하세요.\n두뇌는 자동적인 읽기 반응을 억제해야 합니다.';
 
   @override
   String get tutorialColorClashStep1 => '색상이 있는 단어가 화면에 표시됩니다';
@@ -1109,8 +1094,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialColorClashTip => '단어가 아닌 색상에 집중하세요. 살짝 눈을 가늘게 뜨면 도움이 됩니다!';
 
   @override
-  String get tutorialDualNBackDesc =>
-      'N단계 전의 위치와 문자를 모두 기억하세요.\n고전적인 작업 기억 훈련 패러다임입니다.';
+  String get tutorialDualNBackDesc => 'N단계 전의 위치와 문자를 모두 기억하세요.\n고전적인 작업 기억 훈련 패러다임입니다.';
 
   @override
   String get tutorialDualNBackStep1 => '그리드를 관찰하세요 — 칸이 빛나고 문자가 발음됩니다';
@@ -1122,12 +1106,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialDualNBackStep3 => '현재 문자가 N단계 전과 일치하는지도 함께 판단하세요';
 
   @override
-  String get tutorialDualNBackTip =>
-      'N=1부터 시작하세요. 정확도 80%에 도달하면 자동으로 N이 증가합니다.';
+  String get tutorialDualNBackTip => 'N=1부터 시작하세요. 정확도 80%에 도달하면 자동으로 N이 증가합니다.';
 
   @override
-  String get tutorialVisualSearchDesc =>
-      '다른 모든 항목과 다른 하나를 찾으세요.\n시각적 탐색 및 식별 능력을 훈련합니다.';
+  String get tutorialVisualSearchDesc => '다른 모든 항목과 다른 하나를 찾으세요.\n시각적 탐색 및 식별 능력을 훈련합니다.';
 
   @override
   String get tutorialVisualSearchStep1 => '비슷한 항목들의 그리드가 표시됩니다';
@@ -1139,12 +1121,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialVisualSearchStep3 => '최대한 빨리 다른 항목을 탭하세요';
 
   @override
-  String get tutorialVisualSearchTip =>
-      '무작위로 찾지 말고, 왼쪽에서 오른쪽, 위에서 아래로 체계적으로 스캔하세요.';
+  String get tutorialVisualSearchTip => '무작위로 찾지 말고, 왼쪽에서 오른쪽, 위에서 아래로 체계적으로 스캔하세요.';
 
   @override
-  String get tutorialFocusTrackDesc =>
-      '움직이는 점들을 추적하고 미묘한 변화를 감지하세요.\n지속적 주의력과 경계심을 훈련합니다.';
+  String get tutorialFocusTrackDesc => '움직이는 점들을 추적하고 미묘한 변화를 감지하세요.\n지속적 주의력과 경계심을 훈련합니다.';
 
   @override
   String get tutorialFocusTrackStep1 => '여러 점이 화면에서 무작위로 움직입니다';
@@ -1156,77 +1136,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialFocusTrackStep3 => '시간이 다 되기 전에 변화한 점을 탭하세요';
 
   @override
-  String get tutorialFocusTrackTip =>
-      '각 점을 쫓지 마세요. 넓은 시야를 유지하고 주변시로 변화를 감지하세요.';
+  String get tutorialFocusTrackTip => '각 점을 쫓지 마세요. 넓은 시야를 유지하고 주변시로 변화를 감지하세요.';
 
   @override
-  String get gotIt => 'Got It';
+  String get gotIt => '알겠습니다';
 
   @override
-  String get dailyTutorialDesc =>
-      'A new challenge every day! Complete the daily challenge to earn bonus rewards and keep your streak going.';
+  String get dailyTutorialDesc => '매일 새로운 도전! 데일리 챌린지를 완료하여 보너스를 획득하고 스트릭을 유지하세요.';
 
   @override
-  String get dailyTutorialBenefit => 'Bonus rewards & streak progress';
+  String get dailyTutorialBenefit => '보너스 보상 및 스트릭 진행';
 
   @override
-  String get dailyTutorialRule1 =>
-      'Each day you get a random game mode and level to play';
+  String get dailyTutorialRule1 => '매일 무작위 게임 모드와 레벨이 제공됩니다';
 
   @override
-  String get dailyTutorialRule2 =>
-      'Complete the challenge to earn bonus points and stars';
+  String get dailyTutorialRule2 => '도전을 완료하여 보너스 포인트와 별을 획득하세요';
 
   @override
-  String get dailyTutorialRule3 =>
-      'Daily challenges reset at midnight — don\'t miss them!';
+  String get dailyTutorialRule3 => '데일리 챌린지는 자정에 초기화됩니다 — 놓치지 마세요!';
 
   @override
-  String get dailyTutorialTip =>
-      'Daily challenges are the best way to maintain your training consistency and streak!';
-
-  @override
-  String assessmentStageIntro(Object stage, Object total, Object mode) =>
-      '$stage/$total 스테이지: $mode';
-
-  @override
-  String get assessmentCompleted => '능력 테스트 완료!';
-
-  @override
-  String get assessmentStart => '테스트 시작';
-
-  @override
-  String get assessmentConfirmQuit => '테스트를 종료할까요? 진행 상황이 사라집니다.';
-
-  @override
-  String get starsShort => '별점';
-
-  @override
-  String difficultyLabel(Object level) => '난이도: $level';
-
-  @override
-  String get detailBreakdown => '세부 내역';
-
-  @override
-  String get averageLabel => '평균';
-
-  @override
-  String get returnString => '홈';
-
-  @override
-  String get assessmentOverallLabel => '종합 능력';
-
-  @override
-  String assessmentTrendBetter(Object diff) => '↑ 지난번보다 $diff점 향상';
-
-  @override
-  String assessmentTrendWorse(Object diff) => '↓ 지난번보다 $diff점 하락';
+  String get dailyTutorialTip => '데일리 챌린지는 훈련 일관성과 스트릭을 유지하는 최고의 방법입니다!';
 
   @override
   String get expiryWarningTomorrow => '⚠️ Pro 멤버십이 내일 만료됩니다. 계속 이용하려면 갱신하세요.';
 
   @override
-  String expiryWarningDays(Object days) => '⚠️ Pro 멤버십이 $days일 후에 만료됩니다.';
+  String expiryWarningDays(int days) {
+    return '⚠️ Pro 멤버십이 $days일 후에 만료됩니다.';
+  }
 
   @override
   String get renewNow => '지금 갱신 →';
@@ -1238,7 +1177,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get checkInDone => '체크인 완료!';
 
   @override
-  String streakDaysRow(Object count) => '$count일 연속 훈련';
+  String streakDaysRow(int count) {
+    return '$count일 연속 훈련';
+  }
 
   @override
   String get continueTrainingBtn => '훈련 계속하기';
@@ -1247,13 +1188,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get thisWeekCheckIn => '이번 주 체크인';
 
   @override
-  String longestRecord(Object days) => '🏅 최장 기록: $days일';
+  String longestRecord(int days) {
+    return '🏅 최장 기록: $days일';
+  }
 
   @override
   String get debugStreakTitle => '디버그: 스트릭 일수 설정';
 
   @override
-  String debugStreakSet(Object days) => '스트릭이 $days일로 설정되었습니다';
+  String debugStreakSet(int days) {
+    return '스트릭이 $days일로 설정되었습니다';
+  }
 
   @override
   String get logoutTitle => '로그아웃';
@@ -1267,92 +1212,339 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get selectLanguage => '언어 선택';
 
-  @override String get abilityTest => '종합 능력 테스트';
-  @override String get abilityTestSubtitle => '5가지 모드 · 능력 평가';
-  @override String get abilityTestSubtitleFull => '5가지 모드 무작위 출제 · 각 능력 평가';
-  @override String get startTest => '테스트 시작';
-  @override String get abilityLevelExcellent => '탁월';
-  @override String get abilityLevelGood => '우수';
-  @override String get abilityLevelAverage => '보통';
-  @override String get abilityLevelNeedsWork => '개선 필요';
-  @override String get abilityLevelBeginner => '입문';
-  @override String trainingReasonImprove(Object dim) => '${dim} 향상';
-  @override String trainingReasonCurrentScore(Object score) => '현재 $score점';
-  @override String get trainingReasonBeginner => '초급 트레이닝';
-  @override String trainingReasonStrengthen(Object dim) => '${dim} 강화';
-  @override String get trainingReasonComprehensive => '종합 트레이닝';
-  @override String get trainingReasonKeepFit => '종합 트레이닝 · 상태 유지';
-  @override String get dailyAdButton => '광고 시청+';
-  @override String get dailyAdButtonFull => '광고 보고 다시 도전';
-  @override String get adRewardDaily => '✅ 추가 도전 기회를 획득했습니다!';
-  @override String get adFailed => '광고가 완료되지 않았습니다. 다시 시도해주세요';
-  @override String get abilityTestAdButton => '광고 시청+';
-  @override String get abilityTestAdButtonFull => '광고 보고 다시 테스트';
-  @override String get adRewardAbilityTest => '✅ 추가 테스트 기회를 획득했습니다!';
-  @override String get dailyTestLimitReached => '오늘의 무료 테스트 횟수를 모두 사용했습니다. Pro로 업그레이드하여 무제한 이용하세요.';
-  @override String get abilityTestWelcome => '종합 능력 테스트';
-  @override String get abilityTestWelcomeSub => '5가지 모드 무작위 출제 · 당신의 능력을 테스트';
-  @override String get infoCardRandom => '무작위 순서';
-  @override String get infoCardRandomDesc => '5가지 모드가 한 세션에서 무작위로 출제되어 인지 능력을 종합적으로 평가합니다';
-  @override String get infoCardAssessment => '능력 평가';
-  @override String get infoCardAssessmentDesc => '결과에 따라 반응력, 억제 통제, 작업 기억, 시각적 주의력, 지속적 집중력을 평가';
-  @override String get infoCardReport => '능력 보고서';
-  @override String get infoCardReportDesc => '각 능력 점수와 레벨을 확인하고 강점과 개선 방향을 파악';
-  @override String get testOrder => '테스트 순서';
-  @override String roundNOf5(Object n) => '제 $n / 5 라운드';
-  @override String get ready => '준비 시작';
-  @override String roundComplete(Object n) => '$n/5 완료';
-  @override String scoreLabel(Object score) => '점수: $score';
-  @override String accuracyLabel(Object pct) => '정확도: $pct%';
-  @override String get preparingNextRound => '다음 라운드 준비 중...';
-  @override String get testComplete => '테스트 완료!';
-  @override String get generatingReport => '능력 보고서 생성 중...';
-  @override String get viewReport => '보고서 보기';
-  @override String get confirmQuit => '종료 확인';
-  @override String get confirmQuitMsg => '종료하면 현재 진행 상황이 손실됩니다. 정말 종료하시겠습니까?';
-  @override String get continueTest => '테스트 계속';
-  @override String get abilityReport => '종합 능력 보고서';
-  @override String get noTestData => '테스트 데이터가 없습니다';
-  @override String get backToHome => '홈으로 돌아가기';
-  @override String get overallAbilityScore => '종합 능력 점수';
-  @override String estimatedBrainAge(Object age) => '🧠 추정 뇌 연령: ~${age}세';
-  @override String get dimensionScores => '각 능력 점수';
-  @override String get reactionDim => '반응력';
-  @override String get inhibitionDim => '억제 통제';
-  @override String get workingMemoryDim => '작업 기억';
-  @override String get visualAttentionDim => '시각적 주의력';
-  @override String get sustainedFocusDim => '지속적 집중력';
-  @override String get dimReactionDesc => 'Quick Tap으로 반응 속도와 처리 능력 테스트';
-  @override String get dimInhibitionDesc => 'Color Clash로 간섭 억제 능력 테스트';
-  @override String get dimMemoryDesc => 'Dual N-Back으로 작업 기억 테스트';
-  @override String get dimVisualDesc => 'Visual Search로 시각 탐색과 주의력 테스트';
-  @override String get dimFocusDesc => 'Focus Track으로 지속적 주의력 테스트';
-  @override String get modePerformance => '모드별 성과';
-  @override String scoreRow(Object score, Object pct, Object stars) => '점수 $score · 정확도 $pct% · ⭐$stars';
-  @override String get improvementTips => '개선 팁';
-  @override String get tipReaction => 'Quick Tap을 연습하여 반응 속도와 처리 능력을 향상시키세요. 매일 10-15분의 반응 훈련을 권장합니다.';
-  @override String get tipInhibition => 'Color Clash는 억제 통제를 훈련하는 최고의 방법입니다. 방해 환경에서도 집중력을 유지하는 연습을 하세요.';
-  @override String get tipMemory => 'Dual N-Back은 작업 기억 향상이 입증되었습니다. 매일 훈련을 지속하고 N값을 점차 높이세요.';
-  @override String get tipVisual => 'Visual Search는 시각 탐색 효율 향상에 도움이 됩니다. 복잡한 장면에서 빠르게 목표를 찾는 연습을 하세요.';
-  @override String get tipFocus => 'Focus Track은 지속적 주의력을 훈련합니다. 조용한 환경에서 연습하고 집중 시간을 점차 늘리세요.';
-  @override String get tipDefault => '모든 훈련 모드를 지속적으로 연습하여 종합적인 인지 능력을 향상시키세요.';
-  @override String get saved => '저장됨';
-  @override String get saveReport => '보고서 저장';
-  @override String get retest => '재테스트';
-  @override String get reportSaved => '능력 보고서가 저장되었습니다';
-  @override String get dailyOnce => '1일 1회';
-  @override String get todayTestLimit => '오늘의 테스트 횟수를 모두 사용했습니다. Pro로 업그레이드하여 무제한 이용하세요.';
-  @override String get todayFreeAdAvailable => '오늘의 무료 횟수를 모두 사용했습니다. 광고 시청으로 1회 추가 (당일 유효)';
-  @override String get freeUserDailyLimit => '무료 사용자는 하루 1회 테스트 가능. Pro로 업그레이드하여 무제한 이용하세요.';
-  @override String get watchAdForTest => '광고 시청으로 테스트 기회 획득 (당일 유효)';
-  @override String get assessBullet1 => '5모드 · 무작위 순서 · 이분법';
-  @override String get assessBullet2 => '모드당 최대 7라운드로 능력 측정';
-  @override String get assessBullet3 => '통과 → 상한 축소 / 실패 → 하한 축소';
-  @override String get assessBullet4 => '능력 점수 = 수렴 구간 중간값';
-  @override String get assessBullet5 => '종합 점수 = 기하평균 · 추세 = EMA 모멘텀';
-  @override String abstractLevel(Object level, Object low, Object high) => '추상 Lv.$level · 구간 $low–$high';
-  @override String compositeHud(Object score) => '종합 $score';
-  @override String abilityHud(Object score) => '능력 $score';
-  @override String adUnlockLevels(Object count) => '광고 시청으로 $count 레벨 해제';
-  @override String unlockedNLevels(Object count) => '$count 레벨 해제!';
+  @override
+  String get abilityTest => '종합 능력 테스트';
+
+  @override
+  String get abilityTestSubtitle => '5가지 모드 · 능력 평가';
+
+  @override
+  String get abilityTestSubtitleFull => '5가지 모드 무작위 출제 · 각 능력 평가';
+
+  @override
+  String get startTest => '테스트 시작';
+
+  @override
+  String get abilityLevelExcellent => '탁월';
+
+  @override
+  String get abilityLevelGood => '우수';
+
+  @override
+  String get abilityLevelAverage => '보통';
+
+  @override
+  String get abilityLevelNeedsWork => '개선 필요';
+
+  @override
+  String get abilityLevelBeginner => '입문';
+
+  @override
+  String get trainingReasonKeepFit => '종합 트레이닝 · 상태 유지';
+
+  @override
+  String trainingReasonImprove(Object dim) {
+    return '$dim 향상';
+  }
+
+  @override
+  String trainingReasonCurrentScore(Object score) {
+    return '현재 $score점';
+  }
+
+  @override
+  String get trainingReasonBeginner => '초급 트레이닝';
+
+  @override
+  String trainingReasonStrengthen(Object dim) {
+    return '$dim 강화';
+  }
+
+  @override
+  String get trainingReasonComprehensive => '종합 트레이닝';
+
+  @override
+  String get dailyAdButton => '광고 시청+';
+
+  @override
+  String get dailyAdButtonFull => '광고 보고 다시 도전';
+
+  @override
+  String get adRewardDaily => '✅ 추가 도전 기회를 획득했습니다!';
+
+  @override
+  String get adFailed => '광고가 완료되지 않았습니다. 다시 시도해주세요';
+
+  @override
+  String get abilityTestAdButton => '광고 시청+';
+
+  @override
+  String get abilityTestAdButtonFull => '광고 보고 다시 테스트';
+
+  @override
+  String get adRewardAbilityTest => '✅ 추가 테스트 기회를 획득했습니다!';
+
+  @override
+  String get dailyTestLimitReached => '오늘의 무료 테스트 횟수를 모두 사용했습니다. Pro로 업그레이드하여 무제한 이용하세요.';
+
+  @override
+  String get abilityTestWelcome => '종합 능력 테스트';
+
+  @override
+  String get abilityTestWelcomeSub => '5가지 모드 무작위 출제 · 당신의 능력을 테스트';
+
+  @override
+  String get infoCardRandom => '무작위 순서';
+
+  @override
+  String get infoCardRandomDesc => '5가지 모드가 한 세션에서 무작위로 출제되어 인지 능력을 종합적으로 평가합니다';
+
+  @override
+  String get infoCardAssessment => '능력 평가';
+
+  @override
+  String get infoCardAssessmentDesc => '결과에 따라 반응력, 억제 통제, 작업 기억, 시각적 주의력, 지속적 집중력을 평가';
+
+  @override
+  String get infoCardReport => '능력 보고서';
+
+  @override
+  String get infoCardReportDesc => '각 능력 점수와 레벨을 확인하고 강점과 개선 방향을 파악';
+
+  @override
+  String get testOrder => '테스트 순서';
+
+  @override
+  String roundNOf5(Object n) {
+    return '제 $n / 5 라운드';
+  }
+
+  @override
+  String get ready => '준비 시작';
+
+  @override
+  String roundComplete(Object n) {
+    return '$n/5 완료';
+  }
+
+  @override
+  String scoreLabel(Object score) {
+    return '점수: $score';
+  }
+
+  @override
+  String accuracyLabel(Object pct) {
+    return '정확도: $pct%';
+  }
+
+  @override
+  String get preparingNextRound => '다음 라운드 준비 중...';
+
+  @override
+  String get testComplete => '테스트 완료!';
+
+  @override
+  String get generatingReport => '능력 보고서 생성 중...';
+
+  @override
+  String get viewReport => '보고서 보기';
+
+  @override
+  String get confirmQuit => '종료 확인';
+
+  @override
+  String get confirmQuitMsg => '종료하면 현재 진행 상황이 손실됩니다. 정말 종료하시겠습니까?';
+
+  @override
+  String get continueTest => '테스트 계속';
+
+  @override
+  String get abilityReport => '종합 능력 보고서';
+
+  @override
+  String get noTestData => '테스트 데이터가 없습니다';
+
+  @override
+  String get backToHome => '홈으로 돌아가기';
+
+  @override
+  String get overallAbilityScore => '종합 능력 점수';
+
+  @override
+  String estimatedBrainAge(Object age) {
+    return '🧠 추정 뇌 연령: ~$age세';
+  }
+
+  @override
+  String get dimensionScores => '각 능력 점수';
+
+  @override
+  String get reactionDim => '반응력';
+
+  @override
+  String get inhibitionDim => '억제 통제';
+
+  @override
+  String get workingMemoryDim => '작업 기억';
+
+  @override
+  String get visualAttentionDim => '시각적 주의력';
+
+  @override
+  String get sustainedFocusDim => '지속적 집중력';
+
+  @override
+  String get dimReactionDesc => 'Quick Tap으로 반응 속도와 처리 능력 테스트';
+
+  @override
+  String get dimInhibitionDesc => 'Color Clash로 간섭 억제 능력 테스트';
+
+  @override
+  String get dimMemoryDesc => 'Dual N-Back으로 작업 기억 테스트';
+
+  @override
+  String get dimVisualDesc => 'Visual Search로 시각 탐색과 주의력 테스트';
+
+  @override
+  String get dimFocusDesc => 'Focus Track으로 지속적 주의력 테스트';
+
+  @override
+  String get modePerformance => '모드별 성과';
+
+  @override
+  String scoreRow(Object pct, Object score, Object stars) {
+    return '점수 $score · 정확도 $pct% · ⭐$stars';
+  }
+
+  @override
+  String get improvementTips => '개선 팁';
+
+  @override
+  String get tipReaction => 'Quick Tap을 연습하여 반응 속도와 처리 능력을 향상시키세요. 매일 10-15분의 반응 훈련을 권장합니다.';
+
+  @override
+  String get tipInhibition => 'Color Clash는 억제 통제를 훈련하는 최고의 방법입니다. 방해 환경에서도 집중력을 유지하는 연습을 하세요.';
+
+  @override
+  String get tipMemory => 'Dual N-Back은 작업 기억 향상이 입증되었습니다. 매일 훈련을 지속하고 N값을 점차 높이세요.';
+
+  @override
+  String get tipVisual => 'Visual Search는 시각 탐색 효율 향상에 도움이 됩니다. 복잡한 장면에서 빠르게 목표를 찾는 연습을 하세요.';
+
+  @override
+  String get tipFocus => 'Focus Track은 지속적 주의력을 훈련합니다. 조용한 환경에서 연습하고 집중 시간을 점차 늘리세요.';
+
+  @override
+  String get tipDefault => '모든 훈련 모드를 지속적으로 연습하여 종합적인 인지 능력을 향상시키세요.';
+
+  @override
+  String get saved => '저장됨';
+
+  @override
+  String get saveReport => '보고서 저장';
+
+  @override
+  String get retest => '재테스트';
+
+  @override
+  String get reportSaved => '능력 보고서가 저장되었습니다';
+
+  @override
+  String get dailyOnce => '1일 1회';
+
+  @override
+  String get todayTestLimit => '오늘의 테스트 횟수를 모두 사용했습니다. Pro로 업그레이드하여 무제한 이용하세요.';
+
+  @override
+  String get todayFreeAdAvailable => '오늘의 무료 횟수를 모두 사용했습니다. 광고 시청으로 1회 추가 (당일 유효)';
+
+  @override
+  String get freeUserDailyLimit => '무료 사용자는 하루 1회 테스트 가능. Pro로 업그레이드하여 무제한 이용하세요.';
+
+  @override
+  String get watchAdForTest => '광고 시청으로 테스트 기회 획득 (당일 유효)';
+
+  @override
+  String get assessBullet1 => '5모드 · 무작위 순서 · 이분법';
+
+  @override
+  String get assessBullet2 => '모드당 최대 7라운드로 능력 측정';
+
+  @override
+  String get assessBullet3 => '통과 → 상한 축소 / 실패 → 하한 축소';
+
+  @override
+  String get assessBullet4 => '능력 점수 = 수렴 구간 중간값';
+
+  @override
+  String get assessBullet5 => '종합 점수 = 기하평균 · 추세 = EMA 모멘텀';
+
+  @override
+  String abstractLevel(Object high, Object level, Object low) {
+    return '추상 Lv.$level · 구간 $low–$high';
+  }
+
+  @override
+  String compositeHud(Object score) {
+    return '종합 $score';
+  }
+
+  @override
+  String abilityHud(Object score) {
+    return '능력 $score';
+  }
+
+  @override
+  String adUnlockLevels(Object count) {
+    return '광고 시청으로 $count 레벨 해제';
+  }
+
+  @override
+  String unlockedNLevels(Object count) {
+    return '$count 레벨 해제!';
+  }
+
+  @override
+  String get assessmentStart => '테스트 시작';
+
+  @override
+  String get assessmentCompleted => '평가 완료!';
+
+  @override
+  String get assessmentOverallLabel => '종합 능력';
+
+  @override
+  String assessmentTrendBetter(Object diff) {
+    return '↑ 지난번보다 $diff점 향상';
+  }
+
+  @override
+  String assessmentTrendWorse(Object diff) {
+    return '↓ 지난번보다 $diff점 하락';
+  }
+
+  @override
+  String get returnString => '홈';
+
+  @override
+  String get assessmentConfirmQuit => '평가를 중단하시겠습니까? 진행 상황이 손실됩니다.';
+
+  @override
+  String get starsShort => '별';
+
+  @override
+  String difficultyLabel(Object level) {
+    return '난이도: $level';
+  }
+
+  @override
+  String get detailBreakdown => '상세 내역';
+
+  @override
+  String get averageLabel => '평균';
+
+  @override
+  String assessmentStageIntro(Object mode, Object stage, Object total) {
+    return '스테이지 $stage/$total: $mode';
+  }
 }

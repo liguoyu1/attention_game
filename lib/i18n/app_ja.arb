@@ -228,6 +228,7 @@
   "freeze": "フリーズ",
   "adFreeze": "広告視聴でフリーズ",
   "adNotCompleted": "広告が完了しませんでした",
+  "adRepairYesterday": "広告を見て昨日分を補填",
   "achievementUnlocked": "実績解除！",
   "bonusPosition": "+{score} 位置",
   "bonusLetter": "+{score} 文字",

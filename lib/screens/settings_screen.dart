@@ -6,6 +6,7 @@ import '../core/storage_service.dart';
 import '../providers/settings_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/locale_provider.dart';
+import '../services/notification_service.dart';
 import '../i18n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -121,9 +122,14 @@ class SettingsScreen extends ConsumerWidget {
                 title: l.dailyReminder,
                 subtitle: l.reminderDesc,
                 value: StorageService.instanceOrNull?.getNotificationsEnabled() ?? false,
-                onChanged: (_) {
+                onChanged: (_) async {
                   final current = StorageService.instanceOrNull?.getNotificationsEnabled() ?? false;
                   StorageService.instanceOrNull?.saveNotificationsEnabled(!current);
+                  if (!current) {
+                    await NotificationService.instance.scheduleDailyReminder();
+                  } else {
+                    await NotificationService.instance.cancelAll();
+                  }
                   setState(() {});
                 },
               ),

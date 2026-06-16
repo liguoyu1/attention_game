@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
+import '../core/storage_service.dart';
 import '../models/game_mode.dart';
 import '../services/ad_service.dart';
 import '../services/api_client.dart';
@@ -161,6 +162,9 @@ class DailyNotifier extends Notifier<DailyChallenge> {
       ),
     );
     debugPrint('🔵 [DailyNotifier.completeChallenge] saved to Hive, box key=${state.id}');
+
+    // Increment daily challenge completion counter (for achievements)
+    StorageService.instanceOrNull?.incrementDailyChallengeCount();
 
     // Submit to remote
     try {

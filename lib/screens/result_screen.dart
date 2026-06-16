@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
+import '../core/storage_service.dart';
 import '../models/game_result.dart';
 import '../models/game_mode.dart';
 import '../providers/achievement_provider.dart';
@@ -9,6 +10,7 @@ import '../providers/cognitive_provider.dart';
 import '../providers/progress_provider.dart';
 import '../providers/streak_provider.dart';
 import '../providers/subscription_provider.dart';
+import '../providers/challenge_provider.dart';
 import '../services/cognitive_age.dart';
 import '../widgets/star_rating.dart';
 import '../widgets/gradient_button.dart';
@@ -53,8 +55,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       progress.levelProgress.entries
           .map((e) => MapEntry(e.key, e.value.length)),
     );
+    final dailyCount = StorageService.instanceOrNull?.getDailyChallengeCount() ?? 0;
     ref.read(achievementProvider.notifier)
-        .checkAndUnlock(widget.result, totalGames, streak, modeLevels);
+        .checkAndUnlock(widget.result, totalGames, streak, modeLevels,
+            dailyCompletedCount: dailyCount);
   }
 
   @override
@@ -258,10 +262,46 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: AppLayout.paddingSm),
+
+                    // Challenge a friend
+                    if (widget.result.isPassed && widget.result.score > 0)
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            final code = await ref.read(challengeProvider.notifier).createChallenge(
+                              mode: widget.mode.name,
+                              level: widget.level,
+                              score: widget.result.score,
+                              stars: widget.result.stars,
+                            );
+                            if (code != null && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('挑战码已生成: $code'), duration: const Duration(seconds: 4)),
+                              );
+                            } else if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('创建挑战失败，请重试')),
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.emoji_events_rounded),
+                          label: Text(AppLocalizations.of(context)!.friendChallenge),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFF6C63FF),
+                            side: const BorderSide(color: Color(0xFF6C63FF)),
+                            padding: const EdgeInsets.symmetric(vertical: AppLayout.paddingMd),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppLayout.radiusMd),
+                            ),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: AppLayout.paddingSm),
                   ],
                 ),
               ),
-              const SizedBox(height: AppLayout.paddingSm),
             ],
           ),
         ),

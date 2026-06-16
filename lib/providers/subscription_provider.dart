@@ -138,11 +138,12 @@ class SubscriptionNotifier extends Notifier<SubscriptionState> {
     // Seed the trial on the very first build so a brand-new install
     // can immediately see all Pro features. The timestamp is
     // persisted and reused on every subsequent build.
-    final trialStart = StorageService.instance.startOrGetTrial();
+    final store = StorageService.instanceOrNull;
+    final trialStart = store?.startOrGetTrial();
     _checkStatus();
     return SubscriptionState(
       trialStartedAt: trialStart,
-      trialDaysTotal: StorageService.instance.trialDaysTotal,
+      trialDaysTotal: store?.trialDaysTotal ?? 3,
     );
   }
 

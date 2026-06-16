@@ -233,8 +233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scienceTitle => 'Science Behind It';
 
   @override
-  String get scienceDescription =>
-      'Every game in Attention Forge is based on classic cognitive science paradigms with proven benefits.';
+  String get scienceDescription => 'Every game in Attention Forge is based on classic cognitive science paradigms with proven benefits.';
 
   @override
   String get weeklyTournament => 'Weekly Tournament';
@@ -432,11 +431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get milestoneWeekStreak7 => '7-day streak!';
 
   @override
-  String get milestoneWeekStreak7Sub =>
-      'Consistency unlocks the deepest gains.';
-
-  @override
-  String get freeTrial => 'Start 7-day Free Trial';
+  String get milestoneWeekStreak7Sub => 'Consistency unlocks the deepest gains.';
 
   @override
   String trialActiveBanner(int days) {
@@ -450,15 +445,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trialActiveSubtext =>
-      'Enjoy full Pro access. Upgrade anytime before it ends to keep it.';
+  String get trialActiveSubtext => 'Enjoy full Pro access. Upgrade anytime before it ends to keep it.';
 
   @override
   String get trialExpiredBanner => '⏰ Your 3-day free trial has ended';
 
   @override
-  String get trialExpiredSubtext =>
-      'Subscribe now to continue accessing detailed analytics, history, and Pro-only insights.';
+  String get trialExpiredSubtext => 'Subscribe now to continue accessing detailed analytics, history, and Pro-only insights.';
 
   @override
   String get abilityAssessment => 'Ability Check';
@@ -580,8 +573,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapAppearingShape => 'Tap the shape';
 
   @override
-  String get tapHint =>
-      'Tap shapes before they disappear. Don\'t tap empty space.';
+  String get tapHint => 'Tap shapes before they disappear. Don\'t tap empty space.';
 
   @override
   String get tapToClose => 'Tap anywhere to close';
@@ -805,6 +797,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adNotCompleted => 'Ad not completed';
 
   @override
+  String get adRepairYesterday => 'Watch ad to recover yesterday';
+
+  @override
   String get achievementUnlocked => 'Achievement Unlocked!';
 
   @override
@@ -821,55 +816,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scienceAttention => 'Attention — Posner Cueing Paradigm';
 
   @override
-  String get scienceAttentionDesc =>
-      'Train selective and orienting attention through spatial cueing.';
+  String get scienceAttentionDesc => 'Train selective and orienting attention through spatial cueing.';
 
   @override
   String get scienceMemory => 'Memory — Dual N-Back';
 
   @override
-  String get scienceMemoryDesc =>
-      'Classic working memory training. Research shows N-Back improves fluid intelligence.';
+  String get scienceMemoryDesc => 'Classic working memory training. Research shows N-Back improves fluid intelligence.';
 
   @override
   String get scienceInhibition => 'Inhibition — Stroop Effect';
 
   @override
-  String get scienceInhibitionDesc =>
-      'When color and word conflict, your brain must suppress automatic responses.';
+  String get scienceInhibitionDesc => 'When color and word conflict, your brain must suppress automatic responses.';
 
   @override
   String get scienceReaction => 'Reaction — Choice Reaction Time';
 
   @override
-  String get scienceReactionDesc =>
-      'Hick\'s Law: more choices = slower reactions. Train rapid decision-making.';
+  String get scienceReactionDesc => 'Hick\'s Law: more choices = slower reactions. Train rapid decision-making.';
 
   @override
   String get scienceFocus => 'Focus — Sustained Attention';
 
   @override
-  String get scienceFocusDesc =>
-      'Sustained attention is the foundation of cognition. Train stable focus through tracking tasks.';
+  String get scienceFocusDesc => 'Sustained attention is the foundation of cognition. Train stable focus through tracking tasks.';
 
   @override
   String get abilityTracking => 'Ability Tracking';
 
   @override
-  String get tutorialDesc1 =>
-      'Science-based brain training\n5 core games × 20 levels\n10 min daily to sharpen your mind';
+  String get tutorialDesc1 => 'Science-based brain training\n5 core games × 20 levels\n10 min daily to sharpen your mind';
 
   @override
-  String get tutorialDesc2 =>
-      'Quick Tap — Reaction\nColor Clash — Inhibition\nDual N-Back — Working Memory\nVisual Search — Visual Search\nFocus Track — Sustained Attention';
+  String get tutorialDesc2 => 'Quick Tap — Reaction\nColor Clash — Inhibition\nDual N-Back — Working Memory\nVisual Search — Visual Search\nFocus Track — Sustained Attention';
 
   @override
-  String get tutorialDesc3 =>
-      'Track your cognitive profile after each session\nRadar chart with 5 dimensions\nKeep your streak for consistent training';
+  String get tutorialDesc3 => 'Track your cognitive profile after each session\nRadar chart with 5 dimensions\nKeep your streak for consistent training';
 
   @override
-  String get tutorialDesc4 =>
-      'Pick a mode and start from Level 1\nComplete daily challenges for bonus rewards\nUpgrade to Pro for full access';
+  String get tutorialDesc4 => 'Pick a mode and start from Level 1\nComplete daily challenges for bonus rewards\nUpgrade to Pro for full access';
 
   @override
   String get recentTrend => 'Recent Trend';
@@ -1001,8 +987,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achieveDaily30Desc => 'Complete 30 daily challenges';
 
   @override
-  String get scienceFooter =>
-      'Regular training significantly improves cognition (Ball et al., 2002).\n10-15 min daily for best results.';
+  String get scienceFooter => 'Regular training significantly improves cognition (Ball et al., 2002).\n10-15 min daily for best results.';
 
   @override
   String get currentAbility => 'Current Ability';
@@ -1011,8 +996,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get benefitDescTrainingPlan => 'Full 5-day AI training plan';
 
   @override
-  String get benefitDescUnlimitedTournament =>
-      'Unlimited tournament participation';
+  String get benefitDescUnlimitedTournament => 'Unlimited tournament participation';
 
   @override
   String get benefitDescUnlimitedChallenge => 'Unlimited friend challenges';
@@ -1028,6 +1012,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get redirectingToPayment => 'Redirecting to payment...';
+
+  @override
+  String get freeTrial => 'Start 7-day Free Trial';
 
   @override
   String autoRenew(Object price) {
@@ -1083,172 +1070,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trainsSustainedAttention => 'Trains: Sustained Attention';
 
   @override
-  String get tutorialQuickTapDesc =>
-      'Tap targets as they appear on screen.\nThe faster and more accurately you respond, the higher your score.';
+  String get tutorialQuickTapDesc => 'Tap targets as they appear on screen.\nThe faster and more accurately you respond, the higher your score.';
 
   @override
-  String get tutorialQuickTapStep1 =>
-      'Target shapes will appear at random positions';
+  String get tutorialQuickTapStep1 => 'Target shapes will appear at random positions';
 
   @override
   String get tutorialQuickTapStep2 => 'Tap each target before it disappears';
 
   @override
-  String get tutorialQuickTapStep3 =>
-      'Higher levels add more targets and distractions';
+  String get tutorialQuickTapStep3 => 'Higher levels add more targets and distractions';
 
   @override
-  String get tutorialQuickTapTip =>
-      'Use two hands for faster tapping when targets appear on both sides!';
+  String get tutorialQuickTapTip => 'Use two hands for faster tapping when targets appear on both sides!';
 
   @override
-  String get tutorialColorClashDesc =>
-      'Select the color of the text, ignoring the word itself.\nYour brain must suppress the automatic reading response.';
+  String get tutorialColorClashDesc => 'Select the color of the text, ignoring the word itself.\nYour brain must suppress the automatic reading response.';
 
   @override
   String get tutorialColorClashStep1 => 'A colored word appears on screen';
 
   @override
-  String get tutorialColorClashStep2 =>
-      'Tap the button matching the text COLOR (not the word)';
+  String get tutorialColorClashStep2 => 'Tap the button matching the text COLOR (not the word)';
 
   @override
-  String get tutorialColorClashStep3 =>
-      'Higher levels increase color options and reduce time';
+  String get tutorialColorClashStep3 => 'Higher levels increase color options and reduce time';
 
   @override
-  String get tutorialColorClashTip =>
-      'Focus on the color, not the word. It helps to squint slightly!';
+  String get tutorialColorClashTip => 'Focus on the color, not the word. It helps to squint slightly!';
 
   @override
-  String get tutorialDualNBackDesc =>
-      'Remember both position and letter from N steps ago.\nA classic working memory training paradigm.';
+  String get tutorialDualNBackDesc => 'Remember both position and letter from N steps ago.\nA classic working memory training paradigm.';
 
   @override
-  String get tutorialDualNBackStep1 =>
-      'Watch the grid — a square lights up and a letter is spoken';
+  String get tutorialDualNBackStep1 => 'Watch the grid — a square lights up and a letter is spoken';
 
   @override
-  String get tutorialDualNBackStep2 =>
-      'Tap if current position matches N steps back';
+  String get tutorialDualNBackStep2 => 'Tap if current position matches N steps back';
 
   @override
-  String get tutorialDualNBackStep3 =>
-      'Also indicate if current letter matches N steps back';
+  String get tutorialDualNBackStep3 => 'Also indicate if current letter matches N steps back';
 
   @override
-  String get tutorialDualNBackTip =>
-      'Start with N=1. Once you reach 80% accuracy, the game automatically increases N.';
+  String get tutorialDualNBackTip => 'Start with N=1. Once you reach 80% accuracy, the game automatically increases N.';
 
   @override
-  String get tutorialVisualSearchDesc =>
-      'Find the item that is different from all others.\nTrain your visual scanning and discrimination skills.';
+  String get tutorialVisualSearchDesc => 'Find the item that is different from all others.\nTrain your visual scanning and discrimination skills.';
 
   @override
   String get tutorialVisualSearchStep1 => 'A grid of similar items appears';
 
   @override
-  String get tutorialVisualSearchStep2 =>
-      'One item differs in color, shape, or rotation';
+  String get tutorialVisualSearchStep2 => 'One item differs in color, shape, or rotation';
 
   @override
-  String get tutorialVisualSearchStep3 =>
-      'Tap the odd one out as quickly as possible';
+  String get tutorialVisualSearchStep3 => 'Tap the odd one out as quickly as possible';
 
   @override
-  String get tutorialVisualSearchTip =>
-      'Scan systematically — left to right, top to bottom — rather than randomly.';
+  String get tutorialVisualSearchTip => 'Scan systematically — left to right, top to bottom — rather than randomly.';
 
   @override
-  String get tutorialFocusTrackDesc =>
-      'Track moving dots and detect when one changes subtly.\nThis trains sustained attention and vigilance.';
+  String get tutorialFocusTrackDesc => 'Track moving dots and detect when one changes subtly.\nThis trains sustained attention and vigilance.';
 
   @override
   String get tutorialFocusTrackStep1 => 'Several dots move randomly on screen';
 
   @override
-  String get tutorialFocusTrackStep2 =>
-      'One dot will briefly change in size or color';
+  String get tutorialFocusTrackStep2 => 'One dot will briefly change in size or color';
 
   @override
-  String get tutorialFocusTrackStep3 =>
-      'Tap the dot that changed before the time runs out';
+  String get tutorialFocusTrackStep3 => 'Tap the dot that changed before the time runs out';
 
   @override
-  String get tutorialFocusTrackTip =>
-      'Don\'t chase every dot. Keep a wide gaze and let your peripheral vision detect changes.';
+  String get tutorialFocusTrackTip => 'Don\'t chase every dot. Keep a wide gaze and let your peripheral vision detect changes.';
 
   @override
   String get gotIt => 'Got It';
 
   @override
-  String get dailyTutorialDesc =>
-      'A new challenge every day! Complete the daily challenge to earn bonus rewards and keep your streak going.';
+  String get dailyTutorialDesc => 'A new challenge every day! Complete the daily challenge to earn bonus rewards and keep your streak going.';
 
   @override
   String get dailyTutorialBenefit => 'Bonus rewards & streak progress';
 
   @override
-  String get dailyTutorialRule1 =>
-      'Each day you get a random game mode and level to play';
+  String get dailyTutorialRule1 => 'Each day you get a random game mode and level to play';
 
   @override
-  String get dailyTutorialRule2 =>
-      'Complete the challenge to earn bonus points and stars';
+  String get dailyTutorialRule2 => 'Complete the challenge to earn bonus points and stars';
 
   @override
-  String get dailyTutorialRule3 =>
-      'Daily challenges reset at midnight — don\'t miss them!';
+  String get dailyTutorialRule3 => 'Daily challenges reset at midnight — don\'t miss them!';
 
   @override
-  String get dailyTutorialTip =>
-      'Daily challenges are the best way to maintain your training consistency and streak!';
-
-  @override
-  String assessmentStageIntro(Object stage, Object total, Object mode) =>
-      'Stage $stage/$total: $mode';
-
-  @override
-  String get assessmentCompleted => 'Assessment Complete!';
-
-  @override
-  String get assessmentStart => 'Start Test';
-
-  @override
-  String get assessmentConfirmQuit =>
-      'Quit assessment? Progress will be lost.';
-
-  @override
-  String get starsShort => 'Stars';
-
-  @override
-  String difficultyLabel(Object level) => 'Difficulty: $level';
-
-  @override
-  String get detailBreakdown => 'Detail Breakdown';
-
-  @override
-  String get averageLabel => 'Average';
-
-  @override
-  String get returnString => 'Home';
-
-  @override
-  String get assessmentOverallLabel => 'Overall Ability';
-
-  @override
-  String assessmentTrendBetter(Object diff) =>
-      '↑ $diff pts better than last time';
-
-  @override
-  String assessmentTrendWorse(Object diff) =>
-      '↓ $diff pts vs last time';
+  String get dailyTutorialTip => 'Daily challenges are the best way to maintain your training consistency and streak!';
 
   @override
   String get expiryWarningTomorrow => '⚠️ Your Pro membership expires tomorrow. Renew to keep full access.';
 
   @override
-  String expiryWarningDays(Object days) => '⚠️ Your Pro membership expires in $days days. Renew to keep full access.';
+  String expiryWarningDays(int days) {
+    return '⚠️ Your Pro membership expires in $days days. Renew to keep full access.';
+  }
 
   @override
   String get renewNow => 'Renew Now →';
@@ -1260,7 +1183,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkInDone => 'Checked In!';
 
   @override
-  String streakDaysRow(Object count) => 'Trained $count days in a row';
+  String streakDaysRow(int count) {
+    return 'Trained $count days in a row';
+  }
 
   @override
   String get continueTrainingBtn => 'Continue Training';
@@ -1269,13 +1194,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thisWeekCheckIn => 'Check-in This Week';
 
   @override
-  String longestRecord(Object days) => '🏅 Longest: $days days';
+  String longestRecord(int days) {
+    return '🏅 Longest: $days days';
+  }
 
   @override
   String get debugStreakTitle => 'Debug: Set Streak Days';
 
   @override
-  String debugStreakSet(Object days) => 'Streak set to $days days';
+  String debugStreakSet(int days) {
+    return 'Streak set to $days days';
+  }
 
   @override
   String get logoutTitle => 'Log Out';
@@ -1289,92 +1218,339 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get selectLanguage => 'Select Language';
 
-  @override String get abilityTest => 'Ability Test';
-  @override String get abilityTestSubtitle => '5 modes · Assess your skills';
-  @override String get abilityTestSubtitleFull => '5 modes randomized · Assess each ability';
-  @override String get startTest => 'Start Test';
-  @override String get abilityLevelExcellent => 'Excellent';
-  @override String get abilityLevelGood => 'Good';
-  @override String get abilityLevelAverage => 'Average';
-  @override String get abilityLevelNeedsWork => 'Needs Work';
-  @override String get abilityLevelBeginner => 'Beginner';
-  @override String trainingReasonImprove(Object dim) => 'Boost $dim';
-  @override String trainingReasonCurrentScore(Object score) => 'Current: $score pts';
-  @override String get trainingReasonBeginner => 'Beginner Training';
-  @override String trainingReasonStrengthen(Object dim) => 'Strengthen $dim';
-  @override String get trainingReasonComprehensive => 'Comprehensive';
-  @override String get trainingReasonKeepFit => 'Comprehensive · Stay sharp';
-  @override String get dailyAdButton => 'Watch Ad+';
-  @override String get dailyAdButtonFull => 'Watch ad to retry';
-  @override String get adRewardDaily => '✅ Got one extra challenge attempt!';
-  @override String get adFailed => 'Ad not completed, please try again later';
-  @override String get abilityTestAdButton => 'Watch Ad+';
-  @override String get abilityTestAdButtonFull => 'Watch ad to test again';
-  @override String get adRewardAbilityTest => '✅ Got one extra test attempt!';
-  @override String get dailyTestLimitReached => 'Daily free tests used up. Upgrade to Pro for unlimited tests.';
-  @override String get abilityTestWelcome => 'Ability Test';
-  @override String get abilityTestWelcomeSub => '5 modes randomized · Test your abilities';
-  @override String get infoCardRandom => 'Random Order';
-  @override String get infoCardRandomDesc => '5 modes appear randomly in one session, assessing your cognitive abilities comprehensively';
-  @override String get infoCardAssessment => 'Ability Assessment';
-  @override String get infoCardAssessmentDesc => 'Evaluates reaction, inhibition control, working memory, visual attention, and sustained focus based on results';
-  @override String get infoCardReport => 'Ability Report';
-  @override String get infoCardReportDesc => 'View ability scores and levels, understand your strengths and areas to improve';
-  @override String get testOrder => 'Test Order';
-  @override String roundNOf5(Object n) => 'Round $n / 5';
-  @override String get ready => 'Get Ready';
-  @override String roundComplete(Object n) => '$n/5 Complete';
-  @override String scoreLabel(Object score) => 'Score: $score';
-  @override String accuracyLabel(Object pct) => 'Accuracy: $pct%';
-  @override String get preparingNextRound => 'Preparing next round...';
-  @override String get testComplete => 'Test Complete!';
-  @override String get generatingReport => 'Generating ability report...';
-  @override String get viewReport => 'View Report';
-  @override String get confirmQuit => 'Confirm Quit';
-  @override String get confirmQuitMsg => 'Progress will be lost if you quit. Are you sure?';
-  @override String get continueTest => 'Continue Test';
-  @override String get abilityReport => 'Ability Report';
-  @override String get noTestData => 'No test data';
-  @override String get backToHome => 'Back to Home';
-  @override String get overallAbilityScore => 'Overall Ability Score';
-  @override String estimatedBrainAge(Object age) => '🧠 Est. Brain Age: ~$age yrs';
-  @override String get dimensionScores => 'Dimension Scores';
-  @override String get reactionDim => 'Reaction';
-  @override String get inhibitionDim => 'Inhibition Control';
-  @override String get workingMemoryDim => 'Working Memory';
-  @override String get visualAttentionDim => 'Visual Attention';
-  @override String get sustainedFocusDim => 'Sustained Focus';
-  @override String get dimReactionDesc => 'Quick Tap tests reaction speed & processing';
-  @override String get dimInhibitionDesc => 'Color Clash tests interference inhibition';
-  @override String get dimMemoryDesc => 'Dual N-Back tests working memory';
-  @override String get dimVisualDesc => 'Visual Search tests visual search & attention';
-  @override String get dimFocusDesc => 'Focus Track tests sustained attention';
-  @override String get modePerformance => 'Performance by Mode';
-  @override String scoreRow(Object score, Object pct, Object stars) => 'Score $score · Accuracy $pct% · ⭐$stars';
-  @override String get improvementTips => 'Improvement Tips';
-  @override String get tipReaction => 'Practice Quick Tap to improve reaction speed and processing. We recommend 10-15 minutes of reaction training daily.';
-  @override String get tipInhibition => 'Color Clash is the best way to train inhibition control. Try to stay focused under interference.';
-  @override String get tipMemory => 'Dual N-Back has been proven to improve working memory. Keep training daily and gradually increase N.';
-  @override String get tipVisual => 'Visual Search helps improve visual scanning efficiency. Try to quickly locate targets in complex scenes.';
-  @override String get tipFocus => 'Focus Track trains sustained attention. We recommend practicing in a quiet environment and gradually extending focus time.';
-  @override String get tipDefault => 'Keep practicing all training modes to improve overall cognitive ability.';
-  @override String get saved => 'Saved';
-  @override String get saveReport => 'Save Report';
-  @override String get retest => 'Retest';
-  @override String get reportSaved => 'Ability report saved';
-  @override String get dailyOnce => 'Once Daily';
-  @override String get todayTestLimit => 'Daily free tests used up. Upgrade to Pro for unlimited tests.';
-  @override String get todayFreeAdAvailable => 'Daily free attempts used. Watch an ad for one more (valid today).';
-  @override String get freeUserDailyLimit => 'Free users get 1 test per day. Upgrade to Pro for unlimited tests.';
-  @override String get watchAdForTest => 'Watch ad for one test attempt (valid today)';
-  @override String get assessBullet1 => '5 modes · Random order · Bisection method';
-  @override String get assessBullet2 => 'Up to 7 rounds per mode to locate ability';
-  @override String get assessBullet3 => 'Pass → shrink high / Fail → shrink low';
-  @override String get assessBullet4 => 'Ability score = midpoint of convergence interval';
-  @override String get assessBullet5 => 'Composite = geometric mean · Trend = EMA momentum';
-  @override String abstractLevel(Object level, Object low, Object high) => 'Abstract Lv.$level · Range $low–$high';
-  @override String compositeHud(Object score) => 'Composite $score';
-  @override String abilityHud(Object score) => 'Ability $score';
-  @override String adUnlockLevels(Object count) => 'Watch ad to unlock $count levels';
-  @override String unlockedNLevels(Object count) => 'Unlocked $count levels!';
+  @override
+  String get abilityTest => 'Ability Test';
+
+  @override
+  String get abilityTestSubtitle => '5 modes · Assess your skills';
+
+  @override
+  String get abilityTestSubtitleFull => '5 modes randomized · Assess each ability';
+
+  @override
+  String get startTest => 'Start Test';
+
+  @override
+  String get abilityLevelExcellent => 'Excellent';
+
+  @override
+  String get abilityLevelGood => 'Good';
+
+  @override
+  String get abilityLevelAverage => 'Average';
+
+  @override
+  String get abilityLevelNeedsWork => 'Needs Work';
+
+  @override
+  String get abilityLevelBeginner => 'Beginner';
+
+  @override
+  String get trainingReasonKeepFit => 'Comprehensive · Stay sharp';
+
+  @override
+  String trainingReasonImprove(Object dim) {
+    return 'Boost $dim';
+  }
+
+  @override
+  String trainingReasonCurrentScore(Object score) {
+    return 'Current $score pts';
+  }
+
+  @override
+  String get trainingReasonBeginner => 'Beginner Training';
+
+  @override
+  String trainingReasonStrengthen(Object dim) {
+    return 'Strengthen $dim';
+  }
+
+  @override
+  String get trainingReasonComprehensive => 'Comprehensive';
+
+  @override
+  String get dailyAdButton => 'Watch Ad+';
+
+  @override
+  String get dailyAdButtonFull => 'Watch ad to retry';
+
+  @override
+  String get adRewardDaily => '✅ Got one extra challenge attempt!';
+
+  @override
+  String get adFailed => 'Ad not completed, please try again later';
+
+  @override
+  String get abilityTestAdButton => 'Watch Ad+';
+
+  @override
+  String get abilityTestAdButtonFull => 'Watch ad to test again';
+
+  @override
+  String get adRewardAbilityTest => '✅ Got one extra test attempt!';
+
+  @override
+  String get dailyTestLimitReached => 'Daily free tests used up. Upgrade to Pro for unlimited tests.';
+
+  @override
+  String get abilityTestWelcome => 'Ability Test';
+
+  @override
+  String get abilityTestWelcomeSub => '5 modes randomized · Test your abilities';
+
+  @override
+  String get infoCardRandom => 'Random Order';
+
+  @override
+  String get infoCardRandomDesc => '5 modes appear randomly in one session, assessing your cognitive abilities comprehensively';
+
+  @override
+  String get infoCardAssessment => 'Ability Assessment';
+
+  @override
+  String get infoCardAssessmentDesc => 'Evaluates reaction, inhibition control, working memory, visual attention, and sustained focus based on results';
+
+  @override
+  String get infoCardReport => 'Ability Report';
+
+  @override
+  String get infoCardReportDesc => 'View ability scores and levels, understand your strengths and areas to improve';
+
+  @override
+  String get testOrder => 'Test Order';
+
+  @override
+  String roundNOf5(Object n) {
+    return 'Round $n / 5';
+  }
+
+  @override
+  String get ready => 'Get Ready';
+
+  @override
+  String roundComplete(Object n) {
+    return '$n/5 Complete';
+  }
+
+  @override
+  String scoreLabel(Object score) {
+    return 'Score: $score';
+  }
+
+  @override
+  String accuracyLabel(Object pct) {
+    return 'Accuracy: $pct%';
+  }
+
+  @override
+  String get preparingNextRound => 'Preparing next round...';
+
+  @override
+  String get testComplete => 'Test Complete!';
+
+  @override
+  String get generatingReport => 'Generating ability report...';
+
+  @override
+  String get viewReport => 'View Report';
+
+  @override
+  String get confirmQuit => 'Confirm Quit';
+
+  @override
+  String get confirmQuitMsg => 'Progress will be lost if you quit. Are you sure?';
+
+  @override
+  String get continueTest => 'Continue Test';
+
+  @override
+  String get abilityReport => 'Ability Report';
+
+  @override
+  String get noTestData => 'No test data';
+
+  @override
+  String get backToHome => 'Back to Home';
+
+  @override
+  String get overallAbilityScore => 'Overall Ability Score';
+
+  @override
+  String estimatedBrainAge(Object age) {
+    return '🧠 Est. Brain Age: ~$age yrs';
+  }
+
+  @override
+  String get dimensionScores => 'Dimension Scores';
+
+  @override
+  String get reactionDim => 'Reaction';
+
+  @override
+  String get inhibitionDim => 'Inhibition Control';
+
+  @override
+  String get workingMemoryDim => 'Working Memory';
+
+  @override
+  String get visualAttentionDim => 'Visual Attention';
+
+  @override
+  String get sustainedFocusDim => 'Sustained Focus';
+
+  @override
+  String get dimReactionDesc => 'Quick Tap tests reaction speed & processing';
+
+  @override
+  String get dimInhibitionDesc => 'Color Clash tests interference inhibition';
+
+  @override
+  String get dimMemoryDesc => 'Dual N-Back tests working memory';
+
+  @override
+  String get dimVisualDesc => 'Visual Search tests visual search & attention';
+
+  @override
+  String get dimFocusDesc => 'Focus Track tests sustained attention';
+
+  @override
+  String get modePerformance => 'Performance by Mode';
+
+  @override
+  String scoreRow(Object pct, Object score, Object stars) {
+    return 'Score $score · Accuracy $pct% · ⭐$stars';
+  }
+
+  @override
+  String get improvementTips => 'Improvement Tips';
+
+  @override
+  String get tipReaction => 'Practice Quick Tap to improve reaction speed and processing. We recommend 10-15 minutes of reaction training daily.';
+
+  @override
+  String get tipInhibition => 'Color Clash is the best way to train inhibition control. Try to stay focused under interference.';
+
+  @override
+  String get tipMemory => 'Dual N-Back has been proven to improve working memory. Keep training daily and gradually increase N.';
+
+  @override
+  String get tipVisual => 'Visual Search helps improve visual scanning efficiency. Try to quickly locate targets in complex scenes.';
+
+  @override
+  String get tipFocus => 'Focus Track trains sustained attention. We recommend practicing in a quiet environment and gradually extending focus time.';
+
+  @override
+  String get tipDefault => 'Keep practicing all training modes to improve overall cognitive ability.';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get saveReport => 'Save Report';
+
+  @override
+  String get retest => 'Retest';
+
+  @override
+  String get reportSaved => 'Ability report saved';
+
+  @override
+  String get dailyOnce => 'Once Daily';
+
+  @override
+  String get todayTestLimit => 'Daily free tests used up. Upgrade to Pro for unlimited tests.';
+
+  @override
+  String get todayFreeAdAvailable => 'Daily free attempts used. Watch an ad for one more (valid today).';
+
+  @override
+  String get freeUserDailyLimit => 'Free users get 1 test per day. Upgrade to Pro for unlimited tests.';
+
+  @override
+  String get watchAdForTest => 'Watch ad for one test attempt (valid today)';
+
+  @override
+  String get assessBullet1 => '5 modes · Random order · Bisection method';
+
+  @override
+  String get assessBullet2 => 'Up to 7 rounds per mode to locate ability';
+
+  @override
+  String get assessBullet3 => 'Pass → shrink high / Fail → shrink low';
+
+  @override
+  String get assessBullet4 => 'Ability score = midpoint of convergence interval';
+
+  @override
+  String get assessBullet5 => 'Composite = geometric mean · Trend = EMA momentum';
+
+  @override
+  String abstractLevel(Object high, Object level, Object low) {
+    return 'Abstract Lv.$level · Range $low–$high';
+  }
+
+  @override
+  String compositeHud(Object score) {
+    return 'Composite $score';
+  }
+
+  @override
+  String abilityHud(Object score) {
+    return 'Ability $score';
+  }
+
+  @override
+  String adUnlockLevels(Object count) {
+    return 'Watch ad to unlock $count levels';
+  }
+
+  @override
+  String unlockedNLevels(Object count) {
+    return 'Unlocked $count levels!';
+  }
+
+  @override
+  String get assessmentStart => 'Start Test';
+
+  @override
+  String get assessmentCompleted => 'Assessment Complete!';
+
+  @override
+  String get assessmentOverallLabel => 'Overall Ability';
+
+  @override
+  String assessmentTrendBetter(Object diff) {
+    return '↑ $diff pts better than last time';
+  }
+
+  @override
+  String assessmentTrendWorse(Object diff) {
+    return '↓ $diff pts vs last time';
+  }
+
+  @override
+  String get returnString => 'Home';
+
+  @override
+  String get assessmentConfirmQuit => 'Quit assessment? Progress will be lost.';
+
+  @override
+  String get starsShort => 'Stars';
+
+  @override
+  String difficultyLabel(Object level) {
+    return 'Difficulty: $level';
+  }
+
+  @override
+  String get detailBreakdown => 'Detail Breakdown';
+
+  @override
+  String get averageLabel => 'Average';
+
+  @override
+  String assessmentStageIntro(Object mode, Object stage, Object total) {
+    return 'Stage $stage/$total: $mode';
+  }
 }

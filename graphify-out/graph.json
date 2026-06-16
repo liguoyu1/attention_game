@@ -1,0 +1,4370 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "RunnerTests.swift",
+      "file_type": "code",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "id": "runnertests",
+      "community": 8
+    },
+    {
+      "label": "RunnerTests",
+      "file_type": "code",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "id": "runnertests_runnertests",
+      "community": 8
+    },
+    {
+      "label": "XCTestCase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "xctestcase",
+      "community": 8
+    },
+    {
+      "label": ".testExample()",
+      "file_type": "code",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L7",
+      "id": "runnertests_runnertests_testexample",
+      "community": 8
+    },
+    {
+      "label": "Runner-Bridging-Header.h",
+      "file_type": "code",
+      "source_file": "ios/Runner/Runner-Bridging-Header.h",
+      "source_location": "L1",
+      "id": "runner_bridging_header",
+      "community": 25
+    },
+    {
+      "label": "GeneratedPluginRegistrant.java",
+      "file_type": "code",
+      "source_file": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "source_location": "L1",
+      "id": "generatedpluginregistrant",
+      "community": 9
+    },
+    {
+      "label": "AppDelegate.swift",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "id": "appdelegate",
+      "community": 6
+    },
+    {
+      "label": "AppDelegate",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "id": "appdelegate_appdelegate",
+      "community": 6
+    },
+    {
+      "label": "FlutterAppDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "flutterappdelegate",
+      "community": 6
+    },
+    {
+      "label": "FlutterImplicitEngineDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "flutterimplicitenginedelegate",
+      "community": 6
+    },
+    {
+      "label": ".application()",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "id": "appdelegate_appdelegate_application",
+      "community": 6
+    },
+    {
+      "label": ".didInitializeImplicitFlutterEngine()",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L13",
+      "id": "appdelegate_appdelegate_didinitializeimplicitflutterengine",
+      "community": 6
+    },
+    {
+      "label": "GeneratedPluginRegistrant",
+      "file_type": "code",
+      "source_file": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "source_location": "L14",
+      "id": "generatedpluginregistrant_generatedpluginregistrant",
+      "community": 9
+    },
+    {
+      "label": "-registerWithRegistry",
+      "file_type": "code",
+      "source_file": "ios/Runner/GeneratedPluginRegistrant.m",
+      "source_location": "L35",
+      "id": "generatedpluginregistrant_generatedpluginregistrant_registerwithregistry",
+      "community": 9
+    },
+    {
+      "label": "SceneDelegate.swift",
+      "file_type": "code",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L1",
+      "id": "scenedelegate",
+      "community": 15
+    },
+    {
+      "label": "SceneDelegate",
+      "file_type": "code",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L4",
+      "id": "scenedelegate_scenedelegate",
+      "community": 15
+    },
+    {
+      "label": "FlutterSceneDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "flutterscenedelegate",
+      "community": 15
+    },
+    {
+      "label": "flutter_lldb_helper.py",
+      "file_type": "code",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L1",
+      "id": "flutter_lldb_helper",
+      "community": 10
+    },
+    {
+      "label": "handle_new_rx_page()",
+      "file_type": "code",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L7",
+      "id": "flutter_lldb_helper_handle_new_rx_page",
+      "community": 10
+    },
+    {
+      "label": "__lldb_init_module()",
+      "file_type": "code",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L24",
+      "id": "flutter_lldb_helper_lldb_init_module",
+      "community": 10
+    },
+    {
+      "label": "Intercept NOTIFY_DEBUGGER_ABOUT_RX_PAGES and touch the pages.",
+      "file_type": "rationale",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L8",
+      "id": "flutter_lldb_helper_rationale_8",
+      "community": 10
+    },
+    {
+      "label": "UMPConsentInformation.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/GoogleUserMessagingPlatform/Frameworks/Release/UserMessagingPlatform.xcframework/ios-arm64/UserMessagingPlatform.framework/Headers/UMPConsentInformation.h",
+      "source_location": "L1",
+      "id": "umpconsentinformation",
+      "community": 26
+    },
+    {
+      "label": "UMPRequestParameters.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/GoogleUserMessagingPlatform/Frameworks/Release/UserMessagingPlatform.xcframework/ios-arm64/UserMessagingPlatform.framework/Headers/UMPRequestParameters.h",
+      "source_location": "L1",
+      "id": "umprequestparameters",
+      "community": 27
+    },
+    {
+      "label": "UMPDebugSettings.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/GoogleUserMessagingPlatform/Frameworks/Release/UserMessagingPlatform.xcframework/ios-arm64/UserMessagingPlatform.framework/Headers/UMPDebugSettings.h",
+      "source_location": "L1",
+      "id": "umpdebugsettings",
+      "community": 28
+    },
+    {
+      "label": "UMPConsentForm.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/GoogleUserMessagingPlatform/Frameworks/Release/UserMessagingPlatform.xcframework/ios-arm64/UserMessagingPlatform.framework/Headers/UMPConsentForm.h",
+      "source_location": "L1",
+      "id": "umpconsentform",
+      "community": 29
+    },
+    {
+      "label": "UMPError.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/GoogleUserMessagingPlatform/Frameworks/Release/UserMessagingPlatform.xcframework/ios-arm64/UserMessagingPlatform.framework/Headers/UMPError.h",
+      "source_location": "L1",
+      "id": "umperror",
+      "community": 30
+    },
+    {
+      "label": "UserMessagingPlatform.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/GoogleUserMessagingPlatform/Frameworks/Release/UserMessagingPlatform.xcframework/ios-arm64/UserMessagingPlatform.framework/Headers/UserMessagingPlatform.h",
+      "source_location": "L1",
+      "id": "usermessagingplatform",
+      "community": 31
+    },
+    {
+      "label": "audioplayers_darwin-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/audioplayers_darwin/audioplayers_darwin-umbrella.h",
+      "source_location": "L1",
+      "id": "audioplayers_darwin_umbrella",
+      "community": 32
+    },
+    {
+      "label": "audioplayers_darwin-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/audioplayers_darwin/audioplayers_darwin-dummy.m",
+      "source_location": "L1",
+      "id": "audioplayers_darwin_dummy",
+      "community": 16
+    },
+    {
+      "label": "PodsDummy_audioplayers_darwin",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/audioplayers_darwin/audioplayers_darwin-dummy.m",
+      "source_location": "L2",
+      "id": "audioplayers_darwin_dummy_podsdummy_audioplayers_darwin",
+      "community": 16
+    },
+    {
+      "label": "Google-Mobile-Ads-SDK-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Google-Mobile-Ads-SDK/Google-Mobile-Ads-SDK-dummy.m",
+      "source_location": "L1",
+      "id": "google_mobile_ads_sdk_dummy",
+      "community": 17
+    },
+    {
+      "label": "PodsDummy_Google_Mobile_Ads_SDK",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Google-Mobile-Ads-SDK/Google-Mobile-Ads-SDK-dummy.m",
+      "source_location": "L2",
+      "id": "google_mobile_ads_sdk_dummy_podsdummy_google_mobile_ads_sdk",
+      "community": 17
+    },
+    {
+      "label": "Google-Mobile-Ads-SDK-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Google-Mobile-Ads-SDK/Google-Mobile-Ads-SDK-umbrella.h",
+      "source_location": "L1",
+      "id": "google_mobile_ads_sdk_umbrella",
+      "community": 33
+    },
+    {
+      "label": "webview_flutter_wkwebview-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/webview_flutter_wkwebview/webview_flutter_wkwebview-dummy.m",
+      "source_location": "L1",
+      "id": "webview_flutter_wkwebview_dummy",
+      "community": 18
+    },
+    {
+      "label": "PodsDummy_webview_flutter_wkwebview",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/webview_flutter_wkwebview/webview_flutter_wkwebview-dummy.m",
+      "source_location": "L2",
+      "id": "webview_flutter_wkwebview_dummy_podsdummy_webview_flutter_wkwebview",
+      "community": 18
+    },
+    {
+      "label": "webview_flutter_wkwebview-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/webview_flutter_wkwebview/webview_flutter_wkwebview-umbrella.h",
+      "source_location": "L1",
+      "id": "webview_flutter_wkwebview_umbrella",
+      "community": 34
+    },
+    {
+      "label": "Pods-Runner-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Pods-Runner/Pods-Runner-umbrella.h",
+      "source_location": "L1",
+      "id": "pods_runner_umbrella",
+      "community": 35
+    },
+    {
+      "label": "Pods-Runner-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Pods-Runner/Pods-Runner-dummy.m",
+      "source_location": "L1",
+      "id": "pods_runner_dummy",
+      "community": 19
+    },
+    {
+      "label": "PodsDummy_Pods_Runner",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Pods-Runner/Pods-Runner-dummy.m",
+      "source_location": "L2",
+      "id": "pods_runner_dummy_podsdummy_pods_runner",
+      "community": 19
+    },
+    {
+      "label": "Pods-RunnerTests-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Pods-RunnerTests/Pods-RunnerTests-dummy.m",
+      "source_location": "L1",
+      "id": "pods_runnertests_dummy",
+      "community": 20
+    },
+    {
+      "label": "PodsDummy_Pods_RunnerTests",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Pods-RunnerTests/Pods-RunnerTests-dummy.m",
+      "source_location": "L2",
+      "id": "pods_runnertests_dummy_podsdummy_pods_runnertests",
+      "community": 20
+    },
+    {
+      "label": "Pods-RunnerTests-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/Pods-RunnerTests/Pods-RunnerTests-umbrella.h",
+      "source_location": "L1",
+      "id": "pods_runnertests_umbrella",
+      "community": 36
+    },
+    {
+      "label": "google_mobile_ads-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/google_mobile_ads/google_mobile_ads-umbrella.h",
+      "source_location": "L1",
+      "id": "google_mobile_ads_umbrella",
+      "community": 37
+    },
+    {
+      "label": "google_mobile_ads-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/google_mobile_ads/google_mobile_ads-dummy.m",
+      "source_location": "L1",
+      "id": "google_mobile_ads_dummy",
+      "community": 21
+    },
+    {
+      "label": "PodsDummy_google_mobile_ads",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/google_mobile_ads/google_mobile_ads-dummy.m",
+      "source_location": "L2",
+      "id": "google_mobile_ads_dummy_podsdummy_google_mobile_ads",
+      "community": 21
+    },
+    {
+      "label": "in_app_purchase_storekit-dummy.m",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/in_app_purchase_storekit/in_app_purchase_storekit-dummy.m",
+      "source_location": "L1",
+      "id": "in_app_purchase_storekit_dummy",
+      "community": 22
+    },
+    {
+      "label": "PodsDummy_in_app_purchase_storekit",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/in_app_purchase_storekit/in_app_purchase_storekit-dummy.m",
+      "source_location": "L2",
+      "id": "in_app_purchase_storekit_dummy_podsdummy_in_app_purchase_storekit",
+      "community": 22
+    },
+    {
+      "label": "in_app_purchase_storekit-umbrella.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Target Support Files/in_app_purchase_storekit/in_app_purchase_storekit-umbrella.h",
+      "source_location": "L1",
+      "id": "in_app_purchase_storekit_umbrella",
+      "community": 38
+    },
+    {
+      "label": "GoogleMobileAdsPlaceholder.swift",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Sources/GoogleMobileAdsPlaceholder.swift",
+      "source_location": "L1",
+      "id": "googlemobileadsplaceholder",
+      "community": 39
+    },
+    {
+      "label": "GADMediaContent.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADMediaContent.h",
+      "source_location": "L1",
+      "id": "gadmediacontent",
+      "community": 40
+    },
+    {
+      "label": "GADExtras.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADExtras.h",
+      "source_location": "L1",
+      "id": "gadextras",
+      "community": 41
+    },
+    {
+      "label": "GAMRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GAMRequest.h",
+      "source_location": "L1",
+      "id": "gamrequest",
+      "community": 42
+    },
+    {
+      "label": "GADAppOpenAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAppOpenAd.h",
+      "source_location": "L1",
+      "id": "gadappopenad",
+      "community": 43
+    },
+    {
+      "label": "GADCustomEventInterstitialDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventInterstitialDelegate.h",
+      "source_location": "L1",
+      "id": "gadcustomeventinterstitialdelegate",
+      "community": 44
+    },
+    {
+      "label": "GADVideoController.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADVideoController.h",
+      "source_location": "L1",
+      "id": "gadvideocontroller",
+      "community": 45
+    },
+    {
+      "label": "GADRewardedAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADRewardedAd.h",
+      "source_location": "L1",
+      "id": "gadrewardedad",
+      "community": 46
+    },
+    {
+      "label": "GADVideoOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADVideoOptions.h",
+      "source_location": "L1",
+      "id": "gadvideooptions",
+      "community": 47
+    },
+    {
+      "label": "GADCustomEventNativeAdDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventNativeAdDelegate.h",
+      "source_location": "L1",
+      "id": "gadcustomeventnativeaddelegate",
+      "community": 48
+    },
+    {
+      "label": "GADNativeAdImageAdLoaderOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdImageAdLoaderOptions.h",
+      "source_location": "L1",
+      "id": "gadnativeadimageadloaderoptions",
+      "community": 49
+    },
+    {
+      "label": "GADNativeAdImage+Mediation.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdImage+Mediation.h",
+      "source_location": "L1",
+      "id": "gadnativeadimage_mediation",
+      "community": 50
+    },
+    {
+      "label": "GADAudioVideoManagerDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAudioVideoManagerDelegate.h",
+      "source_location": "L1",
+      "id": "gadaudiovideomanagerdelegate",
+      "community": 51
+    },
+    {
+      "label": "GADAdLoaderAdTypes.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdLoaderAdTypes.h",
+      "source_location": "L1",
+      "id": "gadadloaderadtypes",
+      "community": 52
+    },
+    {
+      "label": "GADCustomEventInterstitial.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventInterstitial.h",
+      "source_location": "L1",
+      "id": "gadcustomeventinterstitial",
+      "community": 53
+    },
+    {
+      "label": "GADCustomNativeAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomNativeAd.h",
+      "source_location": "L1",
+      "id": "gadcustomnativead",
+      "community": 54
+    },
+    {
+      "label": "GADAdFormat.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdFormat.h",
+      "source_location": "L1",
+      "id": "gadadformat",
+      "community": 55
+    },
+    {
+      "label": "GADAdMetadata.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdMetadata.h",
+      "source_location": "L1",
+      "id": "gadadmetadata",
+      "community": 56
+    },
+    {
+      "label": "GADCustomEventRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventRequest.h",
+      "source_location": "L1",
+      "id": "gadcustomeventrequest",
+      "community": 57
+    },
+    {
+      "label": "GADFullScreenContentDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADFullScreenContentDelegate.h",
+      "source_location": "L1",
+      "id": "gadfullscreencontentdelegate",
+      "community": 58
+    },
+    {
+      "label": "GADNativeAd+CustomClickGesture.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAd+CustomClickGesture.h",
+      "source_location": "L1",
+      "id": "gadnativead_customclickgesture",
+      "community": 59
+    },
+    {
+      "label": "GADNativeAdUnconfirmedClickDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdUnconfirmedClickDelegate.h",
+      "source_location": "L1",
+      "id": "gadnativeadunconfirmedclickdelegate",
+      "community": 60
+    },
+    {
+      "label": "GADAudioVideoManager.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAudioVideoManager.h",
+      "source_location": "L1",
+      "id": "gadaudiovideomanager",
+      "community": 61
+    },
+    {
+      "label": "GADServerSideVerificationOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADServerSideVerificationOptions.h",
+      "source_location": "L1",
+      "id": "gadserversideverificationoptions",
+      "community": 62
+    },
+    {
+      "label": "GADRewardedInterstitialAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADRewardedInterstitialAd.h",
+      "source_location": "L1",
+      "id": "gadrewardedinterstitialad",
+      "community": 63
+    },
+    {
+      "label": "GADMediaView.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADMediaView.h",
+      "source_location": "L1",
+      "id": "gadmediaview",
+      "community": 64
+    },
+    {
+      "label": "GADMuteThisAdReason.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADMuteThisAdReason.h",
+      "source_location": "L1",
+      "id": "gadmutethisadreason",
+      "community": 65
+    },
+    {
+      "label": "GADAdSizeDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdSizeDelegate.h",
+      "source_location": "L1",
+      "id": "gadadsizedelegate",
+      "community": 66
+    },
+    {
+      "label": "GADVideoControllerDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADVideoControllerDelegate.h",
+      "source_location": "L1",
+      "id": "gadvideocontrollerdelegate",
+      "community": 67
+    },
+    {
+      "label": "GADMediaAspectRatio.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADMediaAspectRatio.h",
+      "source_location": "L1",
+      "id": "gadmediaaspectratio",
+      "community": 68
+    },
+    {
+      "label": "GADInitializationStatus.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADInitializationStatus.h",
+      "source_location": "L1",
+      "id": "gadinitializationstatus",
+      "community": 69
+    },
+    {
+      "label": "GADAdSize.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdSize.h",
+      "source_location": "L1",
+      "id": "gadadsize",
+      "community": 23
+    },
+    {
+      "label": "GADAdSize()",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdSize.h",
+      "source_location": "L24",
+      "id": "gadadsize_gadadsize",
+      "community": 23
+    },
+    {
+      "label": "GoogleMobileAdsDefines.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GoogleMobileAdsDefines.h",
+      "source_location": "L1",
+      "id": "googlemobileadsdefines",
+      "community": 70
+    },
+    {
+      "label": "GADAdChoicesView.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdChoicesView.h",
+      "source_location": "L1",
+      "id": "gadadchoicesview",
+      "community": 71
+    },
+    {
+      "label": "GADAdReward.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdReward.h",
+      "source_location": "L1",
+      "id": "gadadreward",
+      "community": 72
+    },
+    {
+      "label": "GADDebugOptionsViewController.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADDebugOptionsViewController.h",
+      "source_location": "L1",
+      "id": "gaddebugoptionsviewcontroller",
+      "community": 73
+    },
+    {
+      "label": "GADNativeAdViewAdOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdViewAdOptions.h",
+      "source_location": "L1",
+      "id": "gadnativeadviewadoptions",
+      "community": 74
+    },
+    {
+      "label": "GADAdLoader.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdLoader.h",
+      "source_location": "L1",
+      "id": "gadadloader",
+      "community": 75
+    },
+    {
+      "label": "GADCustomNativeAdDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomNativeAdDelegate.h",
+      "source_location": "L1",
+      "id": "gadcustomnativeaddelegate",
+      "community": 76
+    },
+    {
+      "label": "GADNativeAdImage.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdImage.h",
+      "source_location": "L1",
+      "id": "gadnativeadimage",
+      "community": 77
+    },
+    {
+      "label": "GADNativeAdDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdDelegate.h",
+      "source_location": "L1",
+      "id": "gadnativeaddelegate",
+      "community": 78
+    },
+    {
+      "label": "GADQueryInfo.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADQueryInfo.h",
+      "source_location": "L1",
+      "id": "gadqueryinfo",
+      "community": 79
+    },
+    {
+      "label": "GADPresentationError.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADPresentationError.h",
+      "source_location": "L1",
+      "id": "gadpresentationerror",
+      "community": 80
+    },
+    {
+      "label": "GADNativeAdAssetIdentifiers.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdAssetIdentifiers.h",
+      "source_location": "L1",
+      "id": "gadnativeadassetidentifiers",
+      "community": 81
+    },
+    {
+      "label": "GADDisplayAdMeasurement.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADDisplayAdMeasurement.h",
+      "source_location": "L1",
+      "id": "gaddisplayadmeasurement",
+      "community": 82
+    },
+    {
+      "label": "GADNativeMuteThisAdLoaderOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeMuteThisAdLoaderOptions.h",
+      "source_location": "L1",
+      "id": "gadnativemutethisadloaderoptions",
+      "community": 83
+    },
+    {
+      "label": "GADCustomEventNativeAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventNativeAd.h",
+      "source_location": "L1",
+      "id": "gadcustomeventnativead",
+      "community": 84
+    },
+    {
+      "label": "GADAppEventDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAppEventDelegate.h",
+      "source_location": "L1",
+      "id": "gadappeventdelegate",
+      "community": 85
+    },
+    {
+      "label": "GADNativeAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAd.h",
+      "source_location": "L1",
+      "id": "gadnativead",
+      "community": 86
+    },
+    {
+      "label": "GADSearchBannerView.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADSearchBannerView.h",
+      "source_location": "L1",
+      "id": "gadsearchbannerview",
+      "community": 87
+    },
+    {
+      "label": "GADAdNetworkExtras.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdNetworkExtras.h",
+      "source_location": "L1",
+      "id": "gadadnetworkextras",
+      "community": 88
+    },
+    {
+      "label": "GAMInterstitialAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GAMInterstitialAd.h",
+      "source_location": "L1",
+      "id": "gaminterstitialad",
+      "community": 89
+    },
+    {
+      "label": "GADResponseInfo.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADResponseInfo.h",
+      "source_location": "L1",
+      "id": "gadresponseinfo",
+      "community": 90
+    },
+    {
+      "label": "GADCustomEventBanner.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventBanner.h",
+      "source_location": "L1",
+      "id": "gadcustomeventbanner",
+      "community": 91
+    },
+    {
+      "label": "GADRequestError.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADRequestError.h",
+      "source_location": "L1",
+      "id": "gadrequesterror",
+      "community": 92
+    },
+    {
+      "label": "GADCustomEventExtras.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventExtras.h",
+      "source_location": "L1",
+      "id": "gadcustomeventextras",
+      "community": 93
+    },
+    {
+      "label": "GADNativeAdCustomClickGestureOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdCustomClickGestureOptions.h",
+      "source_location": "L1",
+      "id": "gadnativeadcustomclickgestureoptions",
+      "community": 94
+    },
+    {
+      "label": "GADAdLoader+ServerToServer.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdLoader+ServerToServer.h",
+      "source_location": "L1",
+      "id": "gadadloader_servertoserver",
+      "community": 95
+    },
+    {
+      "label": "GADRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADRequest.h",
+      "source_location": "L1",
+      "id": "gadrequest",
+      "community": 96
+    },
+    {
+      "label": "GADMultipleAdsAdLoaderOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADMultipleAdsAdLoaderOptions.h",
+      "source_location": "L1",
+      "id": "gadmultipleadsadloaderoptions",
+      "community": 97
+    },
+    {
+      "label": "GADAdLoaderDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdLoaderDelegate.h",
+      "source_location": "L1",
+      "id": "gadadloaderdelegate",
+      "community": 98
+    },
+    {
+      "label": "GADCustomEventBannerDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventBannerDelegate.h",
+      "source_location": "L1",
+      "id": "gadcustomeventbannerdelegate",
+      "community": 99
+    },
+    {
+      "label": "GAMBannerViewOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GAMBannerViewOptions.h",
+      "source_location": "L1",
+      "id": "gambannerviewoptions",
+      "community": 100
+    },
+    {
+      "label": "GADAdValue.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdValue.h",
+      "source_location": "L1",
+      "id": "gadadvalue",
+      "community": 101
+    },
+    {
+      "label": "GADBannerViewDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADBannerViewDelegate.h",
+      "source_location": "L1",
+      "id": "gadbannerviewdelegate",
+      "community": 102
+    },
+    {
+      "label": "GADDynamicHeightSearchRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADDynamicHeightSearchRequest.h",
+      "source_location": "L1",
+      "id": "gaddynamicheightsearchrequest",
+      "community": 103
+    },
+    {
+      "label": "GADAdChoicesPosition.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdChoicesPosition.h",
+      "source_location": "L1",
+      "id": "gadadchoicesposition",
+      "community": 104
+    },
+    {
+      "label": "GoogleMobileAds.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GoogleMobileAds.h",
+      "source_location": "L1",
+      "id": "googlemobileads",
+      "community": 105
+    },
+    {
+      "label": "GADInterstitialAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADInterstitialAd.h",
+      "source_location": "L1",
+      "id": "gadinterstitialad",
+      "community": 106
+    },
+    {
+      "label": "GADCustomEventParameters.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADCustomEventParameters.h",
+      "source_location": "L1",
+      "id": "gadcustomeventparameters",
+      "community": 107
+    },
+    {
+      "label": "GADNativeAd+ConfirmationClick.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAd+ConfirmationClick.h",
+      "source_location": "L1",
+      "id": "gadnativead_confirmationclick",
+      "community": 108
+    },
+    {
+      "label": "GADMobileAds.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADMobileAds.h",
+      "source_location": "L1",
+      "id": "gadmobileads",
+      "community": 109
+    },
+    {
+      "label": "GADRequestConfiguration.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADRequestConfiguration.h",
+      "source_location": "L1",
+      "id": "gadrequestconfiguration",
+      "community": 110
+    },
+    {
+      "label": "GAMBannerView.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GAMBannerView.h",
+      "source_location": "L1",
+      "id": "gambannerview",
+      "community": 111
+    },
+    {
+      "label": "GADNativeAdMediaAdLoaderOptions.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADNativeAdMediaAdLoaderOptions.h",
+      "source_location": "L1",
+      "id": "gadnativeadmediaadloaderoptions",
+      "community": 112
+    },
+    {
+      "label": "GADBannerView.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADBannerView.h",
+      "source_location": "L1",
+      "id": "gadbannerview",
+      "community": 113
+    },
+    {
+      "label": "GADRequest+AdString.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/QueryInfo/GADRequest+AdString.h",
+      "source_location": "L1",
+      "id": "gadrequest_adstring",
+      "community": 114
+    },
+    {
+      "label": "GADMediationNativeAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationNativeAd.h",
+      "source_location": "L1",
+      "id": "gadmediationnativead",
+      "community": 115
+    },
+    {
+      "label": "GADMEnums.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMEnums.h",
+      "source_location": "L1",
+      "id": "gadmenums",
+      "community": 116
+    },
+    {
+      "label": "GADMediationAdConfiguration.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAdConfiguration.h",
+      "source_location": "L1",
+      "id": "gadmediationadconfiguration",
+      "community": 117
+    },
+    {
+      "label": "GADMediationAdRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAdRequest.h",
+      "source_location": "L1",
+      "id": "gadmediationadrequest",
+      "community": 118
+    },
+    {
+      "label": "GADMAdNetworkAdapterProtocol.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMAdNetworkAdapterProtocol.h",
+      "source_location": "L1",
+      "id": "gadmadnetworkadapterprotocol",
+      "community": 119
+    },
+    {
+      "label": "GADMediationBannerAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationBannerAd.h",
+      "source_location": "L1",
+      "id": "gadmediationbannerad",
+      "community": 120
+    },
+    {
+      "label": "GADMediationAdEventDelegate.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAdEventDelegate.h",
+      "source_location": "L1",
+      "id": "gadmediationadeventdelegate",
+      "community": 121
+    },
+    {
+      "label": "GADMAdNetworkConnectorProtocol.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMAdNetworkConnectorProtocol.h",
+      "source_location": "L1",
+      "id": "gadmadnetworkconnectorprotocol",
+      "community": 122
+    },
+    {
+      "label": "GADMediationAdSize.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAdSize.h",
+      "source_location": "L1",
+      "id": "gadmediationadsize",
+      "community": 123
+    },
+    {
+      "label": "GADMediationRewardedAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationRewardedAd.h",
+      "source_location": "L1",
+      "id": "gadmediationrewardedad",
+      "community": 124
+    },
+    {
+      "label": "GADMediationServerConfiguration.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationServerConfiguration.h",
+      "source_location": "L1",
+      "id": "gadmediationserverconfiguration",
+      "community": 125
+    },
+    {
+      "label": "GADMediatedUnifiedNativeAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediatedUnifiedNativeAd.h",
+      "source_location": "L1",
+      "id": "gadmediatedunifiednativead",
+      "community": 126
+    },
+    {
+      "label": "GADMediationAppOpenAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAppOpenAd.h",
+      "source_location": "L1",
+      "id": "gadmediationappopenad",
+      "community": 127
+    },
+    {
+      "label": "GADMediationAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAd.h",
+      "source_location": "L1",
+      "id": "gadmediationad",
+      "community": 128
+    },
+    {
+      "label": "GADMediatedUnifiedNativeAdNotificationSource.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediatedUnifiedNativeAdNotificationSource.h",
+      "source_location": "L1",
+      "id": "gadmediatedunifiednativeadnotificationsource",
+      "community": 129
+    },
+    {
+      "label": "GADMediationAdapter.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationAdapter.h",
+      "source_location": "L1",
+      "id": "gadmediationadapter",
+      "community": 130
+    },
+    {
+      "label": "GADMediationInterstitialAd.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADMediationInterstitialAd.h",
+      "source_location": "L1",
+      "id": "gadmediationinterstitialad",
+      "community": 131
+    },
+    {
+      "label": "GADVersionNumber.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Mediation/GADVersionNumber.h",
+      "source_location": "L1",
+      "id": "gadversionnumber",
+      "community": 132
+    },
+    {
+      "label": "GADSignal.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADSignal.h",
+      "source_location": "L1",
+      "id": "gadsignal",
+      "community": 133
+    },
+    {
+      "label": "GADInterstitialSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADInterstitialSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadinterstitialsignalrequest",
+      "community": 134
+    },
+    {
+      "label": "GADRewardedInterstitialSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADRewardedInterstitialSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadrewardedinterstitialsignalrequest",
+      "community": 135
+    },
+    {
+      "label": "GADAppOpenSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADAppOpenSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadappopensignalrequest",
+      "community": 136
+    },
+    {
+      "label": "GADRewardedSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADRewardedSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadrewardedsignalrequest",
+      "community": 137
+    },
+    {
+      "label": "GADSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadsignalrequest",
+      "community": 138
+    },
+    {
+      "label": "GADBannerSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADBannerSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadbannersignalrequest",
+      "community": 139
+    },
+    {
+      "label": "GADNativeSignalRequest.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/Request/GADNativeSignalRequest.h",
+      "source_location": "L1",
+      "id": "gadnativesignalrequest",
+      "community": 140
+    },
+    {
+      "label": "GADRTBRequestParameters.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/RTBMediation/GADRTBRequestParameters.h",
+      "source_location": "L1",
+      "id": "gadrtbrequestparameters",
+      "community": 141
+    },
+    {
+      "label": "GADRTBAdapter.h",
+      "file_type": "code",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/RTBMediation/GADRTBAdapter.h",
+      "source_location": "L1",
+      "id": "gadrtbadapter",
+      "community": 142
+    },
+    {
+      "label": "build.gradle.kts",
+      "file_type": "code",
+      "source_file": "android/app/build.gradle.kts",
+      "source_location": "L1",
+      "id": "build_gradle",
+      "community": 143
+    },
+    {
+      "label": "settings.gradle.kts",
+      "file_type": "code",
+      "source_file": "android/settings.gradle.kts",
+      "source_location": "L1",
+      "id": "settings_gradle",
+      "community": 144
+    },
+    {
+      "label": ".registerWith()",
+      "file_type": "code",
+      "source_file": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "source_location": "L17",
+      "id": "generatedpluginregistrant_generatedpluginregistrant_registerwith",
+      "community": 9
+    },
+    {
+      "label": "MainActivity.kt",
+      "file_type": "code",
+      "source_file": "android/app/src/main/kotlin/com/example/attention_forge/MainActivity.kt",
+      "source_location": "L1",
+      "id": "mainactivity",
+      "community": 24
+    },
+    {
+      "label": "MainActivity",
+      "file_type": "code",
+      "source_file": "android/app/src/main/kotlin/com/example/attention_forge/MainActivity.kt",
+      "source_location": "L5",
+      "id": "mainactivity_mainactivity",
+      "community": 24
+    },
+    {
+      "label": "generate_icons.py",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L1",
+      "id": "generate_icons",
+      "community": 3
+    },
+    {
+      "label": "bg()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L25",
+      "id": "generate_icons_bg",
+      "community": 3
+    },
+    {
+      "label": "rounded_mask()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L37",
+      "id": "generate_icons_rounded_mask",
+      "community": 3
+    },
+    {
+      "label": "ellipse_centered()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L44",
+      "id": "generate_icons_ellipse_centered",
+      "community": 3
+    },
+    {
+      "label": "draw_brain()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L49",
+      "id": "generate_icons_draw_brain",
+      "community": 3
+    },
+    {
+      "label": "draw_dumbbell()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L106",
+      "id": "generate_icons_draw_dumbbell",
+      "community": 3
+    },
+    {
+      "label": "draw_glow()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L163",
+      "id": "generate_icons_draw_glow",
+      "community": 3
+    },
+    {
+      "label": "generate_icon()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L175",
+      "id": "generate_icons_generate_icon",
+      "community": 3
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L200",
+      "id": "generate_icons_main",
+      "community": 3
+    },
+    {
+      "label": "Brain Gym icon - realistic brain on top, bold dumbbell below, modern app style.",
+      "file_type": "rationale",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L1",
+      "id": "generate_icons_rationale_1",
+      "community": 3
+    },
+    {
+      "label": "Draw ellipse centered at cx,cy with radii rx,ry.",
+      "file_type": "rationale",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L45",
+      "id": "generate_icons_rationale_45",
+      "community": 3
+    },
+    {
+      "label": "Realistic brain: two hemispheres with cortical folds, bridge, stem.",
+      "file_type": "rationale",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L50",
+      "id": "generate_icons_rationale_50",
+      "community": 3
+    },
+    {
+      "label": "Bold gym dumbbell below the brain.",
+      "file_type": "rationale",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L107",
+      "id": "generate_icons_rationale_107",
+      "community": 3
+    },
+    {
+      "label": "Soft radial glow behind the main content.",
+      "file_type": "rationale",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L164",
+      "id": "generate_icons_rationale_164",
+      "community": 3
+    },
+    {
+      "label": "main.go",
+      "file_type": "code",
+      "source_file": "api/cmd/server/main.go",
+      "source_location": "L1",
+      "id": "main",
+      "community": 4
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "api/cmd/server/main.go",
+      "source_location": "L21",
+      "id": "main_main",
+      "community": 4
+    },
+    {
+      "label": "leaderboard.go",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L1",
+      "id": "leaderboard",
+      "community": 4
+    },
+    {
+      "label": "SubmitScoreRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L25",
+      "id": "handler_submitscorerequest",
+      "community": 4
+    },
+    {
+      "label": "SubmitScoreResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L35",
+      "id": "handler_submitscoreresponse",
+      "community": 4
+    },
+    {
+      "label": "LeaderboardResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L41",
+      "id": "handler_leaderboardresponse",
+      "community": 4
+    },
+    {
+      "label": "Handler",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L32",
+      "id": "handler_handler",
+      "community": 1
+    },
+    {
+      "label": ".HandleSubmitScore()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L49",
+      "id": "handler_handler_handlesubmitscore",
+      "community": 1
+    },
+    {
+      "label": ".HandleGetLeaderboard()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L128",
+      "id": "handler_handler_handlegetleaderboard",
+      "community": 1
+    },
+    {
+      "label": "getDailyMode()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L182",
+      "id": "leaderboard_getdailymode",
+      "community": 4
+    },
+    {
+      "label": "subscription.go",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L1",
+      "id": "subscription",
+      "community": 5
+    },
+    {
+      "label": "milestone",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L20",
+      "id": "handler_milestone",
+      "community": 5
+    },
+    {
+      "label": "subscriptionStatusResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L28",
+      "id": "handler_subscriptionstatusresponse",
+      "community": 5
+    },
+    {
+      "label": "stripeCheckoutRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L37",
+      "id": "handler_stripecheckoutrequest",
+      "community": 5
+    },
+    {
+      "label": "stripeCheckoutResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L39",
+      "id": "handler_stripecheckoutresponse",
+      "community": 5
+    },
+    {
+      "label": "verifyReceiptRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L43",
+      "id": "handler_verifyreceiptrequest",
+      "community": 5
+    },
+    {
+      "label": ".HandleSubscriptionStatus()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L49",
+      "id": "handler_handler_handlesubscriptionstatus",
+      "community": 5
+    },
+    {
+      "label": "parseMilestonesFromEnv()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L93",
+      "id": "subscription_parsemilestonesfromenv",
+      "community": 5
+    },
+    {
+      "label": "defaultMilestones()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L123",
+      "id": "subscription_defaultmilestones",
+      "community": 5
+    },
+    {
+      "label": ".HandleStripeCreateCheckout()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L137",
+      "id": "handler_handler_handlestripecreatecheckout",
+      "community": 1
+    },
+    {
+      "label": ".HandleStripeWebhook()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L190",
+      "id": "handler_handler_handlestripewebhook",
+      "community": 1
+    },
+    {
+      "label": ".HandleVerifyReceipt()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L268",
+      "id": "handler_handler_handleverifyreceipt",
+      "community": 1
+    },
+    {
+      "label": "handler.go",
+      "file_type": "code",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L1",
+      "id": "handler",
+      "community": 4
+    },
+    {
+      "label": "New()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L18",
+      "id": "handler_new",
+      "community": 4
+    },
+    {
+      "label": ".respondJSON()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L23",
+      "id": "handler_handler_respondjson",
+      "community": 1
+    },
+    {
+      "label": ".respondError()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L32",
+      "id": "handler_handler_responderror",
+      "community": 1
+    },
+    {
+      "label": "LoggingMiddleware()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L37",
+      "id": "handler_loggingmiddleware",
+      "community": 4
+    },
+    {
+      "label": "auth_test.go",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L1",
+      "id": "auth_test",
+      "community": 11
+    },
+    {
+      "label": "TestPasswordMinLength()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L7",
+      "id": "auth_test_testpasswordminlength",
+      "community": 11
+    },
+    {
+      "label": "TestEmailValidation()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L24",
+      "id": "auth_test_testemailvalidation",
+      "community": 11
+    },
+    {
+      "label": "contains()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L42",
+      "id": "auth_test_contains",
+      "community": 11
+    },
+    {
+      "label": "auth.go",
+      "file_type": "code",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L1",
+      "id": "auth",
+      "community": 2
+    },
+    {
+      "label": "AuthResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L17",
+      "id": "handler_authresponse",
+      "community": 2
+    },
+    {
+      "label": "registerRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L24",
+      "id": "handler_registerrequest",
+      "community": 2
+    },
+    {
+      "label": "loginRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L30",
+      "id": "handler_loginrequest",
+      "community": 2
+    },
+    {
+      "label": "linkEmailRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L35",
+      "id": "handler_linkemailrequest",
+      "community": 2
+    },
+    {
+      "label": ".HandleAnonymousAuth()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L41",
+      "id": "handler_handler_handleanonymousauth",
+      "community": 1
+    },
+    {
+      "label": ".HandleRegister()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L54",
+      "id": "handler_handler_handleregister",
+      "community": 1
+    },
+    {
+      "label": ".HandleLogin()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L99",
+      "id": "handler_handler_handlelogin",
+      "community": 1
+    },
+    {
+      "label": ".HandleLinkEmail()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L129",
+      "id": "handler_handler_handlelinkemail",
+      "community": 1
+    },
+    {
+      "label": "generateJWT()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L169",
+      "id": "auth_generatejwt",
+      "community": 1
+    },
+    {
+      "label": "admin.go",
+      "file_type": "code",
+      "source_file": "api/internal/handler/admin.go",
+      "source_location": "L1",
+      "id": "admin",
+      "community": 145
+    },
+    {
+      "label": ".HandleResetData()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/admin.go",
+      "source_location": "L8",
+      "id": "handler_handler_handleresetdata",
+      "community": 1
+    },
+    {
+      "label": "tournament.go",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L1",
+      "id": "tournament",
+      "community": 12
+    },
+    {
+      "label": "submitTournamentRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L11",
+      "id": "handler_submittournamentrequest",
+      "community": 12
+    },
+    {
+      "label": ".HandleGetCurrentTournament()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L18",
+      "id": "handler_handler_handlegetcurrenttournament",
+      "community": 1
+    },
+    {
+      "label": ".HandleSubmitTournament()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L46",
+      "id": "handler_handler_handlesubmittournament",
+      "community": 1
+    },
+    {
+      "label": ".HandleGetTournamentLeaderboard()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L81",
+      "id": "handler_handler_handlegettournamentleaderboard",
+      "community": 1
+    },
+    {
+      "label": ".HandleGetTournamentHistory()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L131",
+      "id": "handler_handler_handlegettournamenthistory",
+      "community": 1
+    },
+    {
+      "label": "challenge.go",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L1",
+      "id": "challenge",
+      "community": 13
+    },
+    {
+      "label": "createChallengeRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L11",
+      "id": "handler_createchallengerequest",
+      "community": 13
+    },
+    {
+      "label": "acceptChallengeRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L18",
+      "id": "handler_acceptchallengerequest",
+      "community": 13
+    },
+    {
+      "label": ".HandleCreateChallenge()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L23",
+      "id": "handler_handler_handlecreatechallenge",
+      "community": 1
+    },
+    {
+      "label": ".HandleGetChallenge()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L47",
+      "id": "handler_handler_handlegetchallenge",
+      "community": 1
+    },
+    {
+      "label": ".HandleAcceptChallenge()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L63",
+      "id": "handler_handler_handleacceptchallenge",
+      "community": 1
+    },
+    {
+      "label": ".HandleGetMyChallenges()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L87",
+      "id": "handler_handler_handlegetmychallenges",
+      "community": 1
+    },
+    {
+      "label": "daily.go",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L1",
+      "id": "daily",
+      "community": 14
+    },
+    {
+      "label": "DailyResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L12",
+      "id": "handler_dailyresponse",
+      "community": 14
+    },
+    {
+      "label": "DailyCompleteRequest",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L21",
+      "id": "handler_dailycompleterequest",
+      "community": 14
+    },
+    {
+      "label": "DailyCompleteResponse",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L27",
+      "id": "handler_dailycompleteresponse",
+      "community": 14
+    },
+    {
+      "label": ".HandleGetDaily()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L32",
+      "id": "handler_handler_handlegetdaily",
+      "community": 1
+    },
+    {
+      "label": ".HandleDailyComplete()",
+      "file_type": "code",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L71",
+      "id": "handler_handler_handledailycomplete",
+      "community": 1
+    },
+    {
+      "label": "contextKey",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L15",
+      "id": "middleware_contextkey",
+      "community": 2
+    },
+    {
+      "label": "GetPlayerID()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L20",
+      "id": "auth_getplayerid",
+      "community": 2
+    },
+    {
+      "label": "getJWTSecret()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L25",
+      "id": "auth_getjwtsecret",
+      "community": 2
+    },
+    {
+      "label": "verifyJWT()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L33",
+      "id": "auth_verifyjwt",
+      "community": 2
+    },
+    {
+      "label": "resolvePlayerID()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L53",
+      "id": "auth_resolveplayerid",
+      "community": 2
+    },
+    {
+      "label": "AuthMiddleware()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L67",
+      "id": "auth_authmiddleware",
+      "community": 2
+    },
+    {
+      "label": "OptionalAuthMiddleware()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L104",
+      "id": "auth_optionalauthmiddleware",
+      "community": 2
+    },
+    {
+      "label": "AuthRequired()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L140",
+      "id": "auth_authrequired",
+      "community": 2
+    },
+    {
+      "label": "writeError()",
+      "file_type": "code",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L151",
+      "id": "auth_writeerror",
+      "community": 2
+    },
+    {
+      "label": "Subscription",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L10",
+      "id": "db_subscription",
+      "community": 5
+    },
+    {
+      "label": "StripeCheckoutSession",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L23",
+      "id": "db_stripecheckoutsession",
+      "community": 5
+    },
+    {
+      "label": "DB",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L28",
+      "id": "db_db",
+      "community": 0
+    },
+    {
+      "label": ".GetActiveSubscription()",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L33",
+      "id": "db_db_getactivesubscription",
+      "community": 0
+    },
+    {
+      "label": ".UpsertSubscription()",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L55",
+      "id": "db_db_upsertsubscription",
+      "community": 0
+    },
+    {
+      "label": ".CancelSubscription()",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L70",
+      "id": "db_db_cancelsubscription",
+      "community": 0
+    },
+    {
+      "label": ".GetCheckoutSessionBySessionID()",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L80",
+      "id": "db_db_getcheckoutsessionbysessionid",
+      "community": 0
+    },
+    {
+      "label": ".CreateCheckoutSession()",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L97",
+      "id": "db_db_createcheckoutsession",
+      "community": 0
+    },
+    {
+      "label": ".UpdateCheckoutSessionStatus()",
+      "file_type": "code",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L106",
+      "id": "db_db_updatecheckoutsessionstatus",
+      "community": 0
+    },
+    {
+      "label": "db.go",
+      "file_type": "code",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L1",
+      "id": "db",
+      "community": 4
+    },
+    {
+      "label": "New()",
+      "file_type": "code",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L21",
+      "id": "db_new",
+      "community": 0
+    },
+    {
+      "label": ".Close()",
+      "file_type": "code",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L53",
+      "id": "db_db_close",
+      "community": 0
+    },
+    {
+      "label": ".runMigrations()",
+      "file_type": "code",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L57",
+      "id": "db_db_runmigrations",
+      "community": 0
+    },
+    {
+      "label": "PlayerAuth",
+      "file_type": "code",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L11",
+      "id": "db_playerauth",
+      "community": 2
+    },
+    {
+      "label": ".GetPlayerByEmail()",
+      "file_type": "code",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L19",
+      "id": "db_db_getplayerbyemail",
+      "community": 0
+    },
+    {
+      "label": ".CreatePlayerWithEmail()",
+      "file_type": "code",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L34",
+      "id": "db_db_createplayerwithemail",
+      "community": 0
+    },
+    {
+      "label": ".UpdatePlayerEmail()",
+      "file_type": "code",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L58",
+      "id": "db_db_updateplayeremail",
+      "community": 0
+    },
+    {
+      "label": "queries.go",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L1",
+      "id": "queries",
+      "community": 7
+    },
+    {
+      "label": "Player",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L11",
+      "id": "db_player",
+      "community": 7
+    },
+    {
+      "label": "Score",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L19",
+      "id": "db_score",
+      "community": 7
+    },
+    {
+      "label": "LeaderboardEntry",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L32",
+      "id": "db_leaderboardentry",
+      "community": 7
+    },
+    {
+      "label": "DailyCompletion",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L42",
+      "id": "db_dailycompletion",
+      "community": 7
+    },
+    {
+      "label": ".CreatePlayer()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L52",
+      "id": "db_db_createplayer",
+      "community": 0
+    },
+    {
+      "label": ".GetPlayerByToken()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L66",
+      "id": "db_db_getplayerbytoken",
+      "community": 0
+    },
+    {
+      "label": ".UpdatePlayerLastSeen()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L82",
+      "id": "db_db_updateplayerlastseen",
+      "community": 0
+    },
+    {
+      "label": ".InsertScore()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L92",
+      "id": "db_db_insertscore",
+      "community": 0
+    },
+    {
+      "label": ".GetLeaderboard()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L128",
+      "id": "db_db_getleaderboard",
+      "community": 0
+    },
+    {
+      "label": ".GetPlayerRankAndScore()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L166",
+      "id": "db_db_getplayerrankandscore",
+      "community": 0
+    },
+    {
+      "label": ".GetDailyCompletion()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L192",
+      "id": "db_db_getdailycompletion",
+      "community": 0
+    },
+    {
+      "label": ".InsertDailyCompletion()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L210",
+      "id": "db_db_insertdailycompletion",
+      "community": 0
+    },
+    {
+      "label": ".CheckRateLimit()",
+      "file_type": "code",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L221",
+      "id": "db_db_checkratelimit",
+      "community": 0
+    },
+    {
+      "label": "WeeklyTournament",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L11",
+      "id": "db_weeklytournament",
+      "community": 12
+    },
+    {
+      "label": "TournamentEntry",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L21",
+      "id": "db_tournamententry",
+      "community": 12
+    },
+    {
+      "label": ".GetOrCreateCurrentTournament()",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L31",
+      "id": "db_db_getorcreatecurrenttournament",
+      "community": 0
+    },
+    {
+      "label": ".SubmitTournamentScore()",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L74",
+      "id": "db_db_submittournamentscore",
+      "community": 0
+    },
+    {
+      "label": ".GetTournamentLeaderboard()",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L121",
+      "id": "db_db_gettournamentleaderboard",
+      "community": 0
+    },
+    {
+      "label": ".GetTournamentPlayerEntry()",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L161",
+      "id": "db_db_gettournamentplayerentry",
+      "community": 0
+    },
+    {
+      "label": ".GetTournamentHistory()",
+      "file_type": "code",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L181",
+      "id": "db_db_gettournamenthistory",
+      "community": 0
+    },
+    {
+      "label": "Challenge",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L12",
+      "id": "db_challenge",
+      "community": 13
+    },
+    {
+      "label": ".CreateChallenge()",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L28",
+      "id": "db_db_createchallenge",
+      "community": 0
+    },
+    {
+      "label": ".GetChallengeByCode()",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L46",
+      "id": "db_db_getchallengebycode",
+      "community": 0
+    },
+    {
+      "label": ".AcceptChallenge()",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L64",
+      "id": "db_db_acceptchallenge",
+      "community": 0
+    },
+    {
+      "label": ".GetMyChallenges()",
+      "file_type": "code",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L73",
+      "id": "db_db_getmychallenges",
+      "community": 0
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_src": "runnertests",
+      "_tgt": "runnertests_runnertests",
+      "source": "runnertests",
+      "target": "runnertests_runnertests",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_src": "runnertests_runnertests",
+      "_tgt": "xctestcase",
+      "source": "runnertests_runnertests",
+      "target": "xctestcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_src": "runnertests_runnertests",
+      "_tgt": "runnertests_runnertests_testexample",
+      "source": "runnertests_runnertests",
+      "target": "runnertests_runnertests_testexample",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/GeneratedPluginRegistrant.m",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_src": "generatedpluginregistrant",
+      "_tgt": "generatedpluginregistrant",
+      "source": "generatedpluginregistrant",
+      "target": "generatedpluginregistrant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_src": "generatedpluginregistrant",
+      "_tgt": "generatedpluginregistrant_generatedpluginregistrant",
+      "source": "generatedpluginregistrant",
+      "target": "generatedpluginregistrant_generatedpluginregistrant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "appdelegate",
+      "_tgt": "appdelegate_appdelegate",
+      "source": "appdelegate",
+      "target": "appdelegate_appdelegate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "appdelegate_appdelegate",
+      "_tgt": "flutterappdelegate",
+      "source": "appdelegate_appdelegate",
+      "target": "flutterappdelegate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "appdelegate_appdelegate",
+      "_tgt": "flutterimplicitenginedelegate",
+      "source": "appdelegate_appdelegate",
+      "target": "flutterimplicitenginedelegate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_src": "appdelegate_appdelegate",
+      "_tgt": "appdelegate_appdelegate_application",
+      "source": "appdelegate_appdelegate",
+      "target": "appdelegate_appdelegate_application",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_src": "appdelegate_appdelegate",
+      "_tgt": "appdelegate_appdelegate_didinitializeimplicitflutterengine",
+      "source": "appdelegate_appdelegate",
+      "target": "appdelegate_appdelegate_didinitializeimplicitflutterengine",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/GeneratedPluginRegistrant.m",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_src": "generatedpluginregistrant_generatedpluginregistrant",
+      "_tgt": "generatedpluginregistrant_generatedpluginregistrant_registerwithregistry",
+      "source": "generatedpluginregistrant_generatedpluginregistrant",
+      "target": "generatedpluginregistrant_generatedpluginregistrant_registerwithregistry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_src": "generatedpluginregistrant_generatedpluginregistrant",
+      "_tgt": "generatedpluginregistrant_generatedpluginregistrant_registerwith",
+      "source": "generatedpluginregistrant_generatedpluginregistrant",
+      "target": "generatedpluginregistrant_generatedpluginregistrant_registerwith",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "scenedelegate",
+      "_tgt": "scenedelegate_scenedelegate",
+      "source": "scenedelegate",
+      "target": "scenedelegate_scenedelegate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "scenedelegate_scenedelegate",
+      "_tgt": "flutterscenedelegate",
+      "source": "scenedelegate_scenedelegate",
+      "target": "flutterscenedelegate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_src": "flutter_lldb_helper",
+      "_tgt": "flutter_lldb_helper_handle_new_rx_page",
+      "source": "flutter_lldb_helper",
+      "target": "flutter_lldb_helper_handle_new_rx_page",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_src": "flutter_lldb_helper",
+      "_tgt": "flutter_lldb_helper_lldb_init_module",
+      "source": "flutter_lldb_helper",
+      "target": "flutter_lldb_helper_lldb_init_module",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Flutter/ephemeral/flutter_lldb_helper.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_src": "flutter_lldb_helper_rationale_8",
+      "_tgt": "flutter_lldb_helper_handle_new_rx_page",
+      "source": "flutter_lldb_helper_rationale_8",
+      "target": "flutter_lldb_helper_handle_new_rx_page",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/audioplayers_darwin/audioplayers_darwin-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "audioplayers_darwin_dummy",
+      "_tgt": "audioplayers_darwin_dummy_podsdummy_audioplayers_darwin",
+      "source": "audioplayers_darwin_dummy",
+      "target": "audioplayers_darwin_dummy_podsdummy_audioplayers_darwin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/Google-Mobile-Ads-SDK/Google-Mobile-Ads-SDK-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "google_mobile_ads_sdk_dummy",
+      "_tgt": "google_mobile_ads_sdk_dummy_podsdummy_google_mobile_ads_sdk",
+      "source": "google_mobile_ads_sdk_dummy",
+      "target": "google_mobile_ads_sdk_dummy_podsdummy_google_mobile_ads_sdk",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/webview_flutter_wkwebview/webview_flutter_wkwebview-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "webview_flutter_wkwebview_dummy",
+      "_tgt": "webview_flutter_wkwebview_dummy_podsdummy_webview_flutter_wkwebview",
+      "source": "webview_flutter_wkwebview_dummy",
+      "target": "webview_flutter_wkwebview_dummy_podsdummy_webview_flutter_wkwebview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/Pods-Runner/Pods-Runner-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "pods_runner_dummy",
+      "_tgt": "pods_runner_dummy_podsdummy_pods_runner",
+      "source": "pods_runner_dummy",
+      "target": "pods_runner_dummy_podsdummy_pods_runner",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/Pods-RunnerTests/Pods-RunnerTests-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "pods_runnertests_dummy",
+      "_tgt": "pods_runnertests_dummy_podsdummy_pods_runnertests",
+      "source": "pods_runnertests_dummy",
+      "target": "pods_runnertests_dummy_podsdummy_pods_runnertests",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/google_mobile_ads/google_mobile_ads-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "google_mobile_ads_dummy",
+      "_tgt": "google_mobile_ads_dummy_podsdummy_google_mobile_ads",
+      "source": "google_mobile_ads_dummy",
+      "target": "google_mobile_ads_dummy_podsdummy_google_mobile_ads",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Target Support Files/in_app_purchase_storekit/in_app_purchase_storekit-dummy.m",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "in_app_purchase_storekit_dummy",
+      "_tgt": "in_app_purchase_storekit_dummy_podsdummy_in_app_purchase_storekit",
+      "source": "in_app_purchase_storekit_dummy",
+      "target": "in_app_purchase_storekit_dummy_podsdummy_in_app_purchase_storekit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Pods/Google-Mobile-Ads-SDK/Frameworks/GoogleMobileAdsFramework/GoogleMobileAds.xcframework/ios-arm64/GoogleMobileAds.framework/Headers/GADAdSize.h",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_src": "gadadsize",
+      "_tgt": "gadadsize_gadadsize",
+      "source": "gadadsize",
+      "target": "gadadsize_gadadsize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "android/app/src/main/kotlin/com/example/attention_forge/MainActivity.kt",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_src": "mainactivity",
+      "_tgt": "mainactivity_mainactivity",
+      "source": "mainactivity",
+      "target": "mainactivity_mainactivity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_bg",
+      "source": "generate_icons",
+      "target": "generate_icons_bg",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_rounded_mask",
+      "source": "generate_icons",
+      "target": "generate_icons_rounded_mask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_ellipse_centered",
+      "source": "generate_icons",
+      "target": "generate_icons_ellipse_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_draw_brain",
+      "source": "generate_icons",
+      "target": "generate_icons_draw_brain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_draw_dumbbell",
+      "source": "generate_icons",
+      "target": "generate_icons_draw_dumbbell",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_draw_glow",
+      "source": "generate_icons",
+      "target": "generate_icons_draw_glow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L175",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_generate_icon",
+      "source": "generate_icons",
+      "target": "generate_icons_generate_icon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L200",
+      "weight": 1.0,
+      "_src": "generate_icons",
+      "_tgt": "generate_icons_main",
+      "source": "generate_icons",
+      "target": "generate_icons_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_src": "generate_icons_draw_brain",
+      "_tgt": "generate_icons_ellipse_centered",
+      "source": "generate_icons_draw_brain",
+      "target": "generate_icons_ellipse_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_src": "generate_icons_generate_icon",
+      "_tgt": "generate_icons_bg",
+      "source": "generate_icons_generate_icon",
+      "target": "generate_icons_bg",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L181",
+      "weight": 1.0,
+      "_src": "generate_icons_generate_icon",
+      "_tgt": "generate_icons_draw_glow",
+      "source": "generate_icons_generate_icon",
+      "target": "generate_icons_draw_glow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_src": "generate_icons_generate_icon",
+      "_tgt": "generate_icons_draw_brain",
+      "source": "generate_icons_generate_icon",
+      "target": "generate_icons_draw_brain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L192",
+      "weight": 1.0,
+      "_src": "generate_icons_generate_icon",
+      "_tgt": "generate_icons_draw_dumbbell",
+      "source": "generate_icons_generate_icon",
+      "target": "generate_icons_draw_dumbbell",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L195",
+      "weight": 1.0,
+      "_src": "generate_icons_generate_icon",
+      "_tgt": "generate_icons_rounded_mask",
+      "source": "generate_icons_generate_icon",
+      "target": "generate_icons_rounded_mask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L204",
+      "weight": 1.0,
+      "_src": "generate_icons_main",
+      "_tgt": "generate_icons_generate_icon",
+      "source": "generate_icons_main",
+      "target": "generate_icons_generate_icon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_src": "generate_icons_rationale_1",
+      "_tgt": "generate_icons",
+      "source": "generate_icons_rationale_1",
+      "target": "generate_icons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_src": "generate_icons_rationale_45",
+      "_tgt": "generate_icons_ellipse_centered",
+      "source": "generate_icons_rationale_45",
+      "target": "generate_icons_ellipse_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_src": "generate_icons_rationale_50",
+      "_tgt": "generate_icons_draw_brain",
+      "source": "generate_icons_rationale_50",
+      "target": "generate_icons_draw_brain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_src": "generate_icons_rationale_107",
+      "_tgt": "generate_icons_draw_dumbbell",
+      "source": "generate_icons_rationale_107",
+      "target": "generate_icons_draw_dumbbell",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate_icons.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_src": "generate_icons_rationale_164",
+      "_tgt": "generate_icons_draw_glow",
+      "source": "generate_icons_rationale_164",
+      "target": "generate_icons_draw_glow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "api/cmd/server/main.go",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "main",
+      "_tgt": "db",
+      "source": "main",
+      "target": "db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "api/cmd/server/main.go",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_src": "main",
+      "_tgt": "handler",
+      "source": "main",
+      "target": "handler",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/cmd/server/main.go",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_src": "main",
+      "_tgt": "main_main",
+      "source": "main",
+      "target": "main_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "leaderboard",
+      "_tgt": "db",
+      "source": "leaderboard",
+      "target": "db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_src": "leaderboard",
+      "_tgt": "handler_submitscorerequest",
+      "source": "leaderboard",
+      "target": "handler_submitscorerequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_src": "leaderboard",
+      "_tgt": "handler_submitscoreresponse",
+      "source": "leaderboard",
+      "target": "handler_submitscoreresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_src": "leaderboard",
+      "_tgt": "handler_leaderboardresponse",
+      "source": "leaderboard",
+      "target": "handler_leaderboardresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_src": "leaderboard",
+      "_tgt": "leaderboard_getdailymode",
+      "source": "leaderboard",
+      "target": "leaderboard_getdailymode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlesubmitscore",
+      "source": "handler_handler",
+      "target": "handler_handler_handlesubmitscore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/leaderboard.go",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegetleaderboard",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegetleaderboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlesubscriptionstatus",
+      "source": "handler_handler",
+      "target": "handler_handler_handlesubscriptionstatus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlestripecreatecheckout",
+      "source": "handler_handler",
+      "target": "handler_handler_handlestripecreatecheckout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlestripewebhook",
+      "source": "handler_handler",
+      "target": "handler_handler_handlestripewebhook",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L268",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handleverifyreceipt",
+      "source": "handler_handler",
+      "target": "handler_handler_handleverifyreceipt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_respondjson",
+      "source": "handler_handler",
+      "target": "handler_handler_respondjson",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_responderror",
+      "source": "handler_handler",
+      "target": "handler_handler_responderror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handleanonymousauth",
+      "source": "handler_handler",
+      "target": "handler_handler_handleanonymousauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handleregister",
+      "source": "handler_handler",
+      "target": "handler_handler_handleregister",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlelogin",
+      "source": "handler_handler",
+      "target": "handler_handler_handlelogin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlelinkemail",
+      "source": "handler_handler",
+      "target": "handler_handler_handlelinkemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/admin.go",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handleresetdata",
+      "source": "handler_handler",
+      "target": "handler_handler_handleresetdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegetcurrenttournament",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegetcurrenttournament",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlesubmittournament",
+      "source": "handler_handler",
+      "target": "handler_handler_handlesubmittournament",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegettournamentleaderboard",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegettournamentleaderboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegettournamenthistory",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegettournamenthistory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlecreatechallenge",
+      "source": "handler_handler",
+      "target": "handler_handler_handlecreatechallenge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegetchallenge",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegetchallenge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handleacceptchallenge",
+      "source": "handler_handler",
+      "target": "handler_handler_handleacceptchallenge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegetmychallenges",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegetmychallenges",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handlegetdaily",
+      "source": "handler_handler",
+      "target": "handler_handler_handlegetdaily",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_src": "handler_handler",
+      "_tgt": "handler_handler_handledailycomplete",
+      "source": "handler_handler",
+      "target": "handler_handler_handledailycomplete",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "db",
+      "source": "subscription",
+      "target": "db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "handler_milestone",
+      "source": "subscription",
+      "target": "handler_milestone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "handler_subscriptionstatusresponse",
+      "source": "subscription",
+      "target": "handler_subscriptionstatusresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "handler_stripecheckoutrequest",
+      "source": "subscription",
+      "target": "handler_stripecheckoutrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "handler_stripecheckoutresponse",
+      "source": "subscription",
+      "target": "handler_stripecheckoutresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "handler_verifyreceiptrequest",
+      "source": "subscription",
+      "target": "handler_verifyreceiptrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "subscription_parsemilestonesfromenv",
+      "source": "subscription",
+      "target": "subscription_parsemilestonesfromenv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "subscription_defaultmilestones",
+      "source": "subscription",
+      "target": "subscription_defaultmilestones",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "db_subscription",
+      "source": "subscription",
+      "target": "db_subscription",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_src": "subscription",
+      "_tgt": "db_stripecheckoutsession",
+      "source": "subscription",
+      "target": "db_stripecheckoutsession",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_src": "handler_handler_handlesubscriptionstatus",
+      "_tgt": "subscription_parsemilestonesfromenv",
+      "source": "handler_handler_handlesubscriptionstatus",
+      "target": "subscription_parsemilestonesfromenv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/subscription.go",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_src": "subscription_parsemilestonesfromenv",
+      "_tgt": "subscription_defaultmilestones",
+      "source": "subscription_parsemilestonesfromenv",
+      "target": "subscription_defaultmilestones",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_src": "handler",
+      "_tgt": "db",
+      "source": "handler",
+      "target": "db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_src": "handler",
+      "_tgt": "handler_handler",
+      "source": "handler",
+      "target": "handler_handler",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_src": "handler",
+      "_tgt": "handler_new",
+      "source": "handler",
+      "target": "handler_new",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_src": "handler",
+      "_tgt": "handler_loggingmiddleware",
+      "source": "handler",
+      "target": "handler_loggingmiddleware",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/handler.go",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_src": "handler_handler_responderror",
+      "_tgt": "handler_handler_respondjson",
+      "source": "handler_handler_responderror",
+      "target": "handler_handler_respondjson",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_src": "auth_test",
+      "_tgt": "auth_test_testpasswordminlength",
+      "source": "auth_test",
+      "target": "auth_test_testpasswordminlength",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_src": "auth_test",
+      "_tgt": "auth_test_testemailvalidation",
+      "source": "auth_test",
+      "target": "auth_test_testemailvalidation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_src": "auth_test",
+      "_tgt": "auth_test_contains",
+      "source": "auth_test",
+      "target": "auth_test_contains",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth_test.go",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_src": "auth_test_testemailvalidation",
+      "_tgt": "auth_test_contains",
+      "source": "auth_test_testemailvalidation",
+      "target": "auth_test_contains",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "handler_authresponse",
+      "source": "auth",
+      "target": "handler_authresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "handler_registerrequest",
+      "source": "auth",
+      "target": "handler_registerrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "handler_loginrequest",
+      "source": "auth",
+      "target": "handler_loginrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "handler_linkemailrequest",
+      "source": "auth",
+      "target": "handler_linkemailrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L169",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_generatejwt",
+      "source": "auth",
+      "target": "auth_generatejwt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "db",
+      "source": "auth",
+      "target": "db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "middleware_contextkey",
+      "source": "auth",
+      "target": "middleware_contextkey",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_getplayerid",
+      "source": "auth",
+      "target": "auth_getplayerid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_getjwtsecret",
+      "source": "auth",
+      "target": "auth_getjwtsecret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_verifyjwt",
+      "source": "auth",
+      "target": "auth_verifyjwt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_resolveplayerid",
+      "source": "auth",
+      "target": "auth_resolveplayerid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_authmiddleware",
+      "source": "auth",
+      "target": "auth_authmiddleware",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_optionalauthmiddleware",
+      "source": "auth",
+      "target": "auth_optionalauthmiddleware",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_authrequired",
+      "source": "auth",
+      "target": "auth_authrequired",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "auth_writeerror",
+      "source": "auth",
+      "target": "auth_writeerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_src": "auth",
+      "_tgt": "db_playerauth",
+      "source": "auth",
+      "target": "db_playerauth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_src": "handler_handler_handleregister",
+      "_tgt": "auth_generatejwt",
+      "source": "handler_handler_handleregister",
+      "target": "auth_generatejwt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_src": "handler_handler_handlelogin",
+      "_tgt": "auth_generatejwt",
+      "source": "handler_handler_handlelogin",
+      "target": "auth_generatejwt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/auth.go",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_src": "handler_handler_handlelinkemail",
+      "_tgt": "auth_generatejwt",
+      "source": "handler_handler_handlelinkemail",
+      "target": "auth_generatejwt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/tournament.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_src": "tournament",
+      "_tgt": "handler_submittournamentrequest",
+      "source": "tournament",
+      "target": "handler_submittournamentrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_src": "tournament",
+      "_tgt": "db_weeklytournament",
+      "source": "tournament",
+      "target": "db_weeklytournament",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_src": "tournament",
+      "_tgt": "db_tournamententry",
+      "source": "tournament",
+      "target": "db_tournamententry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_src": "challenge",
+      "_tgt": "handler_createchallengerequest",
+      "source": "challenge",
+      "target": "handler_createchallengerequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/challenge.go",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_src": "challenge",
+      "_tgt": "handler_acceptchallengerequest",
+      "source": "challenge",
+      "target": "handler_acceptchallengerequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "challenge",
+      "_tgt": "db_challenge",
+      "source": "challenge",
+      "target": "db_challenge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "daily",
+      "_tgt": "handler_dailyresponse",
+      "source": "daily",
+      "target": "handler_dailyresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_src": "daily",
+      "_tgt": "handler_dailycompleterequest",
+      "source": "daily",
+      "target": "handler_dailycompleterequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/handler/daily.go",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_src": "daily",
+      "_tgt": "handler_dailycompleteresponse",
+      "source": "daily",
+      "target": "handler_dailycompleteresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_src": "auth_verifyjwt",
+      "_tgt": "auth_getjwtsecret",
+      "source": "auth_verifyjwt",
+      "target": "auth_getjwtsecret",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_src": "auth_resolveplayerid",
+      "_tgt": "auth_verifyjwt",
+      "source": "auth_resolveplayerid",
+      "target": "auth_verifyjwt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_src": "auth_authmiddleware",
+      "_tgt": "auth_writeerror",
+      "source": "auth_authmiddleware",
+      "target": "auth_writeerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_src": "auth_authmiddleware",
+      "_tgt": "auth_resolveplayerid",
+      "source": "auth_authmiddleware",
+      "target": "auth_resolveplayerid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_src": "auth_optionalauthmiddleware",
+      "_tgt": "auth_resolveplayerid",
+      "source": "auth_optionalauthmiddleware",
+      "target": "auth_resolveplayerid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_src": "auth_authrequired",
+      "_tgt": "auth_getplayerid",
+      "source": "auth_authrequired",
+      "target": "auth_getplayerid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/middleware/auth.go",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_src": "auth_authrequired",
+      "_tgt": "auth_writeerror",
+      "source": "auth_authrequired",
+      "target": "auth_writeerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getactivesubscription",
+      "source": "db_db",
+      "target": "db_db_getactivesubscription",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_upsertsubscription",
+      "source": "db_db",
+      "target": "db_db_upsertsubscription",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_cancelsubscription",
+      "source": "db_db",
+      "target": "db_db_cancelsubscription",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getcheckoutsessionbysessionid",
+      "source": "db_db",
+      "target": "db_db_getcheckoutsessionbysessionid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_createcheckoutsession",
+      "source": "db_db",
+      "target": "db_db_createcheckoutsession",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/subscription.go",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_updatecheckoutsessionstatus",
+      "source": "db_db",
+      "target": "db_db_updatecheckoutsessionstatus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_close",
+      "source": "db_db",
+      "target": "db_db_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_runmigrations",
+      "source": "db_db",
+      "target": "db_db_runmigrations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getplayerbyemail",
+      "source": "db_db",
+      "target": "db_db_getplayerbyemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_createplayerwithemail",
+      "source": "db_db",
+      "target": "db_db_createplayerwithemail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/auth.go",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_updateplayeremail",
+      "source": "db_db",
+      "target": "db_db_updateplayeremail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_createplayer",
+      "source": "db_db",
+      "target": "db_db_createplayer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getplayerbytoken",
+      "source": "db_db",
+      "target": "db_db_getplayerbytoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_updateplayerlastseen",
+      "source": "db_db",
+      "target": "db_db_updateplayerlastseen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_insertscore",
+      "source": "db_db",
+      "target": "db_db_insertscore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getleaderboard",
+      "source": "db_db",
+      "target": "db_db_getleaderboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L166",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getplayerrankandscore",
+      "source": "db_db",
+      "target": "db_db_getplayerrankandscore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L192",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getdailycompletion",
+      "source": "db_db",
+      "target": "db_db_getdailycompletion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L210",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_insertdailycompletion",
+      "source": "db_db",
+      "target": "db_db_insertdailycompletion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_checkratelimit",
+      "source": "db_db",
+      "target": "db_db_checkratelimit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getorcreatecurrenttournament",
+      "source": "db_db",
+      "target": "db_db_getorcreatecurrenttournament",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_submittournamentscore",
+      "source": "db_db",
+      "target": "db_db_submittournamentscore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_gettournamentleaderboard",
+      "source": "db_db",
+      "target": "db_db_gettournamentleaderboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L161",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_gettournamentplayerentry",
+      "source": "db_db",
+      "target": "db_db_gettournamentplayerentry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/tournament.go",
+      "source_location": "L181",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_gettournamenthistory",
+      "source": "db_db",
+      "target": "db_db_gettournamenthistory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_createchallenge",
+      "source": "db_db",
+      "target": "db_db_createchallenge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getchallengebycode",
+      "source": "db_db",
+      "target": "db_db_getchallengebycode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_acceptchallenge",
+      "source": "db_db",
+      "target": "db_db_acceptchallenge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/challenge.go",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_src": "db_db",
+      "_tgt": "db_db_getmychallenges",
+      "source": "db_db",
+      "target": "db_db_getmychallenges",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_src": "db",
+      "_tgt": "db_db",
+      "source": "db",
+      "target": "db_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_src": "db",
+      "_tgt": "db_new",
+      "source": "db",
+      "target": "db_new",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_src": "db_new",
+      "_tgt": "db_db_close",
+      "source": "db_new",
+      "target": "db_db_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_src": "db_new",
+      "_tgt": "db_db_runmigrations",
+      "source": "db_new",
+      "target": "db_db_runmigrations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_src": "db_db_runmigrations",
+      "_tgt": "db_new",
+      "source": "db_db_runmigrations",
+      "target": "db_new",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/db.go",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_src": "db_db_runmigrations",
+      "_tgt": "db_db_close",
+      "source": "db_db_runmigrations",
+      "target": "db_db_close",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_src": "queries",
+      "_tgt": "db_player",
+      "source": "queries",
+      "target": "db_player",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_src": "queries",
+      "_tgt": "db_score",
+      "source": "queries",
+      "target": "db_score",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_src": "queries",
+      "_tgt": "db_leaderboardentry",
+      "source": "queries",
+      "target": "db_leaderboardentry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "api/internal/db/queries.go",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_src": "queries",
+      "_tgt": "db_dailycompletion",
+      "source": "queries",
+      "target": "db_dailycompletion",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": []
+}

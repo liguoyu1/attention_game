@@ -434,9 +434,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get milestoneWeekStreak7Sub => '持续训练带来最深的提升。';
 
   @override
-  String get freeTrial => '开始 3 天免费试用';
-
-  @override
   String trialActiveBanner(int days) {
     return '✨ 试用进行中,还剩 $days 天';
   }
@@ -794,6 +791,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adNotCompleted => '广告未完成';
 
   @override
+  String get adRepairYesterday => '看广告补签昨天';
+
+  @override
   String get achievementUnlocked => '成就解锁';
 
   @override
@@ -843,8 +843,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tutorialDesc1 => '基于认知科学的脑力训练\n5种核心训练 × 20关难度\n每天10分钟，提升注意力与记忆力';
 
   @override
-  String get tutorialDesc2 =>
-      'Quick Tap — 反应力\nColor Clash — 抑制控制\nDual N-Back — 工作记忆\nVisual Search — 视觉搜索\nFocus Track — 持续注意力';
+  String get tutorialDesc2 => 'Quick Tap — 反应力\nColor Clash — 抑制控制\nDual N-Back — 工作记忆\nVisual Search — 视觉搜索\nFocus Track — 持续注意力';
 
   @override
   String get tutorialDesc3 => '每次训练后更新你的认知画像\n雷达图展示5维度能力趋势\n连续登录保持训练节奏';
@@ -982,8 +981,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achieveDaily30Desc => '完成30次每日挑战';
 
   @override
-  String get scienceFooter =>
-      '定期训练可以显著改善认知功能。(Ball et al., 2002)\n建议每天训练 10-15 分钟。';
+  String get scienceFooter => '定期训练可以显著改善认知功能。(Ball et al., 2002)\n建议每天训练 10-15 分钟。';
 
   @override
   String get currentAbility => '当前能力';
@@ -1008,6 +1006,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get redirectingToPayment => '正在跳转到支付页面...';
+
+  @override
+  String get freeTrial => '开始 7 天免费试用';
 
   @override
   String autoRenew(Object price) {
@@ -1159,47 +1160,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dailyTutorialTip => '每日挑战是保持训练连贯性和打卡的最佳方式！';
 
   @override
-  String assessmentStageIntro(Object stage, Object total, Object mode) =>
-      '第$stage/$total关：$mode';
-
-  @override
-  String get assessmentCompleted => '能力测试完成！';
-
-  @override
-  String get assessmentStart => '开始测试';
-
-  @override
-  String get assessmentConfirmQuit => '退出测试？当前进度将丢失。';
-
-  @override
-  String get starsShort => '星级';
-
-  @override
-  String difficultyLabel(Object level) => '难度：$level';
-
-  @override
-  String get detailBreakdown => '详细明细';
-
-  @override
-  String get averageLabel => '平均';
-
-  @override
-  String get returnString => '返回首页';
-
-  @override
-  String get assessmentOverallLabel => '综合能力';
-
-  @override
-  String assessmentTrendBetter(Object diff) => '↑ 比上次提升$diff分';
-
-  @override
-  String assessmentTrendWorse(Object diff) => '↓ 比上次下降$diff分';
-
-  @override
   String get expiryWarningTomorrow => '⚠️ 你的 Pro 会员将在明天到期，续费以继续享受全部功能';
 
   @override
-  String expiryWarningDays(Object days) => '⚠️ 你的 Pro 会员还有 $days 天到期，续费以继续享受全部功能';
+  String expiryWarningDays(int days) {
+    return '⚠️ 你的 Pro 会员还有 $days 天到期，续费以继续享受全部功能';
+  }
 
   @override
   String get renewNow => '立即续费 →';
@@ -1211,7 +1177,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get checkInDone => '打卡成功！';
 
   @override
-  String streakDaysRow(Object count) => '已连续训练 $count 天';
+  String streakDaysRow(int count) {
+    return '已连续训练 $count 天';
+  }
 
   @override
   String get continueTrainingBtn => '继续训练';
@@ -1220,13 +1188,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get thisWeekCheckIn => '本周打卡';
 
   @override
-  String longestRecord(Object days) => '🏅 历史最长：$days 天';
+  String longestRecord(int days) {
+    return '🏅 历史最长：$days 天';
+  }
 
   @override
   String get debugStreakTitle => '调试：设置打卡天数';
 
   @override
-  String debugStreakSet(Object days) => '已设置打卡天数为 $days 天';
+  String debugStreakSet(int days) {
+    return '已设置打卡天数为 $days 天';
+  }
 
   @override
   String get logoutTitle => '退出登录';
@@ -1240,92 +1212,339 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get selectLanguage => '选择语言';
 
-  @override String get abilityTest => '综合能力测试';
-  @override String get abilityTestSubtitle => '5种模式 · 评估能力分';
-  @override String get abilityTestSubtitleFull => '5种模式随机出题 · 评估各项能力分';
-  @override String get startTest => '开始测试';
-  @override String get abilityLevelExcellent => '卓越';
-  @override String get abilityLevelGood => '优秀';
-  @override String get abilityLevelAverage => '一般';
-  @override String get abilityLevelNeedsWork => '待提升';
-  @override String get abilityLevelBeginner => '入门';
-  @override String trainingReasonImprove(Object dim) => '提升$dim';
-  @override String trainingReasonCurrentScore(Object score) => '当前 $score 分';
-  @override String get trainingReasonBeginner => '起步训练';
-  @override String trainingReasonStrengthen(Object dim) => '强化$dim';
-  @override String get trainingReasonComprehensive => '综合训练';
-  @override String get trainingReasonKeepFit => '综合训练 · 保持状态';
-  @override String get dailyAdButton => '看广告+';
-  @override String get dailyAdButtonFull => '看广告再挑战一次';
-  @override String get adRewardDaily => '✅ 已获得一次额外挑战机会！';
-  @override String get adFailed => '广告未完成，请稍后再试';
-  @override String get abilityTestAdButton => '看广告+';
-  @override String get abilityTestAdButtonFull => '看广告再测一次';
-  @override String get adRewardAbilityTest => '✅ 已获得一次额外测试机会！';
-  @override String get dailyTestLimitReached => '今日免费测试次数已用完，升级 Pro 即可无限测试';
-  @override String get abilityTestWelcome => '综合能力测试';
-  @override String get abilityTestWelcomeSub => '5 种模式随机出题 · 测试你的各项能力';
-  @override String get infoCardRandom => '随机顺序';
-  @override String get infoCardRandomDesc => '5 种模式在一个关卡中随机出现，全面评估你的认知能力';
-  @override String get infoCardAssessment => '能力评估';
-  @override String get infoCardAssessmentDesc => '根据结果评估反应力、抑制控制、工作记忆、视觉注意力、持续专注力';
-  @override String get infoCardReport => '能力报告';
-  @override String get infoCardReportDesc => '查看各项能力分数和等级，了解你的优势和待提升方向';
-  @override String get testOrder => '本轮测试顺序';
-  @override String roundNOf5(Object n) => '第 $n / 5 关';
-  @override String get ready => '准备开始';
-  @override String roundComplete(Object n) => '$n/5 完成';
-  @override String scoreLabel(Object score) => '得分: $score';
-  @override String accuracyLabel(Object pct) => '正确率: $pct%';
-  @override String get preparingNextRound => '准备下一关...';
-  @override String get testComplete => '测试完成！';
-  @override String get generatingReport => '正在生成能力报告...';
-  @override String get viewReport => '查看报告';
-  @override String get confirmQuit => '确认退出';
-  @override String get confirmQuitMsg => '退出将丢失当前测试进度，确定要退出吗？';
-  @override String get continueTest => '继续测试';
-  @override String get abilityReport => '综合能力报告';
-  @override String get noTestData => '暂无测试数据';
-  @override String get backToHome => '返回首页';
-  @override String get overallAbilityScore => '综合能力分';
-  @override String estimatedBrainAge(Object age) => '🧠 估计脑年龄: ~$age 岁';
-  @override String get dimensionScores => '各项能力分';
-  @override String get reactionDim => '反应力';
-  @override String get inhibitionDim => '抑制控制';
-  @override String get workingMemoryDim => '工作记忆';
-  @override String get visualAttentionDim => '视觉注意力';
-  @override String get sustainedFocusDim => '持续专注';
-  @override String get dimReactionDesc => 'Quick Tap 测试反应速度与处理能力';
-  @override String get dimInhibitionDesc => 'Color Clash 测试干扰抑制能力';
-  @override String get dimMemoryDesc => 'Dual N-Back 测试工作记忆';
-  @override String get dimVisualDesc => 'Visual Search 测试视觉搜索与注意';
-  @override String get dimFocusDesc => 'Focus Track 测试持续注意力';
-  @override String get modePerformance => '各模式表现';
-  @override String scoreRow(Object score, Object pct, Object stars) => '得分 $score · 正确率 $pct% · ⭐$stars';
-  @override String get improvementTips => '提升建议';
-  @override String get tipReaction => '多练习 Quick Tap 可以提高反应速度和处理能力。建议每天进行 10-15 分钟反应力训练。';
-  @override String get tipInhibition => 'Color Clash 是训练抑制控制的最佳方式。尝试在干扰环境下保持专注，提升抗干扰能力。';
-  @override String get tipMemory => 'Dual N-Back 已证明可以提升工作记忆。坚持每天训练，逐步提高 N 值。';
-  @override String get tipVisual => 'Visual Search 有助于提升视觉搜索效率。尝试在复杂场景中快速定位目标。';
-  @override String get tipFocus => 'Focus Track 训练持续注意力。建议在安静环境中进行，逐步延长专注时间。';
-  @override String get tipDefault => '持续练习各项训练，全面提升认知能力。';
-  @override String get saved => '已保存';
-  @override String get saveReport => '保存报告';
-  @override String get retest => '重新测试';
-  @override String get reportSaved => '能力报告已保存';
-  @override String get dailyOnce => '每日一次';
-  @override String get todayTestLimit => '今日测试次数已用完，升级 Pro 即可无限测试';
-  @override String get todayFreeAdAvailable => '今日免费次数已用完，看广告可追加一次（当日有效）';
-  @override String get freeUserDailyLimit => '免费用户每天可测试 1 次，升级 Pro 即可无限测试';
-  @override String get watchAdForTest => '看广告获得一次测试机会（当日有效）';
-  @override String get assessBullet1 => '5 模式 · 顺序随机 · 二分法';
-  @override String get assessBullet2 => '每模式最多 7 轮定位能力';
-  @override String get assessBullet3 => '通过 → 缩高区 / 失败 → 缩低区';
-  @override String get assessBullet4 => '能力分 = 收敛区间中点';
-  @override String get assessBullet5 => '综合分 = 几何平均 · 趋势 = EMA 动量';
-  @override String abstractLevel(Object level, Object low, Object high) => '抽象 Lv.$level · 区间 $low–$high';
-  @override String compositeHud(Object score) => '综合 $score';
-  @override String abilityHud(Object score) => '能力 $score';
-  @override String adUnlockLevels(Object count) => '看广告解锁 $count 关';
-  @override String unlockedNLevels(Object count) => '已解锁 $count 关！';
+  @override
+  String get abilityTest => '综合能力测试';
+
+  @override
+  String get abilityTestSubtitle => '5种模式 · 评估能力分';
+
+  @override
+  String get abilityTestSubtitleFull => '5种模式随机出题 · 评估各项能力分';
+
+  @override
+  String get startTest => '开始测试';
+
+  @override
+  String get abilityLevelExcellent => '卓越';
+
+  @override
+  String get abilityLevelGood => '优秀';
+
+  @override
+  String get abilityLevelAverage => '一般';
+
+  @override
+  String get abilityLevelNeedsWork => '待提升';
+
+  @override
+  String get abilityLevelBeginner => '入门';
+
+  @override
+  String get trainingReasonKeepFit => '综合训练 · 保持状态';
+
+  @override
+  String trainingReasonImprove(Object dim) {
+    return '提升$dim';
+  }
+
+  @override
+  String trainingReasonCurrentScore(Object score) {
+    return '当前 $score 分';
+  }
+
+  @override
+  String get trainingReasonBeginner => '起步训练';
+
+  @override
+  String trainingReasonStrengthen(Object dim) {
+    return '强化$dim';
+  }
+
+  @override
+  String get trainingReasonComprehensive => '综合训练';
+
+  @override
+  String get dailyAdButton => '看广告+';
+
+  @override
+  String get dailyAdButtonFull => '看广告再挑战一次';
+
+  @override
+  String get adRewardDaily => '✅ 已获得一次额外挑战机会！';
+
+  @override
+  String get adFailed => '广告未完成，请稍后再试';
+
+  @override
+  String get abilityTestAdButton => '看广告+';
+
+  @override
+  String get abilityTestAdButtonFull => '看广告再测一次';
+
+  @override
+  String get adRewardAbilityTest => '✅ 已获得一次额外测试机会！';
+
+  @override
+  String get dailyTestLimitReached => '今日免费测试次数已用完，升级 Pro 即可无限测试';
+
+  @override
+  String get abilityTestWelcome => '综合能力测试';
+
+  @override
+  String get abilityTestWelcomeSub => '5 种模式随机出题 · 测试你的各项能力';
+
+  @override
+  String get infoCardRandom => '随机顺序';
+
+  @override
+  String get infoCardRandomDesc => '5 种模式在一个关卡中随机出现，全面评估你的认知能力';
+
+  @override
+  String get infoCardAssessment => '能力评估';
+
+  @override
+  String get infoCardAssessmentDesc => '根据结果评估反应力、抑制控制、工作记忆、视觉注意力、持续专注力';
+
+  @override
+  String get infoCardReport => '能力报告';
+
+  @override
+  String get infoCardReportDesc => '查看各项能力分数和等级，了解你的优势和待提升方向';
+
+  @override
+  String get testOrder => '本轮测试顺序';
+
+  @override
+  String roundNOf5(Object n) {
+    return '第 $n / 5 关';
+  }
+
+  @override
+  String get ready => '准备开始';
+
+  @override
+  String roundComplete(Object n) {
+    return '$n/5 完成';
+  }
+
+  @override
+  String scoreLabel(Object score) {
+    return '得分: $score';
+  }
+
+  @override
+  String accuracyLabel(Object pct) {
+    return '正确率: $pct%';
+  }
+
+  @override
+  String get preparingNextRound => '准备下一关...';
+
+  @override
+  String get testComplete => '测试完成！';
+
+  @override
+  String get generatingReport => '正在生成能力报告...';
+
+  @override
+  String get viewReport => '查看报告';
+
+  @override
+  String get confirmQuit => '确认退出';
+
+  @override
+  String get confirmQuitMsg => '退出将丢失当前测试进度，确定要退出吗？';
+
+  @override
+  String get continueTest => '继续测试';
+
+  @override
+  String get abilityReport => '综合能力报告';
+
+  @override
+  String get noTestData => '暂无测试数据';
+
+  @override
+  String get backToHome => '返回首页';
+
+  @override
+  String get overallAbilityScore => '综合能力分';
+
+  @override
+  String estimatedBrainAge(Object age) {
+    return '🧠 估计脑年龄: ~$age 岁';
+  }
+
+  @override
+  String get dimensionScores => '各项能力分';
+
+  @override
+  String get reactionDim => '反应力';
+
+  @override
+  String get inhibitionDim => '抑制控制';
+
+  @override
+  String get workingMemoryDim => '工作记忆';
+
+  @override
+  String get visualAttentionDim => '视觉注意力';
+
+  @override
+  String get sustainedFocusDim => '持续专注';
+
+  @override
+  String get dimReactionDesc => 'Quick Tap 测试反应速度与处理能力';
+
+  @override
+  String get dimInhibitionDesc => 'Color Clash 测试干扰抑制能力';
+
+  @override
+  String get dimMemoryDesc => 'Dual N-Back 测试工作记忆';
+
+  @override
+  String get dimVisualDesc => 'Visual Search 测试视觉搜索与注意';
+
+  @override
+  String get dimFocusDesc => 'Focus Track 测试持续注意力';
+
+  @override
+  String get modePerformance => '各模式表现';
+
+  @override
+  String scoreRow(Object pct, Object score, Object stars) {
+    return '得分 $score · 正确率 $pct% · ⭐$stars';
+  }
+
+  @override
+  String get improvementTips => '提升建议';
+
+  @override
+  String get tipReaction => '多练习 Quick Tap 可以提高反应速度和处理能力。建议每天进行 10-15 分钟反应力训练。';
+
+  @override
+  String get tipInhibition => 'Color Clash 是训练抑制控制的最佳方式。尝试在干扰环境下保持专注，提升抗干扰能力。';
+
+  @override
+  String get tipMemory => 'Dual N-Back 已证明可以提升工作记忆。坚持每天训练，逐步提高 N 值。';
+
+  @override
+  String get tipVisual => 'Visual Search 有助于提升视觉搜索效率。尝试在复杂场景中快速定位目标。';
+
+  @override
+  String get tipFocus => 'Focus Track 训练持续注意力。建议在安静环境中进行，逐步延长专注时间。';
+
+  @override
+  String get tipDefault => '持续练习各项训练，全面提升认知能力。';
+
+  @override
+  String get saved => '已保存';
+
+  @override
+  String get saveReport => '保存报告';
+
+  @override
+  String get retest => '重新测试';
+
+  @override
+  String get reportSaved => '能力报告已保存';
+
+  @override
+  String get dailyOnce => '每日一次';
+
+  @override
+  String get todayTestLimit => '今日测试次数已用完，升级 Pro 即可无限测试';
+
+  @override
+  String get todayFreeAdAvailable => '今日免费次数已用完，看广告可追加一次（当日有效）';
+
+  @override
+  String get freeUserDailyLimit => '免费用户每天可测试 1 次，升级 Pro 即可无限测试';
+
+  @override
+  String get watchAdForTest => '看广告获得一次测试机会（当日有效）';
+
+  @override
+  String get assessBullet1 => '5 模式 · 顺序随机 · 二分法';
+
+  @override
+  String get assessBullet2 => '每模式最多 7 轮定位能力';
+
+  @override
+  String get assessBullet3 => '通过 → 缩高区 / 失败 → 缩低区';
+
+  @override
+  String get assessBullet4 => '能力分 = 收敛区间中点';
+
+  @override
+  String get assessBullet5 => '综合分 = 几何平均 · 趋势 = EMA 动量';
+
+  @override
+  String abstractLevel(Object high, Object level, Object low) {
+    return '抽象 Lv.$level · 区间 $low–$high';
+  }
+
+  @override
+  String compositeHud(Object score) {
+    return '综合 $score';
+  }
+
+  @override
+  String abilityHud(Object score) {
+    return '能力 $score';
+  }
+
+  @override
+  String adUnlockLevels(Object count) {
+    return '看广告解锁 $count 关';
+  }
+
+  @override
+  String unlockedNLevels(Object count) {
+    return '已解锁 $count 关！';
+  }
+
+  @override
+  String get assessmentStart => '开始评估';
+
+  @override
+  String get assessmentCompleted => '评估完成！';
+
+  @override
+  String get assessmentOverallLabel => '综合能力';
+
+  @override
+  String assessmentTrendBetter(Object diff) {
+    return '↑ 比上次提升 $diff 分';
+  }
+
+  @override
+  String assessmentTrendWorse(Object diff) {
+    return '↓ 比上次下降 $diff 分';
+  }
+
+  @override
+  String get returnString => '返回首页';
+
+  @override
+  String get assessmentConfirmQuit => '确认退出评估？进度将丢失。';
+
+  @override
+  String get starsShort => '星';
+
+  @override
+  String difficultyLabel(Object level) {
+    return '难度: $level';
+  }
+
+  @override
+  String get detailBreakdown => '详细分析';
+
+  @override
+  String get averageLabel => '平均';
+
+  @override
+  String assessmentStageIntro(Object mode, Object stage, Object total) {
+    return '第 $stage/$total 阶段: $mode';
+  }
 }

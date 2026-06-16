@@ -64,8 +64,7 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -73,8 +72,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -86,20 +84,19 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('ja'),
     Locale('ko'),
-    Locale('zh'),
+    Locale('zh')
   ];
 
   /// App name
@@ -912,12 +909,6 @@ abstract class AppLocalizations {
   /// **'Consistency unlocks the deepest gains.'**
   String get milestoneWeekStreak7Sub;
 
-  /// No description provided for @freeTrial.
-  ///
-  /// In en, this message translates to:
-  /// **'Start 7-day Free Trial'**
-  String get freeTrial;
-
   /// No description provided for @trialActiveBanner.
   ///
   /// In en, this message translates to:
@@ -1578,11 +1569,17 @@ abstract class AppLocalizations {
   /// **'Freeze via ad'**
   String get adFreeze;
 
-  /// 广告未完成
+  /// Shown when user skipped ad without completing
   ///
   /// In en, this message translates to:
   /// **'Ad not completed'**
   String get adNotCompleted;
+
+  /// CTA in check-in celebration sheet when yesterday was missed
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad to recover yesterday'**
+  String get adRepairYesterday;
 
   /// 成就解锁
   ///
@@ -2004,6 +2001,12 @@ abstract class AppLocalizations {
   /// **'Redirecting to payment...'**
   String get redirectingToPayment;
 
+  /// No description provided for @freeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start 7-day Free Trial'**
+  String get freeTrial;
+
   /// No description provided for @autoRenew.
   ///
   /// In en, this message translates to:
@@ -2298,171 +2301,698 @@ abstract class AppLocalizations {
   /// **'Daily challenges are the best way to maintain your training consistency and streak!'**
   String get dailyTutorialTip;
 
-  // ─── Assessment strings ──────────────────────────────
-
-  /// In en: 'Stage {n}/{total}: {mode}'
-  String assessmentStageIntro(Object stage, Object total, Object mode);
-
-  /// In en: 'Assessment Complete!'
-  String get assessmentCompleted;
-
-  /// In en: 'Start Test'
-  String get assessmentStart;
-
-  /// In en: 'Quit assessment? Progress will be lost.'
-  String get assessmentConfirmQuit;
-
-  /// In en: 'Stars'
-  String get starsShort;
-
-  /// In en: 'Difficulty: {level}'
-  String difficultyLabel(Object level);
-
-  /// In en: 'Detail Breakdown'
-  String get detailBreakdown;
-
-  /// In en: 'Average'
-  String get averageLabel;
-
-  /// In en: 'Home'
-  String get returnString;
-
-  /// In en: 'Overall Ability'
-  String get assessmentOverallLabel;
-
-  /// In en: '↑ {n} pts better than last time'
-  String assessmentTrendBetter(Object diff);
-
-  /// In en: '↓ {n} pts vs last time'
-  String assessmentTrendWorse(Object diff);
-
-  // ─── New keys for home/settings hardcoded string replacement ──
-
-  /// Expiry warning: tomorrow
+  /// No description provided for @expiryWarningTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Your Pro membership expires tomorrow. Renew to keep full access.'**
   String get expiryWarningTomorrow;
-  /// Expiry warning: N days
-  String expiryWarningDays(Object days);
-  /// Renew now CTA
+
+  /// No description provided for @expiryWarningDays.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Your Pro membership expires in {days} days. Renew to keep full access.'**
+  String expiryWarningDays(int days);
+
+  /// No description provided for @renewNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew Now →'**
   String get renewNow;
-  /// Milestone reached title
+
+  /// No description provided for @milestoneReached.
+  ///
+  /// In en, this message translates to:
+  /// **'🎉 Milestone Reached!'**
   String get milestoneReached;
-  /// Check-in done title
+
+  /// No description provided for @checkInDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked In!'**
   String get checkInDone;
-  /// Streak days row
-  String streakDaysRow(Object count);
-  /// Continue training button
+
+  /// No description provided for @streakDaysRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Trained {count} days in a row'**
+  String streakDaysRow(int count);
+
+  /// No description provided for @continueTrainingBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Training'**
   String get continueTrainingBtn;
-  /// This week check-in label
+
+  /// No description provided for @thisWeekCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in This Week'**
   String get thisWeekCheckIn;
-  /// Longest record label
-  String longestRecord(Object days);
-  /// Debug streak panel title
+
+  /// No description provided for @longestRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'🏅 Longest: {days} days'**
+  String longestRecord(int days);
+
+  /// No description provided for @debugStreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug: Set Streak Days'**
   String get debugStreakTitle;
-  /// Debug streak set message
-  String debugStreakSet(Object days);
-  /// Logout dialog title
+
+  /// No description provided for @debugStreakSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak set to {days} days'**
+  String debugStreakSet(int days);
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
   String get logoutTitle;
-  /// Logout confirmation message
+
+  /// No description provided for @logoutConfirmMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data won\'t be lost. You can log back in anytime. Are you sure?'**
   String get logoutConfirmMsg;
-  /// Logout button text
+
+  /// No description provided for @logoutBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
   String get logoutBtn;
-  /// Select language
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
   String get selectLanguage;
 
-  // ─── Ability Test & Assessment i18n ───
-
+  /// No description provided for @abilityTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Test'**
   String get abilityTest;
+
+  /// No description provided for @abilityTestSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5 modes · Assess your skills'**
   String get abilityTestSubtitle;
+
+  /// No description provided for @abilityTestSubtitleFull.
+  ///
+  /// In en, this message translates to:
+  /// **'5 modes randomized · Assess each ability'**
   String get abilityTestSubtitleFull;
+
+  /// No description provided for @startTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Test'**
   String get startTest;
+
+  /// No description provided for @abilityLevelExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
   String get abilityLevelExcellent;
+
+  /// No description provided for @abilityLevelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
   String get abilityLevelGood;
+
+  /// No description provided for @abilityLevelAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
   String get abilityLevelAverage;
+
+  /// No description provided for @abilityLevelNeedsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Work'**
   String get abilityLevelNeedsWork;
+
+  /// No description provided for @abilityLevelBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
   String get abilityLevelBeginner;
-  String trainingReasonImprove(Object dim);
-  String trainingReasonCurrentScore(Object score);
-  String get trainingReasonBeginner;
-  String trainingReasonStrengthen(Object dim);
-  String get trainingReasonComprehensive;
+
+  /// No description provided for @trainingReasonKeepFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Comprehensive · Stay sharp'**
   String get trainingReasonKeepFit;
+
+  /// No description provided for @trainingReasonImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost {dim}'**
+  String trainingReasonImprove(Object dim);
+
+  /// No description provided for @trainingReasonCurrentScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Current {score} pts'**
+  String trainingReasonCurrentScore(Object score);
+
+  /// No description provided for @trainingReasonBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner Training'**
+  String get trainingReasonBeginner;
+
+  /// No description provided for @trainingReasonStrengthen.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengthen {dim}'**
+  String trainingReasonStrengthen(Object dim);
+
+  /// No description provided for @trainingReasonComprehensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Comprehensive'**
+  String get trainingReasonComprehensive;
+
+  /// No description provided for @dailyAdButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad+'**
   String get dailyAdButton;
+
+  /// No description provided for @dailyAdButtonFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad to retry'**
   String get dailyAdButtonFull;
+
+  /// No description provided for @adRewardDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Got one extra challenge attempt!'**
   String get adRewardDaily;
+
+  /// No description provided for @adFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad not completed, please try again later'**
   String get adFailed;
+
+  /// No description provided for @abilityTestAdButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad+'**
   String get abilityTestAdButton;
+
+  /// No description provided for @abilityTestAdButtonFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad to test again'**
   String get abilityTestAdButtonFull;
+
+  /// No description provided for @adRewardAbilityTest.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Got one extra test attempt!'**
   String get adRewardAbilityTest;
+
+  /// No description provided for @dailyTestLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily free tests used up. Upgrade to Pro for unlimited tests.'**
   String get dailyTestLimitReached;
+
+  /// No description provided for @abilityTestWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Test'**
   String get abilityTestWelcome;
+
+  /// No description provided for @abilityTestWelcomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'5 modes randomized · Test your abilities'**
   String get abilityTestWelcomeSub;
+
+  /// No description provided for @infoCardRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Random Order'**
   String get infoCardRandom;
+
+  /// No description provided for @infoCardRandomDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'5 modes appear randomly in one session, assessing your cognitive abilities comprehensively'**
   String get infoCardRandomDesc;
+
+  /// No description provided for @infoCardAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Assessment'**
   String get infoCardAssessment;
+
+  /// No description provided for @infoCardAssessmentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluates reaction, inhibition control, working memory, visual attention, and sustained focus based on results'**
   String get infoCardAssessmentDesc;
+
+  /// No description provided for @infoCardReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Report'**
   String get infoCardReport;
+
+  /// No description provided for @infoCardReportDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'View ability scores and levels, understand your strengths and areas to improve'**
   String get infoCardReportDesc;
+
+  /// No description provided for @testOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Order'**
   String get testOrder;
+
+  /// No description provided for @roundNOf5.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} / 5'**
   String roundNOf5(Object n);
+
+  /// No description provided for @ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Ready'**
   String get ready;
+
+  /// No description provided for @roundComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/5 Complete'**
   String roundComplete(Object n);
+
+  /// No description provided for @scoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {score}'**
   String scoreLabel(Object score);
+
+  /// No description provided for @accuracyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy: {pct}%'**
   String accuracyLabel(Object pct);
+
+  /// No description provided for @preparingNextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing next round...'**
   String get preparingNextRound;
+
+  /// No description provided for @testComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Complete!'**
   String get testComplete;
+
+  /// No description provided for @generatingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating ability report...'**
   String get generatingReport;
+
+  /// No description provided for @viewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'View Report'**
   String get viewReport;
+
+  /// No description provided for @confirmQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Quit'**
   String get confirmQuit;
+
+  /// No description provided for @confirmQuitMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress will be lost if you quit. Are you sure?'**
   String get confirmQuitMsg;
+
+  /// No description provided for @continueTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Test'**
   String get continueTest;
+
+  /// No description provided for @abilityReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability Report'**
   String get abilityReport;
+
+  /// No description provided for @noTestData.
+  ///
+  /// In en, this message translates to:
+  /// **'No test data'**
   String get noTestData;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
   String get backToHome;
+
+  /// No description provided for @overallAbilityScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Ability Score'**
   String get overallAbilityScore;
+
+  /// No description provided for @estimatedBrainAge.
+  ///
+  /// In en, this message translates to:
+  /// **'🧠 Est. Brain Age: ~{age} yrs'**
   String estimatedBrainAge(Object age);
+
+  /// No description provided for @dimensionScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimension Scores'**
   String get dimensionScores;
+
+  /// No description provided for @reactionDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction'**
   String get reactionDim;
+
+  /// No description provided for @inhibitionDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Inhibition Control'**
   String get inhibitionDim;
+
+  /// No description provided for @workingMemoryDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Working Memory'**
   String get workingMemoryDim;
+
+  /// No description provided for @visualAttentionDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Attention'**
   String get visualAttentionDim;
+
+  /// No description provided for @sustainedFocusDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Sustained Focus'**
   String get sustainedFocusDim;
+
+  /// No description provided for @dimReactionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Tap tests reaction speed & processing'**
   String get dimReactionDesc;
+
+  /// No description provided for @dimInhibitionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Clash tests interference inhibition'**
   String get dimInhibitionDesc;
+
+  /// No description provided for @dimMemoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual N-Back tests working memory'**
   String get dimMemoryDesc;
+
+  /// No description provided for @dimVisualDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Search tests visual search & attention'**
   String get dimVisualDesc;
+
+  /// No description provided for @dimFocusDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus Track tests sustained attention'**
   String get dimFocusDesc;
+
+  /// No description provided for @modePerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance by Mode'**
   String get modePerformance;
-  String scoreRow(Object score, Object pct, Object stars);
+
+  /// No description provided for @scoreRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score} · Accuracy {pct}% · ⭐{stars}'**
+  String scoreRow(Object pct, Object score, Object stars);
+
+  /// No description provided for @improvementTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvement Tips'**
   String get improvementTips;
+
+  /// No description provided for @tipReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice Quick Tap to improve reaction speed and processing. We recommend 10-15 minutes of reaction training daily.'**
   String get tipReaction;
+
+  /// No description provided for @tipInhibition.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Clash is the best way to train inhibition control. Try to stay focused under interference.'**
   String get tipInhibition;
+
+  /// No description provided for @tipMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual N-Back has been proven to improve working memory. Keep training daily and gradually increase N.'**
   String get tipMemory;
+
+  /// No description provided for @tipVisual.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Search helps improve visual scanning efficiency. Try to quickly locate targets in complex scenes.'**
   String get tipVisual;
+
+  /// No description provided for @tipFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus Track trains sustained attention. We recommend practicing in a quiet environment and gradually extending focus time.'**
   String get tipFocus;
+
+  /// No description provided for @tipDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep practicing all training modes to improve overall cognitive ability.'**
   String get tipDefault;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
   String get saved;
+
+  /// No description provided for @saveReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Report'**
   String get saveReport;
+
+  /// No description provided for @retest.
+  ///
+  /// In en, this message translates to:
+  /// **'Retest'**
   String get retest;
+
+  /// No description provided for @reportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability report saved'**
   String get reportSaved;
+
+  /// No description provided for @dailyOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once Daily'**
   String get dailyOnce;
+
+  /// No description provided for @todayTestLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily free tests used up. Upgrade to Pro for unlimited tests.'**
   String get todayTestLimit;
+
+  /// No description provided for @todayFreeAdAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily free attempts used. Watch an ad for one more (valid today).'**
   String get todayFreeAdAvailable;
+
+  /// No description provided for @freeUserDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free users get 1 test per day. Upgrade to Pro for unlimited tests.'**
   String get freeUserDailyLimit;
+
+  /// No description provided for @watchAdForTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad for one test attempt (valid today)'**
   String get watchAdForTest;
+
+  /// No description provided for @assessBullet1.
+  ///
+  /// In en, this message translates to:
+  /// **'5 modes · Random order · Bisection method'**
   String get assessBullet1;
+
+  /// No description provided for @assessBullet2.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 7 rounds per mode to locate ability'**
   String get assessBullet2;
+
+  /// No description provided for @assessBullet3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass → shrink high / Fail → shrink low'**
   String get assessBullet3;
+
+  /// No description provided for @assessBullet4.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability score = midpoint of convergence interval'**
   String get assessBullet4;
+
+  /// No description provided for @assessBullet5.
+  ///
+  /// In en, this message translates to:
+  /// **'Composite = geometric mean · Trend = EMA momentum'**
   String get assessBullet5;
-  String abstractLevel(Object level, Object low, Object high);
+
+  /// No description provided for @abstractLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Abstract Lv.{level} · Range {low}–{high}'**
+  String abstractLevel(Object high, Object level, Object low);
+
+  /// No description provided for @compositeHud.
+  ///
+  /// In en, this message translates to:
+  /// **'Composite {score}'**
   String compositeHud(Object score);
+
+  /// No description provided for @abilityHud.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability {score}'**
   String abilityHud(Object score);
+
+  /// No description provided for @adUnlockLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad to unlock {count} levels'**
   String adUnlockLevels(Object count);
+
+  /// No description provided for @unlockedNLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked {count} levels!'**
   String unlockedNLevels(Object count);
+
+  /// No description provided for @assessmentStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Test'**
+  String get assessmentStart;
+
+  /// No description provided for @assessmentCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment Complete!'**
+  String get assessmentCompleted;
+
+  /// No description provided for @assessmentOverallLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Ability'**
+  String get assessmentOverallLabel;
+
+  /// No description provided for @assessmentTrendBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'↑ {diff} pts better than last time'**
+  String assessmentTrendBetter(Object diff);
+
+  /// No description provided for @assessmentTrendWorse.
+  ///
+  /// In en, this message translates to:
+  /// **'↓ {diff} pts vs last time'**
+  String assessmentTrendWorse(Object diff);
+
+  /// No description provided for @returnString.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get returnString;
+
+  /// No description provided for @assessmentConfirmQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit assessment? Progress will be lost.'**
+  String get assessmentConfirmQuit;
+
+  /// No description provided for @starsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get starsShort;
+
+  /// No description provided for @difficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty: {level}'**
+  String difficultyLabel(Object level);
+
+  /// No description provided for @detailBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail Breakdown'**
+  String get detailBreakdown;
+
+  /// No description provided for @averageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get averageLabel;
+
+  /// No description provided for @assessmentStageIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {stage}/{total}: {mode}'**
+  String assessmentStageIntro(Object mode, Object stage, Object total);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2471,30 +3001,27 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ja', 'ko', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ja', 'ko', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'ja':
-      return AppLocalizationsJa();
-    case 'ko':
-      return AppLocalizationsKo();
-    case 'zh':
-      return AppLocalizationsZh();
+    case 'en': return AppLocalizationsEn();
+    case 'ja': return AppLocalizationsJa();
+    case 'ko': return AppLocalizationsKo();
+    case 'zh': return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

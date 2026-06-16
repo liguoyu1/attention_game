@@ -4,24 +4,26 @@ import '../core/storage_service.dart';
 class IapNotifier extends Notifier<bool> {
   @override
   bool build() {
-    return StorageService.instance.loadIsPurchased();
+    final store = StorageService.instanceOrNull;
+    if (store == null) return false;
+    return store.loadIsPurchased();
   }
 
   Future<void> purchase() async {
     // TODO: real IAP via in_app_purchase package
     // For MVP, mock purchase
-    await StorageService.instance.saveIsPurchased(true);
+    StorageService.instanceOrNull?.saveIsPurchased(true);
     state = true;
   }
 
   Future<void> restore() async {
     // TODO: real restore
-    final purchased = StorageService.instance.loadIsPurchased();
+    final purchased = StorageService.instanceOrNull?.loadIsPurchased() ?? false;
     state = purchased;
   }
 
   Future<void> setPurchased(bool v) async {
-    await StorageService.instance.saveIsPurchased(v);
+    StorageService.instanceOrNull?.saveIsPurchased(v);
     state = v;
   }
 }

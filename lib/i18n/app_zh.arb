@@ -231,6 +231,7 @@
   "freeze": "冻结",
   "adFreeze": "看广告冻结",
   "adNotCompleted": "广告未完成",
+  "adRepairYesterday": "看广告补签昨天",
   "achievementUnlocked": "成就解锁",
   "bonusPosition": "+{score} 位置",
   "bonusLetter": "+{score} 字母",

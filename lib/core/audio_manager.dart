@@ -29,7 +29,7 @@ class AudioManager {
 
   bool get _enabled {
     try {
-      return StorageService.instance.loadSoundEnabled();
+      return StorageService.instanceOrNull?.loadSoundEnabled() ?? true;
     } catch (_) {
       return true;
     }

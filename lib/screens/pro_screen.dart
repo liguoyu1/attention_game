@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../providers/subscription_provider.dart';
 import '../i18n/app_localizations.dart';
 
@@ -14,7 +15,7 @@ class ProScreen extends ConsumerWidget {
     // still inside the 3-day free trial window. The banner copy and
     // color depend on this state.
     final showTrialActive = !state.backendIsPro && state.trialDaysRemaining > 0;
-    final showTrialExpired = !state.backendIsPro && state.trialDaysRemaining == 0;
+    final showTrialExpired = !state.backendIsPro && state.trialDaysRemaining == 0 && !state.showExpiryWarning;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -86,23 +87,38 @@ class ProScreen extends ConsumerWidget {
               width: double.infinity,
               height: 50,
               child: FilledButton(
-                onPressed: () async {
-                  final url = await ref
-                      .read(subscriptionProvider.notifier)
-                      .getStripeCheckoutUrl();
-                  if (url != null && context.mounted) {
-                    debugPrint('Stripe Checkout URL: $url');
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.redirectingToPayment)));
-                  }
-                },
+                onPressed: state.loading
+                    ? null
+                    : () async {
+                        final url = await ref
+                            .read(subscriptionProvider.notifier)
+                            .getStripeCheckoutUrl();
+                        if (url != null && context.mounted) {
+                          final uri = Uri.tryParse(url);
+                          if (uri != null) {
+                            await launchUrl(uri, mode: LaunchMode.externalApplication);
+                          }
+                        } else if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('无法连接支付')),
+                          );
+                        }
+                      },
                 style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF6C63FF),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14))),
-                child: Text(l10n.freeTrial,
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                child: state.loading
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text(l10n.freeTrial,
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ),
             ),
             const SizedBox(height: 12),

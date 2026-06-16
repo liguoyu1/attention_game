@@ -4,16 +4,21 @@ import '../models/player_progress.dart';
 import '../models/game_result.dart';
 import '../core/storage_service.dart';
 import '../providers/subscription_provider.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
 class ProgressNotifier extends Notifier<PlayerProgress> {
   @override
   PlayerProgress build() {
-    return StorageService.instance.loadProgress();
+    final store = StorageService.instanceOrNull;
+    if (store == null) return PlayerProgress();
+    return store.loadProgress();
   }
 
   Future<void> save() async {
-    await StorageService.instance.saveProgress(state);
+    final store = StorageService.instanceOrNull;
+    if (store == null) return;
+    await store.saveProgress(state);
   }
 
   bool canPlayLevel(GameMode mode, int level) {
@@ -22,7 +27,7 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     // Paid Pro or IAP unlocks all levels beyond free tier.
     // Trial-only Pro does NOT unlock paid-mode levels.
     if (level > mode.freeLevelCount) {
-      if (StorageService.instance.loadIsPurchased()) return true;
+      if ((StorageService.instanceOrNull?.loadIsPurchased() ?? false)) return true;
       if (ref.read(subscriptionProvider).isPaidPro) return true;
     }
 
@@ -38,7 +43,7 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     // Must be beyond free tier
     if (level <= mode.freeLevelCount) return false;
     // IAP/paid-Pro users don't need ad unlock
-    if (StorageService.instance.loadIsPurchased()) return false;
+    if ((StorageService.instanceOrNull?.loadIsPurchased() ?? false)) return false;
     if (ref.read(subscriptionProvider).isPaidPro) return false;
     return true;
   }
@@ -65,7 +70,7 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
   Future<int> watchAdToUnlockLevels(GameMode mode) async {
     final count = mode.adUnlockCount;
     final result = await AdServiceManager.instance.showRewarded(
-      adUnitId: 'ca-app-pub-3940256099942544/5224354917',
+      adUnitId: AdConfig.rewardedUnlockLevels,
       onReward: () {
         unlockLevelsViaAd(mode, count);
       },

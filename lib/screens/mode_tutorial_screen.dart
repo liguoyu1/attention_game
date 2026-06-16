@@ -323,12 +323,12 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
   }
 
   void _onSkip(GameMode mode) {
-    StorageService.instance.markModeTutorialSeen(mode.name);
+    StorageService.instanceOrNull?.markModeTutorialSeen(mode.name);
     context.pushReplacement('/level-select/${mode.name}');
   }
 
   void _onStart(GameMode mode) {
-    StorageService.instance.markModeTutorialSeen(mode.name);
+    StorageService.instanceOrNull?.markModeTutorialSeen(mode.name);
     context.pushReplacement('/level-select/${mode.name}');
   }
 

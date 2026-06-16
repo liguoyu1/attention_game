@@ -234,7 +234,7 @@ class AssessmentScreen extends ConsumerWidget {
                 width: double.infinity,
                 height: 50,
                 child: FilledButton(
-                  onPressed: () => context.go('/ability-test/play'),
+                  onPressed: () => context.go('/ability-test'),
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF6C63FF),
                     shape: RoundedRectangleBorder(

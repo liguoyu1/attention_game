@@ -8,8 +8,9 @@ import '../providers/daily_provider.dart';
 import '../providers/progress_provider.dart';
 import '../providers/streak_provider.dart';
 import '../providers/subscription_provider.dart';
-import '../services/cognitive_age.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
+import '../services/cognitive_age.dart';
 import '../widgets/mode_card.dart';
 import '../widgets/daily_card.dart';
 import '../widgets/ability_test_card.dart';
@@ -168,6 +169,7 @@ class _HomeHeader extends ConsumerWidget {
         streakDays: updatedInfo.currentStreak,
         longestStreak: updatedInfo.longestStreak,
         milestone: milestone,
+        canRepairYesterday: updatedInfo.canRepairYesterday,
       ),
     );
   }
@@ -608,11 +610,13 @@ class _CheckInCelebrationSheet extends StatefulWidget {
   final int streakDays;
   final int longestStreak;
   final MilestoneData? milestone;
+  final bool canRepairYesterday; // 看广告补签资格
 
   const _CheckInCelebrationSheet({
     required this.streakDays,
     required this.longestStreak,
     this.milestone,
+    this.canRepairYesterday = false,
   });
 
   @override
@@ -645,6 +649,28 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
   void dispose() {
     _anim.dispose();
     super.dispose();
+  }
+
+  Future<void> _repairWithAd(BuildContext context) async {
+    final rootRef = ProviderScope.containerOf(context);
+    final result = await AdServiceManager.instance.showRewarded(
+      adUnitId: AdConfig.rewardedFreeze,
+      onReward: () {
+        rootRef.read(streakProvider.notifier).repairYesterdayWithAd();
+      },
+    );
+    if (context.mounted) {
+      if (result == AdRewardResult.skipped) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.adNotCompleted),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      } else {
+        Navigator.of(context).pop(); // 关闭打卡弹窗，刷新主页面
+      }
+    }
   }
 
   @override
@@ -786,6 +812,43 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                       fontSize: 13,
                       color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+                // 看广告补签昨天（昨天漏打卡时显示）
+                if (widget.canRepairYesterday) ...[
+                  const SizedBox(height: 16),
+                  GestureDetector(
+                    onTap: () => _repairWithAd(context),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF6366F1).withAlpha(15),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFF6366F1).withAlpha(40),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.play_circle_outline_rounded,
+                            size: 18,
+                            color: Color(0xFF6366F1),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            l.adRepairYesterday,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF6366F1),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

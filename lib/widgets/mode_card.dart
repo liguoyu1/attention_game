@@ -27,7 +27,7 @@ class ModeCard extends ConsumerWidget {
     // First-time users see the tutorial; returning users go straight
     // to the level picker. The tutorial is still reachable from the
     // "?" badge on the right edge of the card.
-    final hasSeenTutorial = StorageService.instance.hasSeenModeTutorial(mode.name);
+    final hasSeenTutorial = StorageService.instanceOrNull?.hasSeenModeTutorial(mode.name) ?? false;
 
     return GestureDetector(
       onTap: () {

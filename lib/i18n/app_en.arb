@@ -942,7 +942,11 @@
   },
   "adNotCompleted": "Ad not completed",
   "@adNotCompleted": {
-    "description": "广告未完成"
+    "description": "Shown when user skipped ad without completing"
+  },
+  "adRepairYesterday": "Watch ad to recover yesterday",
+  "@adRepairYesterday": {
+    "description": "CTA in check-in celebration sheet when yesterday was missed"
   },
   "achievementUnlocked": "Achievement Unlocked!",
   "@achievementUnlocked": {

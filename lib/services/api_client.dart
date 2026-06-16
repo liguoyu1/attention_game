@@ -69,6 +69,14 @@ class ApiClient {
       },
       body: jsonEncode(body),
     );
+    if (resp.statusCode == 401) {
+      // Stale token — clear and retry anonymous registration once
+      debugPrint('ApiClient: 401 on POST $path — re-registering anonymous token');
+      _token = null;
+      final box = await Hive.openBox(_tokenBox);
+      await box.delete(_tokenKey);
+      return _post(path, body);
+    }
     if (resp.statusCode >= 400) {
       throw ApiException(resp.statusCode, resp.body);
     }
@@ -83,6 +91,14 @@ class ApiClient {
         'Authorization': 'Bearer $token',
       },
     );
+    if (resp.statusCode == 401) {
+      // Stale token — clear and retry once
+      debugPrint('ApiClient: 401 on GET $path — re-registering anonymous token');
+      _token = null;
+      final box = await Hive.openBox(_tokenBox);
+      await box.delete(_tokenKey);
+      return _get(path);
+    }
     if (resp.statusCode >= 400) {
       throw ApiException(resp.statusCode, resp.body);
     }
