@@ -11,7 +11,9 @@ class StoreScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isPurchased = ref.watch(iapProvider);
+    final iapState = ref.watch(iapProvider);
+    final isPurchased = iapState.purchased;
+    final isLoading = iapState.loading || iapState.restoring;
 
     return Scaffold(
       appBar: AppBar(
@@ -71,6 +73,11 @@ class StoreScreen extends ConsumerWidget {
 
             const SizedBox(height: AppLayout.paddingXl),
 
+            if (iapState.error != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(iapState.error!, style: const TextStyle(color: AppColors.error, fontSize: 13)),
+              ),
             if (isPurchased)
               Container(
                 padding: const EdgeInsets.all(AppLayout.paddingMd),
@@ -96,12 +103,12 @@ class StoreScreen extends ConsumerWidget {
               )
             else ...[
               GradientButton(
-                label: AppLocalizations.of(context)!.fullUnlock,
-                icon: Icons.lock_open_rounded,
+                label: isLoading ? AppLocalizations.of(context)!.loading : AppLocalizations.of(context)!.fullUnlock,
+                icon: isLoading ? Icons.hourglass_empty : Icons.lock_open_rounded,
                 gradient: const LinearGradient(
                   colors: [AppColors.secondary, AppColors.primary],
                 ),
-                onPressed: () => ref.read(iapProvider.notifier).purchase(),
+                onPressed: isLoading ? null : () => ref.read(iapProvider.notifier).purchase(),
               ),
               const SizedBox(height: AppLayout.paddingMd),
               TextButton(

@@ -6,10 +6,8 @@ import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
 
-/// Ability-check landing screen. Eventually this becomes a 5-minute
-/// multi-game assessment that produces a detailed cognitive
-/// profile. For now it's a placeholder that confirms the entry
-/// point exists, explains the value, and routes the player into a
+/// Ability-check landing screen that routes the player into an
+/// assessment session.
 /// 30-second single-game sample.
 class AssessmentScreen extends ConsumerWidget {
   const AssessmentScreen({super.key});

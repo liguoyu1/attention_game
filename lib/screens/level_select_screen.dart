@@ -18,7 +18,7 @@ class LevelSelectScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final progress = ref.watch(progressProvider);
-    final isPurchased = ref.watch(iapProvider);
+    final isPurchased = ref.watch(iapProvider).purchased;
     final isPaidPro = ref.watch(subscriptionProvider).isPaidPro;
     final recommended = progress.adaptiveLevels[mode.name]?.recommendedLevel ?? -1;
 
@@ -183,7 +183,7 @@ class _AdUnlockBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final isPaidPro = ref.watch(subscriptionProvider).isPaidPro;
-    final isPurchased = ref.watch(iapProvider);
+    final isPurchased = ref.watch(iapProvider).purchased;
     if (isPaidPro || isPurchased) return const SizedBox.shrink();
 
     final progress = ref.watch(progressProvider);

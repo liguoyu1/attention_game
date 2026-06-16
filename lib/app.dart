@@ -27,6 +27,7 @@ import 'screens/science_screen.dart';
 import 'screens/result_screen.dart';
 import 'screens/mode_tutorial_screen.dart';
 import 'screens/daily_tutorial_screen.dart';
+import 'screens/legal_screen.dart';
 
 /// Resolves a GameMode from a route parameter string safely.
 GameMode _resolveMode(String? modeName) {
@@ -157,13 +158,21 @@ final GoRouter appRouter = GoRouter(
       path: '/result',
       name: 'result',
       builder: (_, state) {
-        final extra = state.extra as Map? ?? {};
+        final extra = state.extra is Map ? state.extra as Map : <String, dynamic>{};
         return ResultScreen(
           result: extra['result'],
           mode: extra['mode'],
           level: extra['level'] as int? ?? 1,
           isDaily: extra['isDaily'] as bool? ?? false,
         );
+      },
+    ),
+    GoRoute(
+      path: '/legal',
+      name: 'legal',
+      builder: (_, state) {
+        final showTerms = state.uri.queryParameters['showTerms'] == 'true';
+        return LegalScreen(showTerms: showTerms);
       },
     ),
   ],

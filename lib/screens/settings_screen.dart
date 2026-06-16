@@ -135,6 +135,19 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const Divider(height: 1, color: AppColors.border),
+            const SizedBox(height: 8),
+            ListTile(
+              leading: const Icon(Icons.privacy_tip_outlined, color: Color(0xFF64748B)),
+              title: Text('Privacy Policy', style: const TextStyle(fontSize: 15)),
+              trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+              onTap: () => context.push('/legal?policy=true'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.description_outlined, color: Color(0xFF64748B)),
+              title: Text('Terms of Service', style: const TextStyle(fontSize: 15)),
+              trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+              onTap: () => context.push('/legal?showTerms=true'),
+            ),
             const Spacer(),
             Text(
               '${l.appName} v1.0.0', // version is universal

@@ -1,5 +1,7 @@
+import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../providers/subscription_provider.dart';
 import '../i18n/app_localizations.dart';
@@ -11,9 +13,6 @@ class ProScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(subscriptionProvider);
     final l10n = AppLocalizations.of(context)!;
-    // True when the user has never had a paid subscription and is
-    // still inside the 3-day free trial window. The banner copy and
-    // color depend on this state.
     final showTrialActive = !state.backendIsPro && state.trialDaysRemaining > 0;
     final showTrialExpired = !state.backendIsPro && state.trialDaysRemaining == 0 && !state.showExpiryWarning;
 
@@ -51,7 +50,6 @@ class ProScreen extends ConsumerWidget {
                       TextStyle(color: Colors.white.withAlpha(200), fontSize: 14)),
             ]),
           ),
-          // ── Trial / expiry banner ──
           if (showTrialActive) ...[
             const SizedBox(height: 16),
             _TrialActiveBanner(daysRemaining: state.trialDaysRemaining),
@@ -89,19 +87,11 @@ class ProScreen extends ConsumerWidget {
               child: FilledButton(
                 onPressed: state.loading
                     ? null
-                    : () async {
-                        final url = await ref
-                            .read(subscriptionProvider.notifier)
-                            .getStripeCheckoutUrl();
-                        if (url != null && context.mounted) {
-                          final uri = Uri.tryParse(url);
-                          if (uri != null) {
-                            await launchUrl(uri, mode: LaunchMode.externalApplication);
-                          }
-                        } else if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('无法连接支付')),
-                          );
+                    : () {
+                        if (Platform.isIOS) {
+                          context.push('/store');
+                        } else {
+                          _startStripeCheckout(ref, context);
                         }
                       },
                 style: FilledButton.styleFrom(
@@ -118,17 +108,33 @@ class ProScreen extends ConsumerWidget {
                         ),
                       )
                     : Text(l10n.freeTrial,
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ),
             ),
             const SizedBox(height: 12),
             Text(l10n.autoRenew(state.priceLabel),
-                style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                 textAlign: TextAlign.center),
           ],
         ],
       ),
     );
+  }
+
+  static void _startStripeCheckout(WidgetRef ref, BuildContext context) async {
+    final url = await ref
+        .read(subscriptionProvider.notifier)
+        .getStripeCheckoutUrl();
+    if (url != null && context.mounted) {
+      final uri = Uri.tryParse(url);
+      if (uri != null) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+    } else if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('无法连接支付')),
+      );
+    }
   }
 }
 
@@ -168,9 +174,6 @@ class _BenefitRow extends StatelessWidget {
   }
 }
 
-/// Banner shown while the 3-day free trial is still active. Drives
-/// urgency ("3 days left") without nagging — gold accent matches
-/// the daily-challenge color and reads as a positive countdown.
 class _TrialActiveBanner extends StatelessWidget {
   final int daysRemaining;
   const _TrialActiveBanner({required this.daysRemaining});
@@ -230,9 +233,6 @@ class _TrialActiveBanner extends StatelessWidget {
   }
 }
 
-/// Banner shown after the 3-day trial expires (and the user has
-/// not yet converted to a paid plan). Red accent to communicate
-/// "you've lost access" without being alarmist.
 class _TrialExpiredBanner extends StatelessWidget {
   const _TrialExpiredBanner();
 
