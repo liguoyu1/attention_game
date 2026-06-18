@@ -58,8 +58,9 @@ class ApiClient {
 
   Future<Map<String, dynamic>> _post(
     String path,
-    Map<String, dynamic> body,
-  ) async {
+    Map<String, dynamic> body, {
+    int retries = 1,
+  }) async {
     final token = await getToken();
     final resp = await _http.post(
       Uri.parse('$baseUrl$path'),
@@ -69,13 +70,13 @@ class ApiClient {
       },
       body: jsonEncode(body),
     );
-    if (resp.statusCode == 401) {
+    if (resp.statusCode == 401 && retries > 0) {
       // Stale token — clear and retry anonymous registration once
       debugPrint('ApiClient: 401 on POST $path — re-registering anonymous token');
       _token = null;
       final box = await Hive.openBox(_tokenBox);
       await box.delete(_tokenKey);
-      return _post(path, body);
+      return _post(path, body, retries: retries - 1);
     }
     if (resp.statusCode >= 400) {
       throw ApiException(resp.statusCode, resp.body);
@@ -83,7 +84,7 @@ class ApiClient {
     return jsonDecode(resp.body) as Map<String, dynamic>;
   }
 
-  Future<Map<String, dynamic>> _get(String path) async {
+  Future<Map<String, dynamic>> _get(String path, {int retries = 1}) async {
     final token = await getToken();
     final resp = await _http.get(
       Uri.parse('$baseUrl$path'),
@@ -91,13 +92,13 @@ class ApiClient {
         'Authorization': 'Bearer $token',
       },
     );
-    if (resp.statusCode == 401) {
+    if (resp.statusCode == 401 && retries > 0) {
       // Stale token — clear and retry once
       debugPrint('ApiClient: 401 on GET $path — re-registering anonymous token');
       _token = null;
       final box = await Hive.openBox(_tokenBox);
       await box.delete(_tokenKey);
-      return _get(path);
+      return _get(path, retries: retries - 1);
     }
     if (resp.statusCode >= 400) {
       throw ApiException(resp.statusCode, resp.body);

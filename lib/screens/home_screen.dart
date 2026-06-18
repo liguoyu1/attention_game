@@ -17,6 +17,9 @@ import '../widgets/ability_test_card.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../i18n/app_localizations.dart';
 
+/// Tracks whether the expiry warning dialog has been shown this session.
+final _expiryDialogShownProvider = StateProvider<bool>((_) => false);
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -30,6 +33,38 @@ class HomeScreen extends ConsumerWidget {
     final daily = ref.watch(dailyProvider);
     final sub = ref.watch(subscriptionProvider);
 
+    // Show expiry warning dialog once per session when paid subscription
+    // is about to expire (≤3 days remaining).
+    if (sub.showExpiryWarning && !ref.read(_expiryDialogShownProvider)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
+          ref.read(_expiryDialogShownProvider.notifier).state = true;
+          showDialog(
+            context: context,
+            builder: (_) => AlertDialog(
+              title: Text(l.member),
+              content: Text(sub.daysUntilExpiry == 1
+                  ? l.expiryWarningTomorrow
+                  : l.expiryWarningDays(sub.daysUntilExpiry)),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(l.gotIt),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    context.push('/pro');
+                  },
+                  child: Text(l.renewNow),
+                ),
+              ],
+            ),
+          );
+        }
+      });
+    }
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -41,10 +76,6 @@ class HomeScreen extends ConsumerWidget {
               // ── Header ──
               _HomeHeader(),
               const SizedBox(height: 16),
-              // ── 会员过期提醒（付费订阅剩余 ≤3 天时展示）──
-              if (sub.showExpiryWarning)
-                _ExpiryWarningBanner(daysRemaining: sub.daysUntilExpiry),
-              if (sub.showExpiryWarning) const SizedBox(height: 12),
               // ── 脑年龄卡片 ──
               const _BrainAgeCard(),
               const SizedBox(height: 12),

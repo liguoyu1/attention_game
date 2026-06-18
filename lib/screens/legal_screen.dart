@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
+import '../i18n/app_localizations.dart';
 
-/// Static privacy policy and terms of service screen.
-/// Legal text is intentionally hardcoded in English as is standard practice
-/// for compliance documents.
+/// Privacy policy and terms of service screen.
 class LegalScreen extends StatelessWidget {
   final bool showTerms;
   const LegalScreen({super.key, this.showTerms = false});
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
-        title: Text(showTerms ? 'Terms of Service' : 'Privacy Policy'),
+        title: Text(showTerms ? l.termsOfService : l.privacyPolicy),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: const Color(0xFF1E293B),
@@ -23,73 +23,41 @@ class LegalScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              showTerms ? 'Terms of Service' : 'Privacy Policy',
+              showTerms ? l.termsOfService : l.privacyPolicy,
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF1E293B)),
             ),
             const SizedBox(height: 16),
-            if (showTerms) _termsContent() else _privacyContent(),
+            if (showTerms) _termsContent(l) else _privacyContent(l),
           ],
         ),
       ),
     );
   }
 
-  Widget _privacyContent() {
+  Widget _privacyContent(AppLocalizations l) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _section(
-          'Data Collection',
-          'We collect minimal data required for app functionality: game progress, '
-          'achievement data, and anonymous usage statistics. We do not collect '
-          'personal information unless voluntarily provided (e.g., display name).',
-        ),
-        _section(
-          'Data Usage',
-          'Your data is used solely to provide and improve the app experience. '
-          'Game progress is stored locally on your device. Anonymous analytics '
-          'may be used to understand feature usage patterns.',
-        ),
-        _section(
-          'Data Sharing',
-          'We do not sell, trade, or share your personal data with third parties. '
-          'Aggregated, anonymized data may be shared for research purposes.',
-        ),
-        _section(
-          'Contact',
-          'For privacy inquiries: support@attentionforge.app',
-        ),
+        _section(l.legalDataCollection, l.legalDataCollectionBody),
+        _section(l.legalDataUsage, l.legalDataUsageBody),
+        _section(l.legalDataSharing, l.legalDataSharingBody),
+        _section(l.legalContact, l.legalContactBody),
         const SizedBox(height: 24),
-        const Text('Last updated: 2024-06-01',
-          style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+        Text(l.legalLastUpdated,
+          style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
       ],
     );
   }
 
-  Widget _termsContent() {
+  Widget _termsContent(AppLocalizations l) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _section(
-          'Acceptance',
-          'By using Attention Forge, you agree to these terms. If you do not agree, '
-          'do not use the app.',
-        ),
-        _section(
-          'Subscriptions',
-          'Pro subscription: auto-renews unless cancelled 24 hours before renewal. '
-          'Manage subscriptions in App Store settings. No refunds for partial periods.',
-        ),
-        _section(
-          'User Conduct',
-          'You agree not to abuse, reverse engineer, or disrupt the app or its services.',
-        ),
-        _section(
-          'Limitation of Liability',
-          'Attention Forge is provided "as is" without warranty. We are not liable '
-          'for damages arising from app use.',
-        ),
+        _section(l.legalAcceptance, l.legalAcceptanceBody),
+        _section(l.legalSubscriptionTerms, l.legalSubscriptionTermsBody),
+        _section(l.legalUserConduct, l.legalUserConductBody),
+        _section(l.legalLimitation, l.legalLimitationBody),
         const SizedBox(height: 24),
-        const Text('Last updated: 2024-06-01',
-          style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+        Text(l.legalLastUpdated,
+          style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
       ],
     );
   }

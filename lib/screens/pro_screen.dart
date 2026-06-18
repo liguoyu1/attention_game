@@ -1,8 +1,6 @@
-import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../providers/subscription_provider.dart';
 import '../i18n/app_localizations.dart';
 
@@ -13,8 +11,12 @@ class ProScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(subscriptionProvider);
     final l10n = AppLocalizations.of(context)!;
-    final showTrialActive = !state.backendIsPro && state.trialDaysRemaining > 0;
-    final showTrialExpired = !state.backendIsPro && state.trialDaysRemaining == 0 && !state.showExpiryWarning;
+    final trialActive =
+        !state.backendIsPro && state.trialDaysRemaining > 0 && !state.debugTestAccountActive;
+    final trialExpired =
+        !state.backendIsPro && state.trialDaysRemaining == 0 &&
+        state.trialStartedAt != null && !state.debugTestAccountActive;
+    final trialNeverStarted = state.trialStartedAt == null && !state.backendIsPro;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -50,10 +52,10 @@ class ProScreen extends ConsumerWidget {
                       TextStyle(color: Colors.white.withAlpha(200), fontSize: 14)),
             ]),
           ),
-          if (showTrialActive) ...[
+          if (trialActive) ...[
             const SizedBox(height: 16),
             _TrialActiveBanner(daysRemaining: state.trialDaysRemaining),
-          ] else if (showTrialExpired) ...[
+          ] else if (trialExpired) ...[
             const SizedBox(height: 16),
             const _TrialExpiredBanner(),
           ],
@@ -88,10 +90,10 @@ class ProScreen extends ConsumerWidget {
                 onPressed: state.loading
                     ? null
                     : () {
-                        if (Platform.isIOS) {
-                          context.push('/store');
+                        if (trialNeverStarted) {
+                          ref.read(subscriptionProvider.notifier).startTrial();
                         } else {
-                          _startStripeCheckout(ref, context);
+                          context.push('/store');
                         }
                       },
                 style: FilledButton.styleFrom(
@@ -107,34 +109,29 @@ class ProScreen extends ConsumerWidget {
                           color: Colors.white,
                         ),
                       )
-                    : Text(l10n.freeTrial,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    : Text(
+                        trialNeverStarted ? l10n.freeTrial : l10n.upgrade,
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w700)),
               ),
             ),
-            const SizedBox(height: 12),
-            Text(l10n.autoRenew(state.priceLabel),
-                style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
-                textAlign: TextAlign.center),
+            if (trialNeverStarted) ...[
+              const SizedBox(height: 8),
+              Text(l10n.freeTrialDesc,
+                  style: const TextStyle(
+                      fontSize: 12, color: Color(0xFF94A3B8)),
+                  textAlign: TextAlign.center),
+            ] else ...[
+              const SizedBox(height: 12),
+              Text(l10n.autoRenew(state.priceLabel),
+                  style: const TextStyle(
+                      fontSize: 12, color: Color(0xFF94A3B8)),
+                  textAlign: TextAlign.center),
+            ],
           ],
         ],
       ),
     );
-  }
-
-  static void _startStripeCheckout(WidgetRef ref, BuildContext context) async {
-    final url = await ref
-        .read(subscriptionProvider.notifier)
-        .getStripeCheckoutUrl();
-    if (url != null && context.mounted) {
-      final uri = Uri.tryParse(url);
-      if (uri != null) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('无法连接支付')),
-      );
-    }
   }
 }
 
@@ -166,8 +163,9 @@ class _BenefitRow extends StatelessWidget {
                       fontSize: 14,
                       color: Color(0xFF1E293B))),
               Text(subtitle,
-                  style:
-                      const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                  style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF64748B))),
             ])),
       ]),
     );

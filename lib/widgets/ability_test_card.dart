@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/ability_test_provider.dart';
+import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 
 /// "Ability Test" entry card on the home screen.
@@ -19,7 +20,8 @@ class AbilityTestCard extends ConsumerWidget {
     final inProgress = session != null && !session.completed;
     final extraAttemptUsed =
         ref.watch(abilityTestProvider.notifier).extraAttemptUsed;
-    final showAdButton = hasCompletedToday && !extraAttemptUsed;
+    final isPro = ref.watch(subscriptionProvider).isPro;
+    final showAdButton = !isPro && hasCompletedToday && !extraAttemptUsed;
 
     if (compact) {
       return GestureDetector(

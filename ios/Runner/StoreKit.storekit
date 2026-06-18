@@ -1,0 +1,46 @@
+{
+  "identifier": "auto",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayName": "Permanent Unlock",
+      "family": "non_consumable",
+      "productID": "com.attentionforge.pro_lifetime",
+      "referenceName": "pro_lifetime",
+      "type": "nonConsumable",
+      "price": 199.0
+    },
+    {
+      "displayName": "Pro Monthly",
+      "family": "auto_renewable",
+      "productID": "com.attentionforge.pro_monthly",
+      "referenceName": "pro_monthly",
+      "type": "autoRenewable",
+      "subscriptionFamily": "pro_sub",
+      "price": 7.9
+    },
+    {
+      "displayName": "Pro Yearly",
+      "family": "auto_renewable",
+      "productID": "com.attentionforge.pro_yearly",
+      "referenceName": "pro_yearly",
+      "type": "autoRenewable",
+      "subscriptionFamily": "pro_sub",
+      "price": 89.9
+    }
+  ],
+  "subscriptionGroups": [
+    {
+      "id": "pro_sub",
+      "name": "Pro Subscriptions",
+      "subscriptions": [
+        "com.attentionforge.pro_monthly",
+        "com.attentionforge.pro_yearly"
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

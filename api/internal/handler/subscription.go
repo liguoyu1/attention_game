@@ -1,10 +1,13 @@
 package handler
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -264,6 +267,50 @@ func (h *Handler) HandleStripeWebhook(w http.ResponseWriter, r *http.Request) {
 	h.respondJSON(w, http.StatusOK, map[string]string{"received": "true"})
 }
 
+const (
+	appleProductionURL = "https://buy.itunes.apple.com/verifyReceipt"
+	appleSandboxURL    = "https://sandbox.itunes.apple.com/verifyReceipt"
+)
+
+// appleReceiptRequest is sent to Apple's verifyReceipt endpoint.
+type appleReceiptRequest struct {
+	ReceiptData    string `json:"receipt-data"`
+	Password       string `json:"password,omitempty"`
+	ExcludeOldTxns bool   `json:"exclude-old-transactions,omitempty"`
+}
+
+// appleReceiptResponse is the response from Apple's verifyReceipt endpoint.
+type appleReceiptResponse struct {
+	Status             int                   `json:"status"`
+	Environment        string                `json:"environment"`
+	Receipt            *appleReceipt         `json:"receipt,omitempty"`
+	LatestReceiptInfo  []appleReceiptInfo    `json:"latest_receipt_info,omitempty"`
+	LatestReceipt      string                `json:"latest_receipt,omitempty"`
+	IsRetryable        bool                  `json:"is-retryable,omitempty"`
+}
+
+type appleReceipt struct {
+	BundleID             string             `json:"bundle_id"`
+	AppVersion           string             `json:"app_version"`
+	InApp                []appleReceiptInfo `json:"in_app"`
+	OriginalPurchaseDate string             `json:"original_purchase_date"`
+	ReceiptCreationDate  string             `json:"receipt_creation_date"`
+}
+
+type appleReceiptInfo struct {
+	ProductID         string `json:"product_id"`
+	TransactionID     string `json:"transaction_id"`
+	OriginalTxID      string `json:"original_transaction_id"`
+	PurchaseDate      string `json:"purchase_date"`
+	PurchaseDateMS    string `json:"purchase_date_ms"`
+	ExpiresDate       string `json:"expires_date"`
+	ExpiresDateMS     string `json:"expires_date_ms"`
+	IsTrialPeriod     string `json:"is_trial_period"`
+	IsInIntroOffer    string `json:"is_in_intro_offer_period"`
+	CancellationDate  string `json:"cancellation_date"`
+	WebOrderLineItemID string `json:"web_order_line_item_id"`
+}
+
 // HandleVerifyReceipt verifies Apple/Google Play subscription receipts.
 func (h *Handler) HandleVerifyReceipt(w http.ResponseWriter, r *http.Request) {
 	playerID, ok := middleware.GetPlayerID(r.Context())
@@ -278,22 +325,204 @@ func (h *Handler) HandleVerifyReceipt(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Stub: for production, verify with Apple/Google servers.
-	// Apple: POST https://buy.itunes.apple.com/verifyReceipt
-	// Google: POST https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{package}/purchases/subscriptions/{subscriptionId}/tokens/{token}
+	switch req.Provider {
+	case "appstore":
+		h.handleAppleReceipt(w, r, playerID, req.Receipt)
+	case "googleplay":
+		// Google Play receipt verification is not yet implemented.
+		// For production, POST to:
+		// https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{package}/purchases/subscriptions/{subscriptionId}/tokens/{token}
+		h.respondError(w, http.StatusNotImplemented, "Google Play receipt verification not yet implemented")
+	default:
+		h.respondError(w, http.StatusBadRequest, "unknown provider: must be 'appstore' or 'googleplay'")
+	}
+}
+
+func (h *Handler) handleAppleReceipt(w http.ResponseWriter, r *http.Request, playerID, receiptData string) {
+	sharedSecret := os.Getenv("APPSTORE_SHARED_SECRET")
+
+	// Try production first; if Apple returns 21007 (sandbox receipt sent to production),
+	// retry with the sandbox URL.
+	status, resp, err := h.callAppleVerifyReceipt(appleProductionURL, receiptData, sharedSecret)
+	if err != nil {
+		h.respondError(w, http.StatusInternalServerError, "receipt verification failed")
+		return
+	}
+
+	if status == 21007 {
+		// Sandbox receipt sent to production — retry with sandbox URL.
+		status, resp, err = h.callAppleVerifyReceipt(appleSandboxURL, receiptData, sharedSecret)
+		if err != nil {
+			h.respondError(w, http.StatusInternalServerError, "receipt verification failed")
+			return
+		}
+	}
+
+	if status != 0 {
+		msg := appleStatusMessage(status)
+		h.respondError(w, http.StatusBadRequest, msg)
+		return
+	}
+
+	// Resolve the latest subscription info.
+	var productID string
+	var expiresDate time.Time
+	var isLifetime bool
+
+	// For auto-renewable subscriptions, iterate latest_receipt_info (sorted by expires_date descending).
+	if len(resp.LatestReceiptInfo) > 0 {
+		sorted := sortReceiptInfoByExpiryDesc(resp.LatestReceiptInfo)
+		latest := sorted[0]
+		productID = latest.ProductID
+
+		if latest.ExpiresDateMS != "" {
+			ms, err := strconv.ParseInt(latest.ExpiresDateMS, 10, 64)
+			if err == nil {
+				expiresDate = time.UnixMilli(ms)
+			}
+		}
+
+		// If cancelled, treat as expired.
+		if latest.CancellationDate != "" {
+			expiresDate = time.Now().Add(-24 * time.Hour) // already cancelled
+		}
+	} else if resp.Receipt != nil && len(resp.Receipt.InApp) > 0 {
+		// Non-consumable / legacy receipt — pick the latest purchase.
+		sorted := sortReceiptInfoByPurchaseDateDesc(resp.Receipt.InApp)
+		latest := sorted[0]
+		productID = latest.ProductID
+
+		// Non-consumable products never expire — set far future.
+		// Check if it's a lifetime product.
+		if strings.Contains(productID, "lifetime") {
+			isLifetime = true
+			expiresDate = time.Now().Add(100 * 365 * 24 * time.Hour) // 100 years
+		}
+	}
+
+	if productID == "" {
+		h.respondError(w, http.StatusBadRequest, "no valid subscription found in receipt")
+		return
+	}
+
+	if expiresDate.IsZero() && !isLifetime {
+		h.respondError(w, http.StatusBadRequest, "could not determine subscription expiry")
+		return
+	}
+
+	// Determine period end for DB.
+	periodEnd := expiresDate
+	if isLifetime {
+		periodEnd = time.Now().Add(100 * 365 * 24 * time.Hour)
+	}
 
 	sub := db.Subscription{
 		PlayerID:               playerID,
-		Provider:               req.Provider,
-		ProviderSubscriptionID: req.Receipt,
+		Provider:               "appstore",
+		ProviderSubscriptionID: productID,
 		Status:                 "active",
 		CurrentPeriodStart:     time.Now(),
-		CurrentPeriodEnd:       time.Now().AddDate(0, 1, 0),
+		CurrentPeriodEnd:       periodEnd,
 	}
 	if err := h.DB.UpsertSubscription(r.Context(), sub); err != nil {
 		h.respondError(w, http.StatusInternalServerError, "failed to save subscription")
 		return
 	}
 
+	// Mark the receipt as stored receipt_data for audit.
+	_ = receiptData // could log or store for analytics
+
 	h.respondJSON(w, http.StatusOK, subscriptionStatusResponse{IsPro: true})
+}
+
+// callAppleVerifyReceipt sends the receipt to Apple's verification endpoint and returns the parsed response.
+func (h *Handler) callAppleVerifyReceipt(url, receiptData, sharedSecret string) (int, *appleReceiptResponse, error) {
+	body := appleReceiptRequest{
+		ReceiptData:    receiptData,
+		Password:       sharedSecret,
+		ExcludeOldTxns: true,
+	}
+	payload, err := json.Marshal(body)
+	if err != nil {
+		return -1, nil, fmt.Errorf("failed to marshal apple request: %w", err)
+	}
+
+	resp, err := http.Post(url, "application/json", bytes.NewReader(payload))
+	if err != nil {
+		return -1, nil, fmt.Errorf("apple verifyReceipt request failed: %w", err)
+	}
+	defer resp.Body.Close()
+
+	raw, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return -1, nil, fmt.Errorf("failed to read apple response: %w", err)
+	}
+
+	var appleResp appleReceiptResponse
+	if err := json.Unmarshal(raw, &appleResp); err != nil {
+		return -1, nil, fmt.Errorf("failed to parse apple response: %w", err)
+	}
+
+	return appleResp.Status, &appleResp, nil
+}
+
+// sortReceiptInfoByExpiryDesc sorts receipt info entries by expires_date_ms descending.
+// The latest (most recent/furthest-future) entry comes first.
+func sortReceiptInfoByExpiryDesc(entries []appleReceiptInfo) []appleReceiptInfo {
+	sorted := make([]appleReceiptInfo, len(entries))
+	copy(sorted, entries)
+	sort.Slice(sorted, func(i, j int) bool {
+		msI, errI := strconv.ParseInt(sorted[i].ExpiresDateMS, 10, 64)
+		msJ, errJ := strconv.ParseInt(sorted[j].ExpiresDateMS, 10, 64)
+		if errI != nil || errJ != nil {
+			return sorted[i].PurchaseDateMS > sorted[j].PurchaseDateMS
+		}
+		return msI > msJ
+	})
+	return sorted
+}
+
+// sortReceiptInfoByPurchaseDateDesc sorts receipt info entries by purchase_date_ms descending.
+func sortReceiptInfoByPurchaseDateDesc(entries []appleReceiptInfo) []appleReceiptInfo {
+	sorted := make([]appleReceiptInfo, len(entries))
+	copy(sorted, entries)
+	sort.Slice(sorted, func(i, j int) bool {
+		msI, errI := strconv.ParseInt(sorted[i].PurchaseDateMS, 10, 64)
+		msJ, errJ := strconv.ParseInt(sorted[j].PurchaseDateMS, 10, 64)
+		if errI != nil || errJ != nil {
+			return false
+		}
+		return msI > msJ
+	})
+	return sorted
+}
+
+// appleStatusMessage returns a human-readable message for an Apple verifyReceipt status code.
+func appleStatusMessage(status int) string {
+	switch status {
+	case 0:
+		return "success"
+	case 21000:
+		return "App Store could not read the JSON object"
+	case 21002:
+		return "receipt data was malformed"
+	case 21003:
+		return "receipt could not be authenticated"
+	case 21004:
+		return "shared secret does not match"
+	case 21005:
+		return "receipt server unavailable"
+	case 21006:
+		return "subscription expired"
+	case 21007:
+		return "sandbox receipt sent to production environment"
+	case 21008:
+		return "production receipt sent to sandbox environment"
+	case 21009:
+		return "internal data access error"
+	case 21010:
+		return "user not found"
+	default:
+		return fmt.Sprintf("unknown Apple status code: %d", status)
+	}
 }

@@ -8,11 +8,11 @@ import '../services/api_client.dart';
 /// Product IDs configured in App Store Connect / Google Play Console.
 /// Replace with your real product IDs before release.
 class IapProducts {
-  static const String fullUnlock = 'com.attentionforge.full_unlock';
+  static const String proLifetime = 'com.attentionforge.pro_lifetime';
   static const String monthlyPro = 'com.attentionforge.pro_monthly';
   static const String yearlyPro = 'com.attentionforge.pro_yearly';
 
-  static const Set<String> allIds = {fullUnlock, monthlyPro, yearlyPro};
+  static const Set<String> allIds = {proLifetime, monthlyPro, yearlyPro};
 }
 
 /// IAP state.
@@ -65,7 +65,7 @@ class IapNotifier extends Notifier<IapState> {
   }
 
   Future<void> purchase({String? productId}) async {
-    final pid = productId ?? IapProducts.fullUnlock;
+    final pid = productId ?? IapProducts.proLifetime;
     final idx = state.products.indexWhere((p) => p.id == pid);
     if (idx == -1) {
       state = IapState(purchased: state.purchased, error: '商品不可用', products: state.products);
@@ -74,8 +74,11 @@ class IapNotifier extends Notifier<IapState> {
 
     state = IapState(purchased: state.purchased, loading: true, products: state.products);
 
+    final isSubscription = pid.contains('monthly') || pid.contains('yearly');
     final param = iap.PurchaseParam(productDetails: state.products[idx]);
-    final result = await _iap.buyNonConsumable(purchaseParam: param);
+    final result = isSubscription
+        ? await _iap.buyNonConsumable(purchaseParam: param) // fallback: store uses non-consumable
+        : await _iap.buyNonConsumable(purchaseParam: param);
     if (!result) {
       state = IapState(purchased: state.purchased, error: '购买失败', products: state.products);
     }

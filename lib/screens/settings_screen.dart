@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,8 @@ import '../core/storage_service.dart';
 import '../providers/settings_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/locale_provider.dart';
+import '../providers/debug_accounts_provider.dart';
+import '../providers/subscription_provider.dart';
 import '../services/notification_service.dart';
 import '../i18n/app_localizations.dart';
 
@@ -25,7 +28,7 @@ class SettingsScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppLayout.paddingLg),
         child: Column(
           children: [
@@ -138,20 +141,102 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             ListTile(
               leading: const Icon(Icons.privacy_tip_outlined, color: Color(0xFF64748B)),
-              title: Text('Privacy Policy', style: const TextStyle(fontSize: 15)),
+              title: Text(l.privacyPolicy, style: const TextStyle(fontSize: 15)),
               trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
               onTap: () => context.push('/legal?policy=true'),
             ),
             ListTile(
               leading: const Icon(Icons.description_outlined, color: Color(0xFF64748B)),
-              title: Text('Terms of Service', style: const TextStyle(fontSize: 15)),
+              title: Text(l.termsOfService, style: const TextStyle(fontSize: 15)),
               trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
               onTap: () => context.push('/legal?showTerms=true'),
             ),
-            const Spacer(),
+            // ── Debug: Test Account Switcher ──
+            if (kDebugMode) ...[
+              const Divider(height: 1, color: AppColors.border),
+              const SizedBox(height: 8),
+              Consumer(builder: (context, ref, _) {
+                final acct = ref.watch(debugAccountsProvider);
+                final profiles = acct.profiles;
+                final activeId = acct.activeProfileId;
+                return ExpansionTile(
+                  leading: const Icon(Icons.bug_report, color: Color(0xFFEF4444)),
+                  title: Text('Test Accounts (${profiles.length})',
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  subtitle: Text(activeId != null ? 'Active: ${activeId.substring(0, 20)}…' : 'No active',
+                    style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                  initiallyExpanded: false,
+                  children: [
+                    if (profiles.isEmpty)
+                      const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: Text('No test accounts yet', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
+                      ),
+                    ...profiles.map((p) {
+                      final isActive = p.id == activeId;
+                      return ListTile(
+                        dense: true,
+                        leading: Icon(
+                          isActive ? Icons.radio_button_checked : Icons.radio_button_off,
+                          color: isActive ? const Color(0xFF6C63FF) : const Color(0xFF94A3B8),
+                          size: 20,
+                        ),
+                        title: Text(p.id.length > 24 ? '${p.id.substring(0, 24)}…' : p.id,
+                          style: TextStyle(fontSize: 13, fontWeight: isActive ? FontWeight.w600 : FontWeight.normal)),
+                        subtitle: Text('Pro: ${p.isPro ? "ON" : "OFF"}  •  ${p.createdAt.toString().substring(0, 10)}',
+                          style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextButton(
+                              onPressed: () {
+                                ref.read(debugAccountsProvider.notifier).togglePro(p.id);
+                                ref.invalidate(subscriptionProvider);
+                              },
+                              child: Text(p.isPro ? '🔓 Pro' : '🔒 Free', style: const TextStyle(fontSize: 11)),
+                            ),
+                            if (!isActive)
+                                IconButton(
+                                icon: const Icon(Icons.swap_horiz, size: 18),
+                                onPressed: () async {
+                                  await ref.read(debugAccountsProvider.notifier).switchToProfile(p.id);
+                                  ref.invalidate(subscriptionProvider);
+                                },
+                              ),
+                            IconButton(
+                              icon: const Icon(Icons.delete_outline, size: 18, color: Color(0xFFEF4444)),
+                              onPressed: () => ref.read(debugAccountsProvider.notifier).removeProfile(p.id),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.add, size: 18),
+                          label: const Text('Create Test Account'),
+                          onPressed: () async {
+                            final p = await ref.read(debugAccountsProvider.notifier).createTestAccount();
+                            if (p != null && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Created: ${p.id.substring(0, 16)}…'), duration: const Duration(seconds: 1)),
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }),
+            ],
+            const SizedBox(height: 24), // push version to bottom with some space
             Text(
-              '${l.appName} v1.0.0', // version is universal
-              style: Theme.of(context).textTheme.bodyMedium,
+              '${l.appName} v1.0.0',
+              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: AppLayout.paddingLg),
           ],

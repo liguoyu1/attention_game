@@ -385,7 +385,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Full Unlock'**
-  String get fullUnlock;
+  String get proLifetime;
 
   /// 恢复购买
   ///
@@ -2007,6 +2007,9 @@ abstract class AppLocalizations {
   /// **'Start 7-day Free Trial'**
   String get freeTrial;
 
+  /// 3天免费体验全部 Pro 功能
+  String get freeTrialDesc;
+
   /// No description provided for @autoRenew.
   ///
   /// In en, this message translates to:
@@ -2990,6 +2993,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stage {stage}/{total}: {mode}'**
   String assessmentStageIntro(Object mode, Object stage, Object total);
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @legalDataCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Collection'**
+  String get legalDataCollection;
+
+  /// No description provided for @legalDataCollectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We collect minimal data required for app functionality: game progress, achievement data, and anonymous usage statistics.'**
+  String get legalDataCollectionBody;
+
+  /// No description provided for @legalDataUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Usage'**
+  String get legalDataUsage;
+
+  /// No description provided for @legalDataUsageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is used solely to provide and improve the app experience.'**
+  String get legalDataUsageBody;
+
+  /// No description provided for @legalDataSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Sharing'**
+  String get legalDataSharing;
+
+  /// No description provided for @legalDataSharingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell or share your personal data with third parties.'**
+  String get legalDataSharingBody;
+
+  /// No description provided for @legalContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get legalContact;
+
+  /// No description provided for @legalContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For privacy inquiries: support@attentionforge.app'**
+  String get legalContactBody;
+
+  /// No description provided for @legalLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: 2024-06-01'**
+  String get legalLastUpdated;
+
+  /// No description provided for @legalAcceptance.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptance'**
+  String get legalAcceptance;
+
+  /// No description provided for @legalAcceptanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'By using Attention Forge, you agree to these terms.'**
+  String get legalAcceptanceBody;
+
+  /// No description provided for @legalSubscriptionTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get legalSubscriptionTerms;
+
+  /// No description provided for @legalSubscriptionTermsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro subscription: auto-renews unless cancelled 24 hours before renewal.'**
+  String get legalSubscriptionTermsBody;
+
+  /// No description provided for @legalUserConduct.
+  ///
+  /// In en, this message translates to:
+  /// **'User Conduct'**
+  String get legalUserConduct;
+
+  /// No description provided for @legalUserConductBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You agree not to abuse, reverse engineer, or disrupt the app.'**
+  String get legalUserConductBody;
+
+  /// No description provided for @legalLimitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Limitation of Liability'**
+  String get legalLimitation;
+
+  /// No description provided for @legalLimitationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention Forge is provided as is without warranty.'**
+  String get legalLimitationBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

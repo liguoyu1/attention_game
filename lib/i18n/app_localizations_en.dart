@@ -150,7 +150,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freeFutureUpdates => 'Free updates for future modes';
 
   @override
-  String get fullUnlock => 'Full Unlock';
+  String get proLifetime => 'Lifetime';
 
   @override
   String get restorePurchases => 'Restore Purchases';
@@ -1014,7 +1014,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get redirectingToPayment => 'Redirecting to payment...';
 
   @override
-  String get freeTrial => 'Start 7-day Free Trial';
+  String get freeTrial => 'Start 3-day Free Trial';
+
+  @override
+  String get freeTrialDesc => '3 days of full Pro access, no payment required';
 
   @override
   String autoRenew(Object price) {
@@ -1553,4 +1556,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String assessmentStageIntro(Object mode, Object stage, Object total) {
     return 'Stage $stage/$total: $mode';
   }
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get legalDataCollection => 'Data Collection';
+
+  @override
+  String get legalDataCollectionBody => 'We collect minimal data required for app functionality: game progress, achievement data, and anonymous usage statistics.';
+
+  @override
+  String get legalDataUsage => 'Data Usage';
+
+  @override
+  String get legalDataUsageBody => 'Your data is used solely to provide and improve the app experience.';
+
+  @override
+  String get legalDataSharing => 'Data Sharing';
+
+  @override
+  String get legalDataSharingBody => 'We do not sell or share your personal data with third parties.';
+
+  @override
+  String get legalContact => 'Contact';
+
+  @override
+  String get legalContactBody => 'For privacy inquiries: support@attentionforge.app';
+
+  @override
+  String get legalLastUpdated => 'Last updated: 2024-06-01';
+
+  @override
+  String get legalAcceptance => 'Acceptance';
+
+  @override
+  String get legalAcceptanceBody => 'By using Attention Forge, you agree to these terms.';
+
+  @override
+  String get legalSubscriptionTerms => 'Subscriptions';
+
+  @override
+  String get legalSubscriptionTermsBody => 'Pro subscription: auto-renews unless cancelled 24 hours before renewal.';
+
+  @override
+  String get legalUserConduct => 'User Conduct';
+
+  @override
+  String get legalUserConductBody => 'You agree not to abuse, reverse engineer, or disrupt the app.';
+
+  @override
+  String get legalLimitation => 'Limitation of Liability';
+
+  @override
+  String get legalLimitationBody => 'Attention Forge is provided as is without warranty.';
 }
+

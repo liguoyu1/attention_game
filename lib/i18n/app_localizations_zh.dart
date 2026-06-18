@@ -150,7 +150,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freeFutureUpdates => '未来模式免费更新';
 
   @override
-  String get fullUnlock => '完全解锁';
+  String get proLifetime => '永久买断';
 
   @override
   String get restorePurchases => '恢复购买';
@@ -785,13 +785,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freeze => '冻结';
 
   @override
-  String get adFreeze => '看广告冻结';
+  String get adFreeze => '奖励冻结';
 
   @override
   String get adNotCompleted => '广告未完成';
 
   @override
-  String get adRepairYesterday => '看广告补签昨天';
+  String get adRepairYesterday => '奖励补签';
 
   @override
   String get achievementUnlocked => '成就解锁';
@@ -1008,7 +1008,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get redirectingToPayment => '正在跳转到支付页面...';
 
   @override
-  String get freeTrial => '开始 7 天免费试用';
+  String get freeTrial => '开始 3 天免费试用';
+
+  @override
+  String get freeTrialDesc => '3天免费体验全部 Pro 功能，无需付费';
 
   @override
   String autoRenew(Object price) {
@@ -1264,10 +1267,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trainingReasonComprehensive => '综合训练';
 
   @override
-  String get dailyAdButton => '看广告+';
+  String get dailyAdButton => '🎁 奖励';
 
   @override
-  String get dailyAdButtonFull => '看广告再挑战一次';
+  String get dailyAdButtonFull => '看奖励视频再挑战一次';
 
   @override
   String get adRewardDaily => '✅ 已获得一次额外挑战机会！';
@@ -1456,7 +1459,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todayTestLimit => '今日测试次数已用完，升级 Pro 即可无限测试';
 
   @override
-  String get todayFreeAdAvailable => '今日免费次数已用完，看广告可追加一次（当日有效）';
+  String get todayFreeAdAvailable => '今日免费次数已用完，看奖励视频可追加一次（当日有效）';
 
   @override
   String get freeUserDailyLimit => '免费用户每天可测试 1 次，升级 Pro 即可无限测试';
@@ -1547,4 +1550,62 @@ class AppLocalizationsZh extends AppLocalizations {
   String assessmentStageIntro(Object mode, Object stage, Object total) {
     return '第 $stage/$total 阶段: $mode';
   }
+
+  @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get termsOfService => '服务条款';
+
+  @override
+  String get legalDataCollection => '数据收集';
+
+  @override
+  String get legalDataCollectionBody => '我们仅收集应用功能所需的最低限度数据：游戏进度、成就数据和匿名使用统计。';
+
+  @override
+  String get legalDataUsage => '数据使用';
+
+  @override
+  String get legalDataUsageBody => '您的数据仅用于提供和改善应用体验。游戏进度存储在您的设备本地。';
+
+  @override
+  String get legalDataSharing => '数据共享';
+
+  @override
+  String get legalDataSharingBody => '我们不会向第三方出售或分享您的个人数据。';
+
+  @override
+  String get legalContact => '联系方式';
+
+  @override
+  String get legalContactBody => '隐私问题请联系：support@attentionforge.app';
+
+  @override
+  String get legalLastUpdated => '最后更新：2024-06-01';
+
+  @override
+  String get legalAcceptance => '接受条款';
+
+  @override
+  String get legalAcceptanceBody => '使用 Attention Forge 即表示您同意这些条款。';
+
+  @override
+  String get legalSubscriptionTerms => '订阅条款';
+
+  @override
+  String get legalSubscriptionTermsBody => 'Pro 订阅：除非在续费前 24 小时取消，否则自动续费。';
+
+  @override
+  String get legalUserConduct => '用户行为';
+
+  @override
+  String get legalUserConductBody => '您同意不滥用、逆向工程或干扰应用运行。';
+
+  @override
+  String get legalLimitation => '责任限制';
+
+  @override
+  String get legalLimitationBody => 'Attention Forge 按"现状"提供，不提供任何担保。';
 }
+

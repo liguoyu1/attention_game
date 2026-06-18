@@ -150,7 +150,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get freeFutureUpdates => '将来のモードも無料アップデート';
 
   @override
-  String get fullUnlock => '完全解除';
+  String get proLifetime => '買い切り';
 
   @override
   String get restorePurchases => '購入を復元';
@@ -1008,7 +1008,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get redirectingToPayment => '支払いページにリダイレクト中...';
 
   @override
-  String get freeTrial => '7日間無料トライアル開始';
+  String get freeTrial => '3日間無料トライアル開始';
+
+  @override
+  String get freeTrialDesc => '3日間すべてのPro機能を無料体験、支払い不要';
 
   @override
   String autoRenew(Object price) {
@@ -1547,4 +1550,62 @@ class AppLocalizationsJa extends AppLocalizations {
   String assessmentStageIntro(Object mode, Object stage, Object total) {
     return 'ステージ $stage/$total: $mode';
   }
+
+  @override
+  String get privacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get termsOfService => '利用規約';
+
+  @override
+  String get legalDataCollection => 'データ収集';
+
+  @override
+  String get legalDataCollectionBody => 'アプリ機能に必要な最低限のデータ（ゲーム進行、実績データ、匿名使用統計）を収集します。';
+
+  @override
+  String get legalDataUsage => 'データの利用';
+
+  @override
+  String get legalDataUsageBody => 'データはアプリ体験の提供と改善のみに使用されます。';
+
+  @override
+  String get legalDataSharing => 'データ共有';
+
+  @override
+  String get legalDataSharingBody => '個人データを第三者に販売または共有することはありません。';
+
+  @override
+  String get legalContact => 'お問い合わせ';
+
+  @override
+  String get legalContactBody => 'プライバシーに関するお問い合わせ：support@attentionforge.app';
+
+  @override
+  String get legalLastUpdated => '最終更新日：2024-06-01';
+
+  @override
+  String get legalAcceptance => '同意';
+
+  @override
+  String get legalAcceptanceBody => 'Attention Forge をご利用いただくことで、これらの規約に同意したことになります。';
+
+  @override
+  String get legalSubscriptionTerms => 'サブスクリプション';
+
+  @override
+  String get legalSubscriptionTermsBody => 'Pro サブスクリプション：更新24時間前までにキャンセルしない限り自動更新されます。';
+
+  @override
+  String get legalUserConduct => 'ユーザーの行動';
+
+  @override
+  String get legalUserConductBody => 'アプリの悪用、リバースエンジニアリング、妨害行為を行わないことに同意します。';
+
+  @override
+  String get legalLimitation => '責任の制限';
+
+  @override
+  String get legalLimitationBody => 'Attention Forge は「現状のまま」提供され、保証はありません。';
 }
+

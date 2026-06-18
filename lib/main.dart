@@ -14,6 +14,7 @@ import 'app.dart';
 const _allHiveBoxes = [
   'settings', 'progress', 'history', 'daily', 'leaderboard',
   'streak', 'profile', 'profileHistory', 'assessment', 'ability_test',
+  'debug_accounts', 'auth',
 ];
 
 void main() async {
