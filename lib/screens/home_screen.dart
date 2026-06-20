@@ -25,8 +25,35 @@ class HomeScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
 
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
+      body: Stack(
+        children: [
+          // Decorative accent blobs
+          Positioned(top: -80, right: -60,
+            child: Container(
+              width: 200, height: 200,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  colors: [AppColors.primary.withAlpha(18), Colors.transparent],
+                  begin: Alignment.topLeft, end: Alignment.bottomRight,
+                ),
+              ),
+            ),
+          ),
+          Positioned(bottom: -40, left: -40,
+            child: Container(
+              width: 140, height: 140,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  colors: [AppColors.secondary.withAlpha(12), Colors.transparent],
+                  begin: Alignment.topRight, end: Alignment.bottomLeft,
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,6 +113,8 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ),
+      ],
+    ),
     );
   }
 }
