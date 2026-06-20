@@ -31,6 +31,7 @@ class DualNBackGame extends BaseGame {
   final List<FloatingScore> _floatingScores = [];
 
   // Trial state
+  int _effectiveTrials = 0;
   final List<_Stimulus> _stimuli = [];
   int _currentTrial = 0;
   bool _isDisplaying = false;
@@ -94,6 +95,7 @@ class DualNBackGame extends BaseGame {
     gameState.reset();
     _stimuli.clear();
     _currentTrial = 0;
+    _effectiveTrials = 0;
     _isDisplaying = false;
     _inResponse = false;
     _inIsi = false;
@@ -108,14 +110,74 @@ class DualNBackGame extends BaseGame {
     _letterHits = _letterCorrectRejections =
         _letterFalseAlarms = _letterMisses = 0;
     _generateStimuli();
+    _effectiveTrials = _stimuli.length;
     _startTrial();
   }
 
   void _generateStimuli() {
-    for (int i = 0; i < _totalTrials; i++) {
-      final pos = _rng.nextInt(_gridSize * _gridSize);
-      final letter = _letters[_rng.nextInt(_letters.length)];
-      _stimuli.add(_Stimulus(position: pos, letter: letter, trialIndex: i));
+    _stimuli.clear();
+
+    // Standard Dual N-Back: 20 + n trials per block
+    // Of the 20 experimental trials: 4 pos-only, 4 letter-only, 2 dual, 10 non-target
+    // First N trials are filler (no target possible)
+    final experimentalCount = 20;
+    final totalCount = _nBack + experimentalCount;
+
+    // Step 1: generate the full list using standard distribution
+    // Target type assignment for the 20 experimental trials (indices nBack..nBack+19)
+    // 0 = non-target, 1 = pos-only, 2 = letter-only, 3 = dual
+    final targets = <int>[];
+    for (int i = 0; i < 4; i++) targets.add(1); // pos-only
+    for (int i = 0; i < 4; i++) targets.add(2); // letter-only
+    for (int i = 0; i < 2; i++) targets.add(3); // dual
+    for (int i = 0; i < 10; i++) targets.add(0); // non-target
+    targets.shuffle(_rng);
+
+    // Step 2: generate each trial with correct matching constraints
+    for (int i = 0; i < totalCount; i++) {
+      if (i < _nBack) {
+        // Filler trial (no match possible)
+        _stimuli.add(_Stimulus(
+          position: _rng.nextInt(_gridSize * _gridSize),
+          letter: _letters[_rng.nextInt(_letters.length)],
+          trialIndex: i,
+        ));
+      } else {
+        final targetType = targets[i - _nBack];
+        // Reference stimulus from N positions back
+        final ref = _stimuli[i - _nBack];
+        late int pos;
+        late String letter;
+
+        switch (targetType) {
+          case 1: // position-only match
+            pos = ref.position;
+            do { letter = _letters[_rng.nextInt(_letters.length)]; }
+            while (letter == ref.letter);
+            break;
+          case 2: // letter-only match
+            letter = ref.letter;
+            do { pos = _rng.nextInt(_gridSize * _gridSize); }
+            while (pos == ref.position);
+            break;
+          case 3: // dual match (both position + letter)
+            pos = ref.position;
+            letter = ref.letter;
+            break;
+          default: // non-target (neither matches)
+            do {
+              pos = _rng.nextInt(_gridSize * _gridSize);
+              letter = _letters[_rng.nextInt(_letters.length)];
+            } while (pos == ref.position || letter == ref.letter);
+            break;
+        }
+
+        _stimuli.add(_Stimulus(
+          position: pos,
+          letter: letter,
+          trialIndex: i,
+        ));
+      }
     }
   }
 
@@ -132,7 +194,7 @@ class DualNBackGame extends BaseGame {
   }
 
   void _startTrial() {
-    if (_currentTrial >= _totalTrials) {
+    if (_currentTrial >= _effectiveTrials) {
       finishGame();
       return;
     }
