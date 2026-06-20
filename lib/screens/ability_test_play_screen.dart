@@ -251,6 +251,15 @@ class _AbilityTestPlayScreenState
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded),
+            onPressed: () => _showQuitDialog(AppLocalizations.of(context)!),
+          ),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          foregroundColor: AppColors.text,
+        ),
         body: SafeArea(child: _buildBody(l)),
       ),
     );
