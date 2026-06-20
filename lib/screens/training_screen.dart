@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../models/cognitive_profile.dart';
 import '../providers/cognitive_provider.dart';
 import '../services/training_planner.dart';
@@ -18,12 +19,12 @@ class TrainingScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(l10n.trainingPlan),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: AppColors.text,
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -34,7 +35,7 @@ class TrainingScreen extends ConsumerWidget {
           ],
           _buildProfileSummary(context, profile),
           const SizedBox(height: 24),
-          Text(l10n.thisWeekPlan, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+          Text(l10n.thisWeekPlan, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text)),
           const SizedBox(height: 12),
           ...List.generate(displayPlan.length, (i) {
             final dayNames = [l10n.monday, l10n.tuesday, l10n.wednesday, l10n.thursday, l10n.friday];
@@ -87,24 +88,24 @@ class TrainingScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.grey.withAlpha(20))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(l10n.currentAbility, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+        Text(l10n.currentAbility, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.text)),
         const SizedBox(height: 10),
         ...dims.map((d) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Row(children: [
-            SizedBox(width: 50, child: Text(d.$2, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)))),
+            SizedBox(width: 50, child: Text(d.$2, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary))),
             const SizedBox(width: 8),
             Expanded(child: ClipRRect(
               borderRadius: BorderRadius.circular(3),
               child: LinearProgressIndicator(
                 value: d.$3 / 100.0,
                 backgroundColor: Colors.grey.withAlpha(15),
-                valueColor: AlwaysStoppedAnimation(d.$3 < 40 ? const Color(0xFFEF4444) : d.$3 < 70 ? const Color(0xFFF59E0B) : const Color(0xFF10B981)),
+                valueColor: AlwaysStoppedAnimation(d.$3 < 40 ? AppColors.error : d.$3 < 70 ? AppColors.warning : AppColors.success),
                 minHeight: 6,
               ),
             )),
             const SizedBox(width: 6),
-            SizedBox(width: 24, child: Text('${d.$3}', textAlign: TextAlign.right, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF1E293B)))),
+            SizedBox(width: 24, child: Text('${d.$3}', textAlign: TextAlign.right, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.text))),
           ]),
         )),
       ]),
@@ -119,15 +120,15 @@ class TrainingScreen extends ConsumerWidget {
       child: InkWell(
         onTap: () => context.goNamed('game', pathParameters: {'mode': rec.mode.name, 'level': '${rec.level}'}),
         child: Row(children: [
-          SizedBox(width: 40, child: Text(dayLabel, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF64748B)))),
+          SizedBox(width: 40, child: Text(dayLabel, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
           const SizedBox(width: 8),
           Container(padding: const EdgeInsets.all(6), decoration: BoxDecoration(color: rec.mode.color.withAlpha(20), borderRadius: BorderRadius.circular(8)), child: Icon(rec.mode.icon, size: 18, color: rec.mode.color)),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${rec.mode.localizedDisplayName(AppLocalizations.of(context)!)} Lv.${rec.level}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E293B))),
-            Text(resolveReason(rec.reason, AppLocalizations.of(context)!), style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+            Text('${rec.mode.localizedDisplayName(AppLocalizations.of(context)!)} Lv.${rec.level}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.text)),
+            Text(resolveReason(rec.reason, AppLocalizations.of(context)!), style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
           ])),
-          const Icon(Icons.chevron_right, size: 18, color: Color(0xFFCBD5E1)),
+          const Icon(Icons.chevron_right, size: 18, color: AppColors.disabled),
         ]),
       ),
     );

@@ -106,7 +106,7 @@ class ModeCard extends ConsumerWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEF4444).withAlpha(20),
+                            color: AppColors.error.withAlpha(20),
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: Text(
@@ -114,7 +114,7 @@ class ModeCard extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 8,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFFEF4444),
+                              color: AppColors.error,
                               letterSpacing: 0.5,
                             ),
                           ),

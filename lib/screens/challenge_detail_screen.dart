@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/challenge_provider.dart';
@@ -19,15 +20,15 @@ class ChallengeDetailScreen extends ConsumerWidget {
     final hasChallenge = challenge.code.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const AppColors.background,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.challengeDetail),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: const AppColors.text,
       ),
       body: !hasChallenge
-          ? Center(child: Text(AppLocalizations.of(context)!.challengeNotFound, style: const TextStyle(color: Color(0xFF94A3B8))))
+          ? Center(child: Text(AppLocalizations.of(context)!.challengeNotFound, style: const TextStyle(color: AppColors.textSecondary)))
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
@@ -75,10 +76,10 @@ class ChallengeDetailScreen extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF1E293B)))),
+          Expanded(child: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text))),
           Text(scoreText, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF6C63FF))),
           const SizedBox(width: 8),
-          Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) => Icon(i < stars ? Icons.star : Icons.star_border, size: 14, color: const Color(0xFFF59E0B)))),
+          Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) => Icon(i < stars ? Icons.star : Icons.star_border, size: 14, color: const AppColors.warning))),
         ],
       ),
     );
@@ -90,13 +91,13 @@ class ChallengeDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFF59E0B).withAlpha(40)),
+        border: Border.all(color: const AppColors.warning.withAlpha(40)),
       ),
       child: Row(
         children: [
-          const Icon(Icons.hourglass_empty, size: 20, color: Color(0xFFF59E0B)),
+          const Icon(Icons.hourglass_empty, size: 20, color: AppColors.warning),
           const SizedBox(width: 8),
-          Text(AppLocalizations.of(context)!.waitingResponse, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+          Text(AppLocalizations.of(context)!.waitingResponse, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -116,8 +117,8 @@ class ChallengeDetailScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppLocalizations.of(context)!.shareCode, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
-                Text(c.code, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E293B), letterSpacing: 2)),
+                Text(AppLocalizations.of(context)!.shareCode, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                Text(c.code, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text, letterSpacing: 2)),
               ],
             ),
           ),

@@ -40,7 +40,7 @@ class SettingsScreen extends ConsumerWidget {
                   title: Text(auth.isAuthenticated ? (auth.displayName ?? auth.email ?? l.userSection) : l.loginAccount),
                   subtitle: Text(
                     auth.isAuthenticated ? (auth.email ?? '') : '${l.bindEmail}，${l.syncData}',
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                   ),
                   trailing: auth.isAuthenticated
                     ? TextButton(
@@ -62,7 +62,7 @@ class SettingsScreen extends ConsumerWidget {
                         },
                         child: Text(l.logoutBtn, style: const TextStyle(color: Colors.red, fontSize: 13)),
                       )
-                    : const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+                    : const Icon(Icons.chevron_right, color: AppColors.disabled),
                   onTap: auth.isAuthenticated ? null : () => context.push('/login'),
                 ),
                 const Divider(height: 1, color: AppColors.border),
@@ -86,10 +86,10 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const Divider(height: 1, color: AppColors.border),
             ListTile(
-              leading: const Icon(Icons.science_outlined, color: Color(0xFF8B5CF6)),
+              leading: const Icon(Icons.science_outlined, color: AppColors.secondary),
               title: Text(l.scienceTitle),
-              subtitle: Text(l.scienceDescription, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
-              trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+              subtitle: Text(l.scienceDescription, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+              trailing: const Icon(Icons.chevron_right, color: AppColors.disabled),
               onTap: () => context.push('/science'),
             ),
             const Divider(height: 1, color: AppColors.border),
@@ -101,10 +101,10 @@ class SettingsScreen extends ConsumerWidget {
                   orElse: () => languageOptions[0],
                 );
                 return ListTile(
-                  leading: const Icon(Icons.language, color: Color(0xFF8B5CF6)),
+                  leading: const Icon(Icons.language, color: AppColors.secondary),
                   title: Text(l.selectLanguage),
-                  subtitle: Text(currentLang.label, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
-                  trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+                  subtitle: Text(currentLang.label, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                  trailing: const Icon(Icons.chevron_right, color: AppColors.disabled),
                   onTap: () => _showLanguagePicker(context, ref),
                 );
               },
@@ -131,15 +131,15 @@ class SettingsScreen extends ConsumerWidget {
             const Divider(height: 1, color: AppColors.border),
             const SizedBox(height: 8),
             ListTile(
-              leading: const Icon(Icons.privacy_tip_outlined, color: Color(0xFF64748B)),
+              leading: const Icon(Icons.privacy_tip_outlined, color: AppColors.textSecondary),
               title: Text(l.privacyPolicy, style: const TextStyle(fontSize: 15)),
-              trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+              trailing: const Icon(Icons.chevron_right, color: AppColors.disabled),
               onTap: () => context.push('/legal?policy=true'),
             ),
             ListTile(
-              leading: const Icon(Icons.description_outlined, color: Color(0xFF64748B)),
+              leading: const Icon(Icons.description_outlined, color: AppColors.textSecondary),
               title: Text(l.termsOfService, style: const TextStyle(fontSize: 15)),
-              trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
+              trailing: const Icon(Icons.chevron_right, color: AppColors.disabled),
               onTap: () => context.push('/legal?showTerms=true'),
             ),
             // ── Debug: Test Account Switcher ──
@@ -151,17 +151,17 @@ class SettingsScreen extends ConsumerWidget {
                 final profiles = acct.profiles;
                 final activeId = acct.activeProfileId;
                 return ExpansionTile(
-                  leading: const Icon(Icons.bug_report, color: Color(0xFFEF4444)),
+                  leading: const Icon(Icons.bug_report, color: AppColors.error),
                   title: Text('Test Accounts (${profiles.length})',
                     style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                   subtitle: Text(activeId != null ? 'Active: ${activeId.substring(0, 20)}…' : 'No active',
-                    style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                   initiallyExpanded: false,
                   children: [
                     if (profiles.isEmpty)
                       const Padding(
                         padding: EdgeInsets.all(12),
-                        child: Text('No test accounts yet', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
+                        child: Text('No test accounts yet', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                       ),
                     ...profiles.map((p) {
                       final isActive = p.id == activeId;
@@ -169,13 +169,13 @@ class SettingsScreen extends ConsumerWidget {
                         dense: true,
                         leading: Icon(
                           isActive ? Icons.radio_button_checked : Icons.radio_button_off,
-                          color: isActive ? const Color(0xFF6C63FF) : const Color(0xFF94A3B8),
+                          color: isActive ? const Color(0xFF6C63FF) : AppColors.textSecondary,
                           size: 20,
                         ),
                         title: Text(p.id.length > 24 ? '${p.id.substring(0, 24)}…' : p.id,
                           style: TextStyle(fontSize: 13, fontWeight: isActive ? FontWeight.w600 : FontWeight.normal)),
                         subtitle: Text(p.createdAt.toString().substring(0, 10),
-                          style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -187,7 +187,7 @@ class SettingsScreen extends ConsumerWidget {
                                 },
                               ),
                             IconButton(
-                              icon: const Icon(Icons.delete_outline, size: 18, color: Color(0xFFEF4444)),
+                              icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.error),
                               onPressed: () => ref.read(debugAccountsProvider.notifier).removeProfile(p.id),
                             ),
                           ],

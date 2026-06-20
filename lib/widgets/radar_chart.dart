@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 
 /// A pentagon radar (spider) chart for the 5 cognitive dimensions.
@@ -77,7 +78,7 @@ class _RadarPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
 
     final labelPaint = Paint()
-      ..color = const Color(0xFF64748B)
+      ..color = AppColors.textSecondary
       ..style = PaintingStyle.fill;
 
     // Draw background pentagons (4 levels)
@@ -155,7 +156,7 @@ class _RadarPainter extends CustomPainter {
         style: const TextStyle(
           fontSize: 26,
           fontWeight: FontWeight.w800,
-          color: Color(0xFF1E293B),
+          color: AppColors.text,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -168,7 +169,7 @@ class _RadarPainter extends CustomPainter {
         text: centerLabel,
         style: const TextStyle(
           fontSize: 12,
-          color: Color(0xFF94A3B8),
+          color: AppColors.textSecondary,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -184,7 +185,7 @@ class _RadarPainter extends CustomPainter {
         style: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF64748B),
+          color: AppColors.textSecondary,
         ),
       ),
       textDirection: TextDirection.ltr,

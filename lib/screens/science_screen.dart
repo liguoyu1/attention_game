@@ -35,7 +35,7 @@ class ScienceScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: const Color(0xFF8B5CF6).withAlpha(10), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: AppColors.secondary.withAlpha(10), borderRadius: BorderRadius.circular(12)),
             child: Text(l.scienceFooter,
               style: const TextStyle(fontSize: 13, color: Color(0xFF475569), height: 1.6)),
           ),
@@ -60,7 +60,7 @@ class _ScienceCard extends StatelessWidget {
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: AppColors.text)),
           const SizedBox(height: 2),
-          Text(author, style: const TextStyle(fontSize: 11, color: Color(0xFF8B5CF6), fontWeight: FontWeight.w500)),
+          Text(author, style: const TextStyle(fontSize: 11, color: AppColors.secondary, fontWeight: FontWeight.w500)),
           const SizedBox(height: 4),
           Text(desc, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.5)),
         ])),

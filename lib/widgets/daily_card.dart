@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/daily_provider.dart';
@@ -23,11 +24,11 @@ class DailyCard extends ConsumerWidget {
     debugPrint('🟢 [DailyCard.build] completed=${challenge.completed}, extraAttemptUsed=$extraAttemptUsed, showAdButton=$showAdButton, score=${challenge.score}, stars=${challenge.stars}, mode=${challenge.mode.name}, level=${challenge.level}, compact=$compact');
 
     final bgColors = challenge.completed
-        ? [const Color(0xFF10B981).withAlpha(18), const Color(0xFF059669).withAlpha(10)]
-        : [const Color(0xFF1E293B), const Color(0xFF334155)];
+        ? [AppColors.success.withAlpha(18), AppColors.modeDualNBack.withAlpha(10)]
+        : [AppColors.text, AppColors.text];
     final shadowColor = (challenge.completed
-            ? const Color(0xFF10B981)
-            : const Color(0xFF1E293B))
+            ? AppColors.success
+            : AppColors.text)
         .withAlpha(40);
 
     if (compact) {
@@ -65,7 +66,7 @@ class DailyCard extends ConsumerWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   color: challenge.completed
-                      ? const Color(0xFF10B981).withAlpha(35)
+                      ? AppColors.success.withAlpha(35)
                       : Colors.white.withAlpha(20),
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -74,8 +75,8 @@ class DailyCard extends ConsumerWidget {
                       ? Icons.emoji_events_rounded
                       : Icons.auto_awesome_rounded,
                   color: challenge.completed
-                      ? const Color(0xFF10B981)
-                      : const Color(0xFFF59E0B),
+                      ? AppColors.success
+                      : AppColors.warning,
                   size: 22,
                 ),
               ),
@@ -119,14 +120,14 @@ class DailyCard extends ConsumerWidget {
                         : Container(
                             padding: const EdgeInsets.symmetric(vertical: 6),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF59E0B).withAlpha(30),
+                              color: AppColors.warning.withAlpha(30),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Center(
                               child: Text(
                                 l.dailyNew,
                                 style: const TextStyle(
-                                  color: Color(0xFFF59E0B),
+                                  color: AppColors.warning,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -173,7 +174,7 @@ class DailyCard extends ConsumerWidget {
               height: 52,
               decoration: BoxDecoration(
                 color: challenge.completed
-                    ? const Color(0xFF10B981).withAlpha(35)
+                    ? AppColors.success.withAlpha(35)
                     : Colors.white.withAlpha(20),
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -182,8 +183,8 @@ class DailyCard extends ConsumerWidget {
                     ? Icons.emoji_events_rounded
                     : Icons.auto_awesome_rounded,
                 color: challenge.completed
-                    ? const Color(0xFF10B981)
-                    : const Color(0xFFF59E0B),
+                    ? AppColors.success
+                    : AppColors.warning,
                 size: 26,
               ),
             ),
@@ -210,16 +211,16 @@ class DailyCard extends ConsumerWidget {
                         ),
                         decoration: BoxDecoration(
                           color: challenge.completed
-                              ? const Color(0xFF10B981).withAlpha(40)
-                              : const Color(0xFFF59E0B).withAlpha(40),
+                              ? AppColors.success.withAlpha(40)
+                              : AppColors.warning.withAlpha(40),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           challenge.completed ? l.completed : l.dailyNew,
                           style: TextStyle(
                             color: challenge.completed
-                                ? const Color(0xFF10B981)
-                                : const Color(0xFFF59E0B),
+                                ? AppColors.success
+                                : AppColors.warning,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.5,
@@ -235,13 +236,13 @@ class DailyCard extends ConsumerWidget {
                         _ScoreChip(
                           icon: Icons.bolt_rounded,
                           value: '${challenge.score}',
-                          color: const Color(0xFFF59E0B),
+                          color: AppColors.warning,
                         ),
                         const SizedBox(width: 10),
                         _ScoreChip(
                           icon: Icons.star_rounded,
                           value: '${challenge.stars ?? 0}/3',
-                          color: const Color(0xFFF59E0B),
+                          color: AppColors.warning,
                         ),
                         const Spacer(),
                         if (showAdButton)
@@ -300,7 +301,7 @@ class DailyCard extends ConsumerWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: challenge.completed
-                    ? const Color(0xFF10B981).withAlpha(35)
+                    ? AppColors.success.withAlpha(35)
                     : Colors.white.withAlpha(15),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -309,7 +310,7 @@ class DailyCard extends ConsumerWidget {
                     ? Icons.check_rounded
                     : Icons.arrow_forward_rounded,
                 color: challenge.completed
-                    ? const Color(0xFF10B981)
+                    ? AppColors.success
                     : Colors.white.withAlpha(180),
                 size: 20,
               ),
@@ -323,7 +324,7 @@ class DailyCard extends ConsumerWidget {
   Widget _buildWatchAdButton(
       BuildContext context, WidgetRef ref, {required bool compact}) {
     final l = AppLocalizations.of(context)!;
-    final accentColor = const Color(0xFF059669);
+    final accentColor = AppColors.modeDualNBack;
     return GestureDetector(
       onTap: () => _watchAdForDaily(context, ref),
       child: Container(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../core/constants.dart';
 import '../models/cognitive_profile.dart';
 import '../providers/cognitive_provider.dart';
 import '../services/cognitive_age.dart';
@@ -37,12 +38,12 @@ class ProfileScreen extends ConsumerWidget {
         : <dynamic>[];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.brainScore),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: AppColors.text,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -57,14 +58,14 @@ class ProfileScreen extends ConsumerWidget {
               '${profile.overall.round()} / 100',
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF94A3B8),
+                color: AppColors.textSecondary,
               ),
             ),
             Text(
                 '${AppLocalizations.of(context)!.recentUpdate} ${_formatDate(profile.lastUpdated)}',
                 style: const TextStyle(
                   fontSize: 11,
-                  color: Color(0xFFCBD5E1),
+                  color: AppColors.disabled,
                 ),
               ),
             const SizedBox(height: 16),
@@ -91,7 +92,7 @@ class ProfileScreen extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF1E293B),
+                    color: AppColors.text,
                   ),
                 ),
               ),
@@ -189,10 +190,10 @@ class _DimensionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final pct = dim.score / 100.0;
     final color = pct >= 0.7
-        ? const Color(0xFF10B981)
+        ? AppColors.success
         : pct >= 0.4
-            ? const Color(0xFFF59E0B)
-            : const Color(0xFFEF4444);
+            ? AppColors.warning
+            : AppColors.error;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -213,7 +214,7 @@ class _DimensionCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF1E293B),
+                color: AppColors.text,
               ),
             ),
           ),
@@ -279,7 +280,7 @@ class _TrendChart extends StatelessWidget {
                       weekLabel,
                       style: const TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ),

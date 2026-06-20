@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 
 /// Privacy policy and terms of service screen.
@@ -10,12 +11,12 @@ class LegalScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(showTerms ? l.termsOfService : l.privacyPolicy),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: AppColors.text,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -24,7 +25,7 @@ class LegalScreen extends StatelessWidget {
           children: [
             Text(
               showTerms ? l.termsOfService : l.privacyPolicy,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF1E293B)),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.text),
             ),
             const SizedBox(height: 16),
             if (showTerms) _termsContent(l) else _privacyContent(l),
@@ -43,7 +44,7 @@ class LegalScreen extends StatelessWidget {
         _section(l.legalContact, l.legalContactBody),
         const SizedBox(height: 24),
         Text(l.legalLastUpdated,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
       ],
     );
   }
@@ -57,7 +58,7 @@ class LegalScreen extends StatelessWidget {
         _section(l.legalLimitation, l.legalLimitationBody),
         const SizedBox(height: 24),
         Text(l.legalLastUpdated,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
       ],
     );
   }
@@ -70,7 +71,7 @@ class LegalScreen extends StatelessWidget {
         children: [
           Text(title,
             style: const TextStyle(
-              fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E293B)
+              fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text
             ),
           ),
           const SizedBox(height: 6),

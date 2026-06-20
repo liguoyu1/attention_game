@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/streak_provider.dart';
 import '../services/ad_config.dart';
@@ -63,7 +64,7 @@ class StreakCard extends ConsumerWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF1E293B),
+                    color: AppColors.text,
                   ),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
@@ -109,20 +110,20 @@ class _FreezeBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFF3B82F6).withAlpha(20),
+        color: AppColors.primary.withAlpha(20),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.ac_unit_rounded, size: 14, color: Color(0xFF3B82F6)),
+          const Icon(Icons.ac_unit_rounded, size: 14, color: AppColors.primary),
           const SizedBox(width: 3),
           Text(
             '${l.freeze} $count',
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF3B82F6),
+              color: AppColors.primary,
             ),
           ),
         ],

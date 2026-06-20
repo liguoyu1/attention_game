@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../providers/ability_test_provider.dart';
 import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
@@ -25,12 +26,12 @@ class AssessmentScreen extends ConsumerWidget {
     final canWatchAd = hasCompletedToday && !extraAttemptUsed;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const AppColors.background,
       appBar: AppBar(
         title: Text(l.abilityAssessment),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: const AppColors.text,
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -41,7 +42,7 @@ class AssessmentScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF8B5CF6), Color(0xFF6C63FF)],
+                  colors: [AppColors.secondary, Color(0xFF6C63FF)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -82,7 +83,7 @@ class AssessmentScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFEF3C7),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFF59E0B).withAlpha(80)),
+                  border: Border.all(color: const AppColors.warning.withAlpha(80)),
                 ),
                 child: Row(
                   children: [
@@ -109,7 +110,7 @@ class AssessmentScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFEF3C7),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFF59E0B).withAlpha(80)),
+                  border: Border.all(color: const AppColors.warning.withAlpha(80)),
                 ),
                 child: Row(
                   children: [
@@ -136,7 +137,7 @@ class AssessmentScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFEDE9FE),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFF8B5CF6).withAlpha(60)),
+                  border: Border.all(color: const AppColors.secondary.withAlpha(60)),
                 ),
                 child: Row(
                   children: [
@@ -173,7 +174,7 @@ class AssessmentScreen extends ConsumerWidget {
                     ),
                   ),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFFF59E0B),
+                    backgroundColor: const AppColors.warning,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -295,7 +296,7 @@ class _Bullet extends StatelessWidget {
             text,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF1E293B),
+              color: AppColors.text,
             ),
           ),
         ],

@@ -112,7 +112,7 @@ class LevelSelectScreen extends ConsumerWidget {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEF4444),
+                              color: AppColors.error,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(AppLocalizations.of(context)!.recommended,
@@ -209,7 +209,7 @@ class _AdUnlockBanner extends ConsumerWidget {
           gradient: LinearGradient(
             colors: [
               const Color(0xFF6366F1).withAlpha(30),
-              const Color(0xFF8B5CF6).withAlpha(20),
+              AppColors.secondary.withAlpha(20),
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

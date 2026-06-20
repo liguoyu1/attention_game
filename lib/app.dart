@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'core/constants.dart';
 import 'core/theme.dart';
 import 'i18n/app_localizations.dart';
 import 'models/game_mode.dart';
@@ -178,8 +179,9 @@ class _ErrorBoundary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Material(
-      color: const Color(0xFFF8FAFC),
+      color: AppColors.background,
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -190,15 +192,15 @@ class _ErrorBoundary extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 '出了点问题',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700, color: const Color(0xFF1E293B),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700, color: AppColors.text,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 '应用遇到了意外错误，请重启应用。',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: const Color(0xFF64748B), fontSize: 14),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
               ),
               const SizedBox(height: 24),
               FilledButton.icon(
@@ -206,7 +208,7 @@ class _ErrorBoundary extends StatelessWidget {
                 icon: const Icon(Icons.refresh_rounded),
                 label: const Text('重新启动'),
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF6C63FF),
+                  backgroundColor: theme.colorScheme.primary,
                 ),
               ),
             ],

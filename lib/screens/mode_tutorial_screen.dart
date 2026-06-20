@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
@@ -179,7 +180,7 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
             style: const TextStyle(
               fontSize: 15,
               height: 1.6,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 28),
@@ -221,13 +222,13 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFF59E0B).withAlpha(15),
+              color: AppColors.warning.withAlpha(15),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFF59E0B).withAlpha(30)),
+              border: Border.all(color: AppColors.warning.withAlpha(30)),
             ),
             child: Row(
               children: [
-                const Icon(Icons.lightbulb_rounded, color: Color(0xFFF59E0B), size: 22),
+                const Icon(Icons.lightbulb_rounded, color: AppColors.warning, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -313,7 +314,7 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
               style: const TextStyle(
                 fontSize: 14,
                 height: 1.5,
-                color: Color(0xFFCBD5E1),
+                color: AppColors.disabled,
               ),
             ),
           ),

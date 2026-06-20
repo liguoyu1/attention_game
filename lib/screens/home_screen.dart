@@ -798,10 +798,10 @@ class _StreakSummarySheet extends StatelessWidget {
           Container(
             width: 72, height: 72,
             decoration: BoxDecoration(
-              color: const Color(0xFF10B981).withAlpha(20),
+              color: AppColors.success.withAlpha(20),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Icon(Icons.check_circle_rounded, size: 40, color: Color(0xFF10B981)),
+            child: const Icon(Icons.check_circle_rounded, size: 40, color: AppColors.success),
           ),
           const SizedBox(height: 16),
           Text(
@@ -852,16 +852,16 @@ class _StreakSummarySheet extends StatelessWidget {
                           width: 36, height: 36,
                           decoration: BoxDecoration(
                             color: checked
-                                ? const Color(0xFF10B981).withAlpha(20)
+                                ? AppColors.success.withAlpha(20)
                                 : AppColors.border.withAlpha(60),
                             borderRadius: BorderRadius.circular(10),
                             border: checked
-                                ? Border.all(color: const Color(0xFF10B981).withAlpha(80))
+                                ? Border.all(color: AppColors.success.withAlpha(80))
                                 : null,
                           ),
                           child: Center(
                             child: checked
-                                ? const Icon(Icons.check, size: 18, color: Color(0xFF10B981))
+                                ? const Icon(Icons.check, size: 18, color: AppColors.success)
                                 : Text(
                                     weekdayLabels[i],
                                     style: const TextStyle(
@@ -883,7 +883,7 @@ class _StreakSummarySheet extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.emoji_events_rounded, size: 18, color: Color(0xFFF59E0B)),
+              const Icon(Icons.emoji_events_rounded, size: 18, color: AppColors.warning),
               const SizedBox(width: 6),
               Text(
                 l.longestRecord(longestStreak),

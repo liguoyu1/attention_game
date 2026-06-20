@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/cognitive_provider.dart';
 import '../services/training_planner.dart';
@@ -33,7 +34,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFF8B5CF6).withAlpha(25)),
+          border: Border.all(color: AppColors.secondary.withAlpha(25)),
         ),
         child: Row(
           children: [
@@ -41,10 +42,10 @@ class TrainingRecommendationCard extends ConsumerWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFF8B5CF6).withAlpha(20),
+                color: AppColors.secondary.withAlpha(20),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.auto_awesome, size: 18, color: Color(0xFF8B5CF6)),
+              child: const Icon(Icons.auto_awesome, size: 18, color: AppColors.secondary),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -55,7 +56,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
                     l.todayRecommendation,
                     style: const TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -65,7 +66,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF1E293B),
+                      color: AppColors.text,
                     ),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
@@ -74,7 +75,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
                     resolveReason(rec.reason, l),
                     style: const TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                     ),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
@@ -82,7 +83,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1), size: 20),
+            const Icon(Icons.chevron_right, color: AppColors.disabled, size: 20),
           ],
         ),
       ),

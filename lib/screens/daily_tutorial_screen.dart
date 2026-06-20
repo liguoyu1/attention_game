@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../providers/daily_provider.dart';
@@ -63,7 +64,7 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
                   height: 8,
                   decoration: BoxDecoration(
                     color: _currentPage == i
-                        ? const Color(0xFFF59E0B)
+                        ? AppColors.warning
                         : Colors.white24,
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -91,7 +92,7 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
                         )
                     : () => _enterDailyChallenge(),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF59E0B),
+                  backgroundColor: AppColors.warning,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -131,15 +132,15 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
             width: 88,
             height: 88,
             decoration: BoxDecoration(
-              color: const Color(0xFFF59E0B).withAlpha(30),
+              color: AppColors.warning.withAlpha(30),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(
-                color: const Color(0xFFF59E0B).withAlpha(60),
+                color: AppColors.warning.withAlpha(60),
                 width: 2,
               ),
             ),
             child: const Icon(Icons.auto_awesome_rounded,
-                size: 44, color: Color(0xFFF59E0B)),
+                size: 44, color: AppColors.warning),
           ),
           const SizedBox(height: 28),
           Text(
@@ -155,7 +156,7 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFFF59E0B).withAlpha(25),
+              color: AppColors.warning.withAlpha(25),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -163,7 +164,7 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFF59E0B),
+                color: AppColors.warning,
               ),
             ),
           ),
@@ -174,14 +175,14 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
             style: const TextStyle(
               fontSize: 15,
               height: 1.6,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 28),
           _buildBenefitChip(
             icon: Icons.emoji_events_rounded,
             label: l.dailyTutorialBenefit,
-            color: const Color(0xFFF59E0B),
+            color: AppColors.warning,
           ),
         ],
       ),
@@ -212,23 +213,23 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
             return _buildStepCard(
               entry.key + 1,
               entry.value,
-              const Color(0xFFF59E0B),
+              AppColors.warning,
             );
           }),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFF59E0B).withAlpha(15),
+              color: AppColors.warning.withAlpha(15),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFFF59E0B).withAlpha(30),
+                color: AppColors.warning.withAlpha(30),
               ),
             ),
             child: Row(
               children: [
                 const Icon(Icons.lightbulb_rounded,
-                    color: Color(0xFFF59E0B), size: 22),
+                    color: AppColors.warning, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -326,7 +327,7 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
               style: const TextStyle(
                 fontSize: 14,
                 height: 1.5,
-                color: Color(0xFFCBD5E1),
+                color: AppColors.disabled,
               ),
             ),
           ),

@@ -472,7 +472,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           Container(
             width: double.infinity, padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: const LinearGradient(colors: [Color(0xFF6366F1), AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Column(
@@ -503,7 +503,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
                 // Refresh screen to start bonus session
               },
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF8B5CF6),
+                backgroundColor: const AppColors.secondary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
               child: Text('${l.abilityAssessment}（+）', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

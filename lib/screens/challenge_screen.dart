@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../providers/challenge_provider.dart';
 import '../models/challenge.dart';
 import '../i18n/app_localizations.dart';
@@ -13,12 +14,12 @@ class ChallengeScreen extends ConsumerWidget {
     final state = ref.watch(challengeProvider);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const AppColors.background,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.friendChallenge),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: const AppColors.text,
       ),
       body: state.loading
           ? const Center(child: CircularProgressIndicator())
@@ -30,13 +31,13 @@ class ChallengeScreen extends ConsumerWidget {
                 const SizedBox(height: 20),
 
                 // My challenges
-                Text(AppLocalizations.of(context)!.myChallenges, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+                Text(AppLocalizations.of(context)!.myChallenges, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text)),
                 const SizedBox(height: 8),
 
                 if (state.challenges.isEmpty)
                   Padding(
                     padding: EdgeInsets.all(24),
-                    child: Center(child: Text(AppLocalizations.of(context)!.noChallenges, style: TextStyle(color: Color(0xFF94A3B8)))),
+                    child: Center(child: Text(AppLocalizations.of(context)!.noChallenges, style: TextStyle(color: AppColors.textSecondary))),
                   )
                 else
                   ...state.challenges.map((c) => _ChallengeCard(challenge: c)),
@@ -72,7 +73,7 @@ class _EnterCodeCardState extends State<_EnterCodeCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppLocalizations.of(context)!.enterShareCode, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+          Text(AppLocalizations.of(context)!.enterShareCode, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -132,24 +133,24 @@ class _ChallengeCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: isPending ? const Color(0xFFF59E0B).withAlpha(20) : const Color(0xFF10B981).withAlpha(20),
+                    color: isPending ? const AppColors.warning.withAlpha(20) : const AppColors.success.withAlpha(20),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     isPending ? AppLocalizations.of(context)!.pendingAccept : AppLocalizations.of(context)!.ended,
-                    style: TextStyle(fontSize: 11, color: isPending ? const Color(0xFFF59E0B) : const Color(0xFF10B981)),
+                    style: TextStyle(fontSize: 11, color: isPending ? const AppColors.warning : const AppColors.success),
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text('${challenge.mode} Lv.${challenge.level}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E293B))),
+                Text('${challenge.mode} Lv.${challenge.level}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.text)),
               ],
             ),
             const SizedBox(height: 6),
             Row(
               children: [
-                const Icon(Icons.person_outline, size: 14, color: Color(0xFF94A3B8)),
+                const Icon(Icons.person_outline, size: 14, color: AppColors.textSecondary),
                 const SizedBox(width: 4),
-                Text(challenge.challengeeId == null ? AppLocalizations.of(context)!.waitingOpponent : AppLocalizations.of(context)!.hasOpponent, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                Text(challenge.challengeeId == null ? AppLocalizations.of(context)!.waitingOpponent : AppLocalizations.of(context)!.hasOpponent, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                 const Spacer(),
                 Text('${challenge.challengerScore}${AppLocalizations.of(context)!.scoreUnit}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF6C63FF))),
               ],

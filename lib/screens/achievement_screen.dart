@@ -77,8 +77,8 @@ class AchievementScreen extends ConsumerWidget {
                 leading: Icon(
                   isUnlocked ? Icons.check_circle : Icons.lock_outline,
                   color: isUnlocked
-                      ? const Color(0xFF10B981)
-                      : const Color(0xFF64748B),
+                      ? const AppColors.success
+                      : const AppColors.textSecondary,
                 ),
                 title: Text(
                   def.localizedTitle(l10n),
@@ -95,7 +95,7 @@ class AchievementScreen extends ConsumerWidget {
                 ),
                 trailing: isUnlocked
                     ? Icon(Icons.auto_awesome,
-                        size: 16, color: const Color(0xFFF59E0B))
+                        size: 16, color: const AppColors.warning)
                     : null,
               );
             },

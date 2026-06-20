@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../core/constants.dart';
 import '../providers/tournament_provider.dart';
 import '../models/tournament.dart';
 import '../i18n/app_localizations.dart';
@@ -16,12 +17,12 @@ class TournamentScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(l10n.weeklyTournament),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: AppColors.text,
       ),
       body: state.loading
           ? const Center(child: CircularProgressIndicator())
@@ -30,7 +31,7 @@ class TournamentScreen extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(state.error!, style: const TextStyle(color: Color(0xFF94A3B8))),
+                      Text(state.error!, style: const TextStyle(color: AppColors.textSecondary)),
                       const SizedBox(height: 12),
                       FilledButton(
                         onPressed: () => ref.read(tournamentProvider.notifier).refresh(),
@@ -48,12 +49,12 @@ class TournamentScreen extends ConsumerWidget {
                       const SizedBox(height: 20),
                       if (my != null) _buildMyEntry(l10n, my),
                       if (my != null) const SizedBox(height: 20),
-                      Text(l10n.leaderboard, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+                      Text(l10n.leaderboard, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text)),
                       const SizedBox(height: 8),
                       if (state.leaderboard.isEmpty)
                         Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Center(child: Text(l10n.noParticipants, style: const TextStyle(color: Color(0xFF94A3B8)))),
+                          child: Center(child: Text(l10n.noParticipants, style: const TextStyle(color: AppColors.textSecondary))),
                         )
                       else
                         ...List.generate(state.leaderboard.length, (i) => _buildLeaderboardRow(l10n, state.leaderboard[i], i)),
@@ -103,8 +104,8 @@ class TournamentScreen extends ConsumerWidget {
             child: Center(child: Text('#${my.rank}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)))),
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l10n.myScore, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
-            Text('${my.score}${l10n.scoreUnit}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+            Text(l10n.myScore, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+            Text('${my.score}${l10n.scoreUnit}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.text)),
           ])),
           _starRow(my.stars),
         ],
@@ -124,12 +125,12 @@ class TournamentScreen extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          SizedBox(width: 28, child: Text('${entry.rank}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: entry.rank <= 3 ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8)))),
+          SizedBox(width: 28, child: Text('${entry.rank}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: entry.rank <= 3 ? AppColors.warning : AppColors.textSecondary))),
           const SizedBox(width: 8),
-          Container(width: 8, height: 8, decoration: BoxDecoration(color: isMe ? const Color(0xFF6C63FF) : const Color(0xFFCBD5E1), shape: BoxShape.circle)),
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: isMe ? const Color(0xFF6C63FF) : AppColors.disabled, shape: BoxShape.circle)),
           const SizedBox(width: 8),
-          Expanded(child: Text(isMe ? l10n.me : '${l10n.player} ${entry.playerId.substring(0, 6)}', style: TextStyle(fontSize: 13, fontWeight: isMe ? FontWeight.w700 : FontWeight.w500, color: isMe ? const Color(0xFF6C63FF) : const Color(0xFF1E293B)))),
-          Text('${entry.score}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+          Expanded(child: Text(isMe ? l10n.me : '${l10n.player} ${entry.playerId.substring(0, 6)}', style: TextStyle(fontSize: 13, fontWeight: isMe ? FontWeight.w700 : FontWeight.w500, color: isMe ? const Color(0xFF6C63FF) : AppColors.text))),
+          Text('${entry.score}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.text)),
         ],
       ),
     );
@@ -137,6 +138,6 @@ class TournamentScreen extends ConsumerWidget {
 
   Widget _starRow(int stars) {
     return Row(mainAxisSize: MainAxisSize.min,
-      children: List.generate(3, (i) => Icon(i < stars ? Icons.star : Icons.star_border, size: 14, color: const Color(0xFFF59E0B))));
+      children: List.generate(3, (i) => Icon(i < stars ? Icons.star : Icons.star_border, size: 14, color: AppColors.warning)));
   }
 }
