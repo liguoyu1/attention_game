@@ -164,14 +164,6 @@ class AppTheme {
           vertical: AppLayout.paddingXs,
         ),
       ),
-
-      // ─── Progress Indicator ───────────────────────────
-      linearProgressIndicatorTheme: LinearProgressIndicatorThemeData(
-        backgroundColor: AppColors.border,
-        color: AppColors.primary,
-        minHeight: 6,
-        borderRadius: BorderRadius.circular(3),
-      ),
     );
   }
 
@@ -326,12 +318,6 @@ class AppTheme {
         ),
       ),
 
-      linearProgressIndicatorTheme: LinearProgressIndicatorThemeData(
-        backgroundColor: AppColorsDark.surfaceVariant,
-        color: AppColors.primary,
-        minHeight: 6,
-        borderRadius: BorderRadius.circular(3),
-      ),
     );
   }
 

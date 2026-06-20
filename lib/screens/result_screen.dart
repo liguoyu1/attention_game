@@ -13,6 +13,7 @@ import '../providers/challenge_provider.dart';
 import '../services/cognitive_age.dart';
 import '../widgets/star_rating.dart';
 import '../widgets/gradient_button.dart';
+import '../widgets/banner_ad_widget.dart';
 import '../i18n/app_localizations.dart';
 
 class ResultScreen extends ConsumerStatefulWidget {
@@ -151,6 +152,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                 ),
               ),
 
+              const SizedBox(height: 12),
+
+              // ─── Banner Ad ───
+              const BannerAdWidget(),
               const SizedBox(height: 12),
 
               // ─── 大脑年龄变化 ───

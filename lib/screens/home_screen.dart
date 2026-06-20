@@ -175,8 +175,12 @@ class _HomeHeader extends ConsumerWidget {
       );
       return;
     }
-    // 执行打卡
-    ref.read(streakProvider.notifier).checkIn();
+
+    // 执行打卡前先保存 canRepairYesterday 状态（checkIn 后 lastLoginDate 变为今天，diff=0）
+    final notifier = ref.read(streakProvider.notifier);
+    final canRepair = notifier.canRepairYesterday;
+    notifier.checkIn();
+
     // 刷新后的数据
     final updatedInfo = ref.read(streakInfoProvider);
     final milestone = MilestoneData.hit(updatedInfo.currentStreak, MilestoneData.defaults);
@@ -188,7 +192,7 @@ class _HomeHeader extends ConsumerWidget {
         streakDays: updatedInfo.currentStreak,
         longestStreak: updatedInfo.longestStreak,
         milestone: milestone,
-        canRepairYesterday: updatedInfo.canRepairYesterday,
+        canRepairYesterday: canRepair,
       ),
     );
   }

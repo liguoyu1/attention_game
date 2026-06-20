@@ -34,7 +34,10 @@ class AbilityTestCard extends ConsumerWidget {
           ),
         ),
         child: GestureDetector(
-          onTap: () => context.push('/ability-test'),
+          onTap: () {
+            if (hasCompletedToday && !showAdButton) return;
+            context.push('/ability-test');
+          },
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -159,7 +162,10 @@ class AbilityTestCard extends ConsumerWidget {
         ),
       ),
       child: GestureDetector(
-        onTap: () => context.push('/ability-test'),
+        onTap: () {
+          if (hasCompletedToday && !showAdButton) return;
+          context.push('/ability-test');
+        },
         child: Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(

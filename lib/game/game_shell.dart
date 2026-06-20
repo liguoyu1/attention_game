@@ -450,13 +450,13 @@ class _GameShellState extends ConsumerState<GameShell>
       child: Row(
         children: [
           _FrostedButton(
-            padding: 8,
+            padding: const EdgeInsets.all(8),
             onTap: _onBackPressed,
             child: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.textSecondary, size: 20),
           ),
           const SizedBox(width: 8),
           _FrostedButton(
-            padding: 8,
+            padding: const EdgeInsets.all(8),
             onTap: _togglePause,
             child: Icon(_isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
                 color: AppColors.textSecondary, size: 22),
