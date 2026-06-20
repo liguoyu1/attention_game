@@ -503,7 +503,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
                 // Refresh screen to start bonus session
               },
               style: FilledButton.styleFrom(
-                backgroundColor: const AppColors.secondary,
+                backgroundColor: AppColors.secondary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
               child: Text('${l.abilityAssessment}（+）', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

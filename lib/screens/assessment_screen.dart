@@ -26,12 +26,12 @@ class AssessmentScreen extends ConsumerWidget {
     final canWatchAd = hasCompletedToday && !extraAttemptUsed;
 
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(l.abilityAssessment),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const AppColors.text,
+        foregroundColor: AppColors.text,
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -83,7 +83,7 @@ class AssessmentScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFEF3C7),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const AppColors.warning.withAlpha(80)),
+                  border: Border.all(color: AppColors.warning.withAlpha(80)),
                 ),
                 child: Row(
                   children: [
@@ -110,7 +110,7 @@ class AssessmentScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFEF3C7),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const AppColors.warning.withAlpha(80)),
+                  border: Border.all(color: AppColors.warning.withAlpha(80)),
                 ),
                 child: Row(
                   children: [
@@ -137,7 +137,7 @@ class AssessmentScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFEDE9FE),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const AppColors.secondary.withAlpha(60)),
+                  border: Border.all(color: AppColors.secondary.withAlpha(60)),
                 ),
                 child: Row(
                   children: [
@@ -174,7 +174,7 @@ class AssessmentScreen extends ConsumerWidget {
                     ),
                   ),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const AppColors.warning,
+                    backgroundColor: AppColors.warning,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),

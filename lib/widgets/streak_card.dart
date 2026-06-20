@@ -21,23 +21,36 @@ class StreakCard extends ConsumerWidget {
                 ? '⭐'
                 : '🔥';
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            const Color(0xFFFF6B35).withAlpha(45),
-            const Color(0xFFF7A05B).withAlpha(30),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(0, 20 * (1 - value)),
+            child: child,
+          ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              AppColors.streakFire.withAlpha(45),
+              AppColors.streakFireLight.withAlpha(30),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: AppColors.streakFire.withAlpha(30),
+          ),
         ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFFF6B35).withAlpha(30),
-        ),
-      ),
       child: Row(
         children: [
           // Fire/streak icon
@@ -45,7 +58,7 @@ class StreakCard extends ConsumerWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: const Color(0xFFFF6B35).withAlpha(25),
+              color: AppColors.streakFire.withAlpha(25),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
@@ -88,8 +101,9 @@ class StreakCard extends ConsumerWidget {
             _AdFreezeButton(ref: ref),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   String _streakLabel(int days, AppLocalizations l) {
     if (days >= 30) return l.legendary;
@@ -144,24 +158,24 @@ class _AdFreezeButton extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: const Color(0xFFFF6B35).withAlpha(20),
+          color: AppColors.streakFire.withAlpha(20),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: const Color(0xFFFF6B35).withAlpha(40),
+            color: AppColors.streakFire.withAlpha(40),
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.play_circle_outline_rounded,
-                size: 14, color: Color(0xFFFF6B35)),
+                size: 14, color: AppColors.streakFire),
             const SizedBox(width: 4),
             Text(
               l.adFreeze,
               style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFFF6B35),
+                color: AppColors.streakFire,
               ),
             ),
           ],

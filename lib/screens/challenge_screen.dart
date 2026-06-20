@@ -14,12 +14,12 @@ class ChallengeScreen extends ConsumerWidget {
     final state = ref.watch(challengeProvider);
 
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.friendChallenge),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const AppColors.text,
+        foregroundColor: AppColors.text,
       ),
       body: state.loading
           ? const Center(child: CircularProgressIndicator())

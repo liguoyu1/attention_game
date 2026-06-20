@@ -26,6 +26,10 @@ class AppColors {
   static const border = Color(0xFFE2E8F0);
   static const disabled = Color(0xFFCBD5E1);
 
+  // Theme accent
+  static const streakFire = Color(0xFFFF6B35);
+  static const streakFireLight = Color(0xFFF7A05B);
+
   // Game mode colors
   static const modeQuickTap = primary;
   static const modeColorClash = secondary;

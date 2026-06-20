@@ -20,12 +20,12 @@ class ChallengeDetailScreen extends ConsumerWidget {
     final hasChallenge = challenge.code.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: const AppColors.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.challengeDetail),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: const AppColors.text,
+        foregroundColor: AppColors.text,
       ),
       body: !hasChallenge
           ? Center(child: Text(AppLocalizations.of(context)!.challengeNotFound, style: const TextStyle(color: AppColors.textSecondary)))
@@ -79,7 +79,7 @@ class ChallengeDetailScreen extends ConsumerWidget {
           Expanded(child: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text))),
           Text(scoreText, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF6C63FF))),
           const SizedBox(width: 8),
-          Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) => Icon(i < stars ? Icons.star : Icons.star_border, size: 14, color: const AppColors.warning))),
+          Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) => Icon(i < stars ? Icons.star : Icons.star_border, size: 14, color: AppColors.warning))),
         ],
       ),
     );
@@ -91,7 +91,7 @@ class ChallengeDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const AppColors.warning.withAlpha(40)),
+        border: Border.all(color: AppColors.warning.withAlpha(40)),
       ),
       child: Row(
         children: [
