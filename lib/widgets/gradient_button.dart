@@ -68,6 +68,15 @@ class _GradientButtonState extends State<GradientButton>
             borderRadius: BorderRadius.circular(AppLayout.radiusMd),
             gradient: widget.onPressed != null ? widget.gradient : null,
             color: widget.onPressed == null ? AppColors.disabled : null,
+            boxShadow: widget.onPressed != null
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withAlpha(60),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
           ),
           child: Material(
             color: Colors.transparent,
