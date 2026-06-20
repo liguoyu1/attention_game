@@ -27,32 +27,43 @@ class TrainingRecommendationCard extends ConsumerWidget {
 
     final rec = TrainingPlanner.recommendDay(profile, todayGamesPlayed);
 
-    return GestureDetector(
-      onTap: () => context.push('/training'),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.secondary.withAlpha(25)),
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, 20 * (1 - value)),
+          child: child,
         ),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.secondary.withAlpha(20),
-                borderRadius: BorderRadius.circular(10),
+      ),
+      child: GestureDetector(
+        onTap: () => context.push('/training'),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.secondary.withAlpha(25)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.secondary.withAlpha(20),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.auto_awesome, size: 18, color: AppColors.secondary),
               ),
-              child: const Icon(Icons.auto_awesome, size: 18, color: AppColors.secondary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
                     l.todayRecommendation,
                     style: const TextStyle(
                       fontSize: 11,
@@ -86,6 +97,7 @@ class TrainingRecommendationCard extends ConsumerWidget {
             const Icon(Icons.chevron_right, color: AppColors.disabled, size: 20),
           ],
         ),
+      ),
       ),
     );
   }

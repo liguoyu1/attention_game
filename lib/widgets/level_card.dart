@@ -18,8 +18,19 @@ class LevelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: unlocked ? onTap : null,
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, 20 * (1 - value)),
+          child: child,
+        ),
+      ),
+      child: GestureDetector(
+        onTap: unlocked ? onTap : null,
       child: Container(
         decoration: BoxDecoration(
           color: unlocked ? AppColors.surface : AppColors.disabled.withAlpha(30),
@@ -52,6 +63,7 @@ class LevelCard extends StatelessWidget {
             ],
           ],
         ),
+      ),
       ),
     );
   }

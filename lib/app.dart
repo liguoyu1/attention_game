@@ -253,6 +253,8 @@ class AttentionForgeApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Attention Forge',
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

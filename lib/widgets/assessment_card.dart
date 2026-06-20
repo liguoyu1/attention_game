@@ -13,9 +13,20 @@ class AssessmentCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    return GestureDetector(
-      onTap: () => context.push('/assessment'),
-      child: Container(
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, 30 * (1 - value)),
+          child: child,
+        ),
+      ),
+      child: GestureDetector(
+        onTap: () => context.push('/assessment'),
+        child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
@@ -87,6 +98,7 @@ class AssessmentCard extends ConsumerWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
