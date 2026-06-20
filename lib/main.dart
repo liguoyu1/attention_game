@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'dart:io';
+import 'package:hive/hive.dart';
 import 'core/storage_service.dart';
 import 'core/audio_manager.dart';
 import 'services/ad_service.dart';
@@ -30,11 +31,13 @@ void main() async {
   ));
 
   // Hive bootstrap: must succeed before any Hive-dependent code.
-  // StorageService.init() also calls initFlutter() internally (idempotent).
+  // Using Directory.systemTemp instead of Hive.initFlutter() or
+  // path_provider to avoid objective_c.framework loading crash on
+  // iOS 26.5+ simulator. Production should use path_provider.
   try {
-    await Hive.initFlutter();
+    Hive.init(Directory.systemTemp.path);
   } catch (e) {
-    debugPrint('Hive.initFlutter failed: $e');
+    debugPrint('Hive init failed: $e');
   }
 
   // Initialize core services with graceful degradation.

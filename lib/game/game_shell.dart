@@ -300,6 +300,39 @@ class _GameShellState extends ConsumerState<GameShell>
     }
   }
 
+  /// Handle back button press — shows confirm dialog during active game,
+  /// exits immediately after game over.
+  Future<void> _onBackPressed() async {
+    if (_result != null) {
+      // Game already over, just leave
+      _ticker.stop();
+      if (context.mounted) context.go('/');
+      return;
+    }
+    // Game in progress — confirm quit
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(AppLocalizations.of(context)!.confirmQuit),
+        content: Text(AppLocalizations.of(context)!.confirmQuitMsg),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(AppLocalizations.of(context)!.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(AppLocalizations.of(context)!.confirmQuit),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      _ticker.stop();
+      context.go('/');
+    }
+  }
+
   void _togglePause() {
     // Don't allow unpausing if game is already over
     if (_isPaused && _result != null) {
@@ -360,31 +393,9 @@ class _GameShellState extends ConsumerState<GameShell>
 
     return PopScope(
       canPop: _result != null,
-      onPopInvokedWithResult: (didPop, result) async {
-        if (didPop) return;
-        final confirmed = await showDialog<bool>(
-          context: context,
-          builder: (ctx) => AlertDialog(
-            title: Text(l10n.confirmQuit),
-            content: Text(l10n.confirmQuitMsg),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false),
-                child: Text(l10n.cancel),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(true),
-                child: Text(l10n.confirmQuit),
-              ),
-            ],
-          ),
-        );
-        if (confirmed == true && context.mounted) {
-          _ticker.stop();
-          if (context.canPop()) {
-            context.pop();
-          }
-        }
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop || _result != null) return;
+        _onBackPressed();
       },
       child: Container(
       color: AppColors.background,
@@ -438,12 +449,7 @@ class _GameShellState extends ConsumerState<GameShell>
         children: [
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () {
-              _ticker.stop();
-              if (context.canPop()) {
-                context.pop();
-              }
-            },
+            onTap: _onBackPressed,
             child: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(

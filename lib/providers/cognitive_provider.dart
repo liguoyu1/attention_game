@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive/hive.dart';
 import '../models/cognitive_profile.dart';
 import '../models/history_record.dart';
 import '../services/cognitive_age.dart';

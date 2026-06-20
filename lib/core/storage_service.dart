@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive/hive.dart';
 import 'package:path_provider/path_provider.dart';
 import '../models/player_progress.dart';
 import '../models/level_data.dart';
@@ -58,8 +58,7 @@ class StorageService {
 
   static Future<void> init() async {
     if (_instance != null) return; // Prevent double initialization
-
-    await Hive.initFlutter();
+    // Hive.init() is called in main.dart — not needed here.
 
     // Register adapters
     Hive.registerAdapter(LevelDataAdapter());
