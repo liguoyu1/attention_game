@@ -29,28 +29,41 @@ class ModeCard extends ConsumerWidget {
     // "?" badge on the right edge of the card.
     final hasSeenTutorial = StorageService.instanceOrNull?.hasSeenModeTutorial(mode.name) ?? false;
 
-    return GestureDetector(
-      onTap: () {
-        if (hasSeenTutorial) {
-          context.push('/level-select/${mode.name}');
-        } else {
-          context.push('/tutorial/${mode.name}');
-        }
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(0, 20 * (1 - value)),
+            child: child,
+          ),
+        );
       },
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-          boxShadow: [
-            BoxShadow(
-              color: mode.color.withAlpha(12),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
+      child: GestureDetector(
+        onTap: () {
+          if (hasSeenTutorial) {
+            context.push('/level-select/${mode.name}');
+          } else {
+            context.push('/tutorial/${mode.name}');
+          }
+        },
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+            boxShadow: [
+              BoxShadow(
+                color: mode.color.withAlpha(15),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
         child: Row(
           children: [
             // Mode icon
@@ -199,8 +212,9 @@ class ModeCard extends ConsumerWidget {
               size: 20,
             ),
           ],
+      ),
         ),
       ),
-    );
-  }
+      );
+   }
 }

@@ -32,49 +32,55 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // ── Header ──
-              _HomeHeader(),
+              _StaggerItem(delay: 0.0, child: _HomeHeader()),
               const SizedBox(height: 16),
-              // ── 脑年龄卡片 ──
-              const _BrainAgeCard(),
+              _StaggerItem(delay: 0.10, child: const _BrainAgeCard()),
               const SizedBox(height: 12),
-              // ── 战绩卡片 ──
-              _StatsBar(),
+              _StaggerItem(delay: 0.20, child: _StatsBar()),
               const SizedBox(height: 12),
-              // ── 每日挑战 + 综合能力测试（并列）──
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: const [
-                    Expanded(child: DailyCard(compact: true)),
-                    SizedBox(width: 10),
-                    Expanded(child: AbilityTestCard(compact: true)),
-                  ],
+              _StaggerItem(
+                delay: 0.30,
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: const [
+                      Expanded(child: DailyCard(compact: true)),
+                      SizedBox(width: 10),
+                      Expanded(child: AbilityTestCard(compact: true)),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
-              // ── 分隔：能力测试与训练模式 ──
-              _buildSectionDivider(context),
+              _StaggerItem(
+                delay: 0.40,
+                child: _buildSectionDivider(context),
+              ),
               const SizedBox(height: 20),
-              // ── Banner 广告 ──
-              const BannerAdWidget(),
+              _StaggerItem(delay: 0.50, child: const BannerAdWidget()),
               const SizedBox(height: 20),
               // ── 训练模式标题 ──
-              Padding(
-                padding: const EdgeInsets.only(left: 4),
-                child: Text(
-                  l.trainingModes,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
+              _StaggerItem(
+                delay: 0.55,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 4),
+                  child: Text(
+                    l.trainingModes,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
                 ),
               ),
               const SizedBox(height: 10),
-              // ── 训练模式列表 ──
+              // ── 训练模式列表（依次入场）──
               ...GameMode.values.map((mode) => Padding(
                     padding: const EdgeInsets.only(bottom: 10),
-                    child: ModeCard(mode: mode),
+                    child: _StaggerItem(
+                      delay: 0.65 + GameMode.values.indexOf(mode) * 0.08,
+                      child: ModeCard(mode: mode),
+                    ),
                   )),
             ],
           ),
@@ -920,6 +926,34 @@ class _StreakSummarySheet extends StatelessWidget {
 }
 
 // ─── 调试面板：快速切换打卡天数 ─────────────────────────────────
+
+// ─── Stagger 入场动画 ────────────────────────────────────────────
+
+class _StaggerItem extends StatelessWidget {
+  final double delay;
+  final Widget child;
+  const _StaggerItem({required this.delay, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 700),
+      curve: Interval(delay, (delay + 0.4).clamp(0.0, 1.0),
+          curve: Curves.easeOutCubic),
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(0, 16 * (1 - value)),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
+  }
+}
 
 class _DebugStreakPanel extends StatelessWidget {
   const _DebugStreakPanel();

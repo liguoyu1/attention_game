@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 
-class GradientButton extends StatelessWidget {
+class GradientButton extends StatefulWidget {
   final String label;
   final IconData? icon;
   final Gradient gradient;
@@ -18,33 +18,73 @@ class GradientButton extends StatelessWidget {
   });
 
   @override
+  State<GradientButton> createState() => _GradientButtonState();
+}
+
+class _GradientButtonState extends State<GradientButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+  late Animation<double> _scale;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 150),
+      lowerBound: 0.95,
+      upperBound: 1.0,
+    );
+    _scale = _ctrl;
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: AppLayout.buttonHeight,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppLayout.radiusMd),
-        gradient: onPressed != null ? gradient : null,
-        color: onPressed == null ? AppColors.disabled : null,
+    return AnimatedBuilder(
+      animation: _scale,
+      builder: (context, child) => Transform.scale(
+        scale: _scale.value,
+        child: child,
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(AppLayout.radiusMd),
-          child: Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, color: Colors.white, size: 20),
-                  const SizedBox(width: 8),
+      child: GestureDetector(
+        onTapDown: widget.onPressed != null ? (_) => _ctrl.reverse() : null,
+        onTapUp: widget.onPressed != null
+            ? (_) {
+                _ctrl.forward();
+                widget.onPressed!();
+              }
+            : null,
+        onTapCancel: () => _ctrl.forward(),
+        child: Container(
+          width: double.infinity,
+          height: AppLayout.buttonHeight,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppLayout.radiusMd),
+            gradient: widget.onPressed != null ? widget.gradient : null,
+            color: widget.onPressed == null ? AppColors.disabled : null,
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: Center(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (widget.icon != null) ...[
+                    Icon(widget.icon, color: Colors.white, size: 20),
+                    const SizedBox(width: 8),
+                  ],
+                  Text(
+                    widget.label,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                 ],
-                Text(
-                  label,
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-              ],
+              ),
             ),
           ),
         ),

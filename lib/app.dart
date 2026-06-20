@@ -36,6 +36,29 @@ GameMode _resolveMode(String? modeName) {
   );
 }
 
+/// Page transition — slide right + fade.
+Page<T> _slidePage<T>(Widget child, GoRouterState state) {
+  return CustomTransitionPage<T>(
+    key: state.pageKey,
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.04, 0),
+            end: Offset.zero,
+          ).animate(CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+          )),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/',
@@ -43,33 +66,33 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/',
       name: 'home',
-      builder: (_, _) => const HomeScreen(),
+      pageBuilder: (_, state) => _slidePage(const HomeScreen(), state),
     ),
     GoRoute(
       path: '/tutorial/daily',
       name: 'dailyTutorial',
-      builder: (_, _) => const DailyTutorialScreen(),
+      pageBuilder: (_, state) => _slidePage(const DailyTutorialScreen(), state),
     ),
     GoRoute(
       path: '/tutorial/:mode',
       name: 'modeTutorial',
-      builder: (_, state) {
+      pageBuilder: (_, state) {
         final mode = _resolveMode(state.pathParameters['mode']);
-        return ModeTutorialScreen(mode: mode);
+        return _slidePage(ModeTutorialScreen(mode: mode), state);
       },
     ),
     GoRoute(
       path: '/level-select/:mode',
       name: 'levelSelect',
-      builder: (_, state) {
+      pageBuilder: (_, state) {
         final mode = _resolveMode(state.pathParameters['mode']);
-        return LevelSelectScreen(mode: mode);
+        return _slidePage(LevelSelectScreen(mode: mode), state);
       },
     ),
     GoRoute(
       path: '/game/:mode/:level',
       name: 'game',
-      builder: (_, state) {
+      pageBuilder: (_, state) {
         final mode = _resolveMode(state.pathParameters['mode']);
         final level = int.tryParse(state.pathParameters['level'] ?? '1') ?? 1;
         final extra = state.extra is Map ? state.extra as Map : <String, dynamic>{};
@@ -77,91 +100,91 @@ final GoRouter appRouter = GoRouter(
         final isAssessment = extra['isAssessment'] as bool? ?? false;
         final variantId = extra['variant'] as String? ?? 'standard';
         final variant = GameVariants.byId(variantId);
-        return GameScreen(mode: mode, level: level, isDaily: isDaily, isAssessment: isAssessment, variant: variant);
+        return _slidePage(GameScreen(mode: mode, level: level, isDaily: isDaily, isAssessment: isAssessment, variant: variant), state);
       },
     ),
     GoRoute(
       path: '/settings',
       name: 'settings',
-      builder: (_, _) => const SettingsScreen(),
+      pageBuilder: (_, state) => _slidePage(const SettingsScreen(), state),
     ),
     GoRoute(
       path: '/profile',
       name: 'profile',
-      builder: (_, _) => const ProfileScreen(),
+      pageBuilder: (_, state) => _slidePage(const ProfileScreen(), state),
     ),
     GoRoute(
       path: '/tournament',
       name: 'tournament',
-      builder: (_, _) => const TournamentScreen(),
+      pageBuilder: (_, state) => _slidePage(const TournamentScreen(), state),
     ),
     GoRoute(
       path: '/challenge',
       name: 'challenge',
-      builder: (_, _) => const ChallengeScreen(),
+      pageBuilder: (_, state) => _slidePage(const ChallengeScreen(), state),
     ),
     GoRoute(
       path: '/challenge/:code',
       name: 'challengeDetail',
-      builder: (_, state) {
+      pageBuilder: (_, state) {
         final code = state.pathParameters['code'] ?? '';
-        return ChallengeDetailScreen(code: code);
+        return _slidePage(ChallengeDetailScreen(code: code), state);
       },
     ),
     GoRoute(
       path: '/assessment',
       name: 'assessment',
-      builder: (_, _) => const AssessmentScreen(),
+      pageBuilder: (_, state) => _slidePage(const AssessmentScreen(), state),
     ),
     GoRoute(
       path: '/assessment-play',
       name: 'assessmentPlay',
-      builder: (_, _) => const AssessmentPlayScreen(),
+      pageBuilder: (_, state) => _slidePage(const AssessmentPlayScreen(), state),
     ),
     GoRoute(
       path: '/ability-test',
       name: 'abilityTest',
-      builder: (_, _) => const AbilityTestPlayScreen(),
+      pageBuilder: (_, state) => _slidePage(const AbilityTestPlayScreen(), state),
     ),
     GoRoute(
       path: '/ability-test-result',
       name: 'abilityTestResult',
-      builder: (_, _) => const AbilityTestResultScreen(),
+      pageBuilder: (_, state) => _slidePage(const AbilityTestResultScreen(), state),
     ),
     GoRoute(
       path: '/login',
       name: 'login',
-      builder: (_, _) => const LoginScreen(),
+      pageBuilder: (_, state) => _slidePage(const LoginScreen(), state),
     ),
     GoRoute(
       path: '/achievements',
       name: 'achievements',
-      builder: (_, _) => const AchievementScreen(),
+      pageBuilder: (_, state) => _slidePage(const AchievementScreen(), state),
     ),
     GoRoute(
       path: '/science',
       name: 'science',
-      builder: (_, _) => const ScienceScreen(),
+      pageBuilder: (_, state) => _slidePage(const ScienceScreen(), state),
     ),
     GoRoute(
       path: '/result',
       name: 'result',
-      builder: (_, state) {
+      pageBuilder: (_, state) {
         final extra = state.extra is Map ? state.extra as Map : <String, dynamic>{};
-        return ResultScreen(
+        return _slidePage(ResultScreen(
           result: extra['result'],
           mode: extra['mode'],
           level: extra['level'] as int? ?? 1,
           isDaily: extra['isDaily'] as bool? ?? false,
-        );
+        ), state);
       },
     ),
     GoRoute(
       path: '/legal',
       name: 'legal',
-      builder: (_, state) {
+      pageBuilder: (_, state) {
         final showTerms = state.uri.queryParameters['showTerms'] == 'true';
-        return LegalScreen(showTerms: showTerms);
+        return _slidePage(LegalScreen(showTerms: showTerms), state);
       },
     ),
   ],

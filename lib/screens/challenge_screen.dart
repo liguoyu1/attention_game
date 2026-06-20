@@ -133,12 +133,12 @@ class _ChallengeCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: isPending ? const AppColors.warning.withAlpha(20) : const AppColors.success.withAlpha(20),
+                    color: isPending ? AppColors.warning.withAlpha(20) : AppColors.success.withAlpha(20),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     isPending ? AppLocalizations.of(context)!.pendingAccept : AppLocalizations.of(context)!.ended,
-                    style: TextStyle(fontSize: 11, color: isPending ? const AppColors.warning : const AppColors.success),
+                    style: TextStyle(fontSize: 11, color: isPending ? AppColors.warning : AppColors.success),
                   ),
                 ),
                 const SizedBox(width: 8),
