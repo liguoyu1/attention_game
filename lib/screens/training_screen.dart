@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../models/cognitive_profile.dart';
 import '../providers/cognitive_provider.dart';
 import '../services/training_planner.dart';
-import '../providers/subscription_provider.dart';
 import '../i18n/app_localizations.dart';
 
 class TrainingScreen extends ConsumerWidget {
@@ -15,8 +14,7 @@ class TrainingScreen extends ConsumerWidget {
     final profile = ref.watch(cognitiveProfileProvider);
     final weekPlan = TrainingPlanner.recommendWeek(profile);
     final todayRec = weekPlan.isNotEmpty ? weekPlan[0] : null;
-    final subState = ref.watch(subscriptionProvider);
-    final displayPlan = subState.isPro ? weekPlan : weekPlan.take(1).toList();
+    final displayPlan = weekPlan; // 全部免费展示
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -42,30 +40,7 @@ class TrainingScreen extends ConsumerWidget {
             final dayNames = [l10n.monday, l10n.tuesday, l10n.wednesday, l10n.thursday, l10n.friday];
             return _buildDayCard(context, i < dayNames.length ? dayNames[i] : l10n.dayN(i + 1), displayPlan[i]);
           }),
-          if (!subState.isPro && weekPlan.length > 1) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: const Color(0xFF8B5CF6).withAlpha(10),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFF8B5CF6).withAlpha(25)),
-              ),
-              child: Row(children: [
-                const Icon(Icons.lock_outline, size: 18, color: Color(0xFF8B5CF6)),
-                const SizedBox(width: 8),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(l10n.fullPlanOnly('Pro'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E293B))),
-                  Text(l10n.upgradeToView(5), style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                ])),
-                FilledButton(
-                  onPressed: () => context.push('/pro'),
-                  style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
-                  child: Text(l10n.upgrade, style: const TextStyle(fontSize: 12)),
-                ),
-              ]),
-            ),
-          ]
+          // 全部免费展示，无需 Pro 升级
         ],
       ),
     );

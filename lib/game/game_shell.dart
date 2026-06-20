@@ -25,7 +25,6 @@ import 'color_clash/color_clash_game.dart';
 import 'dual_n_back/dual_n_back_game.dart';
 import 'visual_search/visual_search_game.dart';
 import 'focus_track/focus_track_game.dart';
-import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
 import 'game_strings.dart';
@@ -294,9 +293,6 @@ class _GameShellState extends ConsumerState<GameShell>
 
   void _tryShowInterstitial() {
     _gameCount++;
-    // Pro users get ad-free experience
-    final sub = ref.read(subscriptionProvider);
-    if (sub.isPro) return;
     if (_gameCount % 3 == 0) {
       AdServiceManager.instance.showInterstitial(
         adUnitId: AdConfig.interstitialGame,

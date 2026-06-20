@@ -222,25 +222,6 @@ class ApiClient {
     return _get('/v1/challenges/my');
   }
 
-  // ─── Subscription / Pro ─────────────────────────────────
-
-  Future<Map<String, dynamic>> getSubscriptionStatus() async {
-    return _get('/v1/subscriptions/status');
-  }
-
-  Future<Map<String, dynamic>> createStripeCheckout() async {
-    return _post('/v1/subscriptions/stripe/create-checkout', {});
-  }
-
-  Future<Map<String, dynamic>> verifyReceipt({
-    required String receipt,
-    required String provider,
-  }) async {
-    return _post('/v1/subscriptions/verify-receipt', {
-      'receipt': receipt,
-      'provider': provider,
-    });
-  }
   // ─── Auth ────────────────────────────────────────────────
 
   /// Send a POST without the anonymous auth header (used for register/login).

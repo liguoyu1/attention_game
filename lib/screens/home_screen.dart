@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
 import '../models/game_mode.dart';
+import '../models/milestone_data.dart';
 import '../providers/cognitive_provider.dart';
 import '../providers/daily_provider.dart';
 import '../providers/progress_provider.dart';
 import '../providers/streak_provider.dart';
-import '../providers/subscription_provider.dart';
 import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 import '../services/cognitive_age.dart';
@@ -17,53 +17,12 @@ import '../widgets/ability_test_card.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../i18n/app_localizations.dart';
 
-/// Tracks whether the expiry warning dialog has been shown this session.
-final _expiryDialogShownProvider = StateProvider<bool>((_) => false);
-
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    // Watch all providers that need real-time sync
-    final progress = ref.watch(progressProvider);
-    final streak = ref.watch(streakProvider);
-    final profile = ref.watch(cognitiveProfileProvider);
-    final daily = ref.watch(dailyProvider);
-    final sub = ref.watch(subscriptionProvider);
-
-    // Show expiry warning dialog once per session when paid subscription
-    // is about to expire (≤3 days remaining).
-    if (sub.showExpiryWarning && !ref.read(_expiryDialogShownProvider)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) {
-          ref.read(_expiryDialogShownProvider.notifier).state = true;
-          showDialog(
-            context: context,
-            builder: (_) => AlertDialog(
-              title: Text(l.member),
-              content: Text(sub.daysUntilExpiry == 1
-                  ? l.expiryWarningTomorrow
-                  : l.expiryWarningDays(sub.daysUntilExpiry)),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l.gotIt),
-                ),
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    context.push('/pro');
-                  },
-                  child: Text(l.renewNow),
-                ),
-              ],
-            ),
-          );
-        }
-      });
-    }
 
     return Scaffold(
       body: SafeArea(
@@ -187,8 +146,7 @@ class _HomeHeader extends ConsumerWidget {
     ref.read(streakProvider.notifier).checkIn();
     // 刷新后的数据
     final updatedInfo = ref.read(streakInfoProvider);
-    final milestones = ref.read(subscriptionProvider).milestones;
-    final milestone = MilestoneData.hit(updatedInfo.currentStreak, milestones);
+    final milestone = MilestoneData.hit(updatedInfo.currentStreak, MilestoneData.defaults);
     showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.background,
@@ -248,11 +206,6 @@ class _BrainAgeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(cognitiveProfileProvider);
-    // Effective Pro status (paid subscription OR active 3-day free
-    // trial). New users see their real brain age for 3 days before
-    // the upgrade prompt reappears.
-    final sub = ref.watch(subscriptionProvider);
-    final isPro = sub.isPro;
     final age = CognitiveAgeService.computeAge(profile);
     final ageDisplay = '$age';
     final l10n = AppLocalizations.of(context)!;
@@ -525,111 +478,6 @@ class _DividerDot extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
-      ),
-    );
-  }
-}
-
-// ─── 里程碑数据 ─────────────────────────────────────────────────
-// Milestones are now configured on the server side (via
-// subscriptionProvider.milestones). No more hardcoded values.
-
-// ─── 会员过期提醒横幅 ────────────────────────────────────────────
-
-/// Banner shown on home screen when a paid subscription has ≤3 days
-/// remaining. Tapping it navigates to the Pro/payment screen. The
-/// user can dismiss it for the current session; it reappears on the
-/// next app launch.
-class _ExpiryWarningBanner extends ConsumerStatefulWidget {
-  final int daysRemaining;
-  const _ExpiryWarningBanner({required this.daysRemaining});
-
-  @override
-  ConsumerState<_ExpiryWarningBanner> createState() => _ExpiryWarningBannerState();
-}
-
-class _ExpiryWarningBannerState extends ConsumerState<_ExpiryWarningBanner> {
-  bool _dismissed = false;
-
-  String get _message {
-    final d = widget.daysRemaining;
-    final l = AppLocalizations.of(context)!;
-    if (d <= 1) return l.expiryWarningTomorrow;
-    return l.expiryWarningDays(d);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    if (_dismissed) return const SizedBox.shrink();
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFEF3C7), Color(0xFFFDE68A)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFF59E0B).withAlpha(80)),
-      ),
-      child: Row(
-        children: [
-          // Icon
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: const Color(0xFFF59E0B).withAlpha(30),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Center(
-              child: Text('⏰', style: TextStyle(fontSize: 18)),
-            ),
-          ),
-          const SizedBox(width: 10),
-          // Message + CTA
-          Expanded(
-            child: GestureDetector(
-              onTap: () => context.push('/pro'),
-              child: RichText(
-                text: TextSpan(
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF92400E),
-                  ),
-                  children: [
-                    TextSpan(text: _message),
-                    TextSpan(
-                      text: ' ${l.renewNow}',
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          // Dismiss button
-          GestureDetector(
-            onTap: () => setState(() => _dismissed = true),
-            child: Container(
-              width: 24,
-              height: 24,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B).withAlpha(30),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Icon(
-                Icons.close,
-                size: 14,
-                color: Color(0xFF92400E),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

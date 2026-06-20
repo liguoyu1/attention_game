@@ -3,7 +3,6 @@ import '../models/game_mode.dart';
 import '../models/player_progress.dart';
 import '../models/game_result.dart';
 import '../core/storage_service.dart';
-import '../providers/subscription_provider.dart';
 import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
@@ -24,14 +23,7 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
   bool canPlayLevel(GameMode mode, int level) {
     if (level == 1) return true;
 
-    // Paid Pro or IAP unlocks all levels beyond free tier.
-    // Trial-only Pro does NOT unlock paid-mode levels.
-    if (level > mode.freeLevelCount) {
-      if ((StorageService.instanceOrNull?.loadIsPurchased() ?? false)) return true;
-      if (ref.read(subscriptionProvider).isPaidPro) return true;
-    }
-
-    // Sequential unlock: previous level must be completed
+    // Sequential unlock: previous level must be completed or ad-unlocked
     return state.getOrCreateLevel(mode, level).unlocked;
   }
 
@@ -42,9 +34,6 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     if (canPlayLevel(mode, level)) return false;
     // Must be beyond free tier
     if (level <= mode.freeLevelCount) return false;
-    // IAP/paid-Pro users don't need ad unlock
-    if ((StorageService.instanceOrNull?.loadIsPurchased() ?? false)) return false;
-    if (ref.read(subscriptionProvider).isPaidPro) return false;
     return true;
   }
 

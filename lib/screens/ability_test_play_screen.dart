@@ -14,7 +14,7 @@ import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../models/game_result.dart';
 import '../providers/ability_test_provider.dart';
-import '../providers/subscription_provider.dart';
+
 
 enum _TestStage { intro, playing, roundResult, finalResult }
 
@@ -56,9 +56,8 @@ class _AbilityTestPlayScreenState
   }
 
   void _startTest() {
-    final isPro = ref.read(subscriptionProvider).isPro;
     final result =
-        ref.read(abilityTestProvider.notifier).startSession(isPro: isPro);
+        ref.read(abilityTestProvider.notifier).startSession();
 
     switch (result) {
       case StartSessionResult.ok:

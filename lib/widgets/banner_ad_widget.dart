@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../core/constants.dart';
-import '../providers/subscription_provider.dart';
 import '../services/ad_config.dart';
 
 /// Banner ad widget matching the home screen card style.
@@ -51,10 +50,6 @@ class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // Pro users get ad-free experience
-    final isPro = ref.watch(subscriptionProvider).isPro;
-    if (isPro) return const SizedBox.shrink();
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(

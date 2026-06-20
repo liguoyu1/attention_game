@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/ability_test_provider.dart';
-import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
 
@@ -15,16 +14,15 @@ class AssessmentScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final isPro = ref.watch(subscriptionProvider).isPro;
     final session = ref.watch(abilityTestProvider);
     final hasCompletedToday = session?.completed == true;
     final extraAttemptUsed =
         ref.watch(abilityTestProvider.notifier).extraAttemptUsed;
 
-    // Non-Pro + already tested today + extra attempt also used → blocked
-    final blocked = !isPro && hasCompletedToday && extraAttemptUsed;
-    // Non-Pro + already tested today + extra attempt NOT yet used → can watch ad
-    final canWatchAd = !isPro && hasCompletedToday && !extraAttemptUsed;
+    // 已测试完今天次数 + 额外看广告次数也用完 → 完全封锁
+    final blocked = hasCompletedToday && extraAttemptUsed;
+    // 已测试完今天次数 + 还可看广告额外解锁 → 可看广告
+    final canWatchAd = hasCompletedToday && !extraAttemptUsed;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -131,7 +129,7 @@ class AssessmentScreen extends ConsumerWidget {
                 ),
               ),
             ],
-            if (!isPro && !hasCompletedToday) ...[
+            if (!hasCompletedToday) ...[
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(12),

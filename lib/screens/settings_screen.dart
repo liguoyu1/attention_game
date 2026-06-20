@@ -8,7 +8,6 @@ import '../providers/settings_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/locale_provider.dart';
 import '../providers/debug_accounts_provider.dart';
-import '../providers/subscription_provider.dart';
 import '../services/notification_service.dart';
 import '../i18n/app_localizations.dart';
 
@@ -84,14 +83,6 @@ class SettingsScreen extends ConsumerWidget {
               value: settings.hapticEnabled,
               onChanged: (_) =>
                   ref.read(settingsProvider.notifier).toggleHaptic(),
-            ),
-            const Divider(height: 1, color: AppColors.border),
-            ListTile(
-              leading: const Icon(Icons.auto_awesome, color: Color(0xFF8B5CF6)),
-              title: Text(l.member),
-              subtitle: Text(l.memberDesc, style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
-              trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
-              onTap: () => context.push('/pro'),
             ),
             const Divider(height: 1, color: AppColors.border),
             ListTile(
@@ -183,24 +174,16 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                         title: Text(p.id.length > 24 ? '${p.id.substring(0, 24)}…' : p.id,
                           style: TextStyle(fontSize: 13, fontWeight: isActive ? FontWeight.w600 : FontWeight.normal)),
-                        subtitle: Text('Pro: ${p.isPro ? "ON" : "OFF"}  •  ${p.createdAt.toString().substring(0, 10)}',
+                        subtitle: Text(p.createdAt.toString().substring(0, 10),
                           style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            TextButton(
-                              onPressed: () {
-                                ref.read(debugAccountsProvider.notifier).togglePro(p.id);
-                                ref.invalidate(subscriptionProvider);
-                              },
-                              child: Text(p.isPro ? '🔓 Pro' : '🔒 Free', style: const TextStyle(fontSize: 11)),
-                            ),
                             if (!isActive)
                                 IconButton(
                                 icon: const Icon(Icons.swap_horiz, size: 18),
                                 onPressed: () async {
                                   await ref.read(debugAccountsProvider.notifier).switchToProfile(p.id);
-                                  ref.invalidate(subscriptionProvider);
                                 },
                               ),
                             IconButton(

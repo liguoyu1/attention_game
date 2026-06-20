@@ -5,8 +5,6 @@ import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../providers/progress_provider.dart';
-import '../providers/iap_provider.dart';
-import '../providers/subscription_provider.dart';
 import '../widgets/level_card.dart';
 
 class LevelSelectScreen extends ConsumerWidget {
@@ -18,8 +16,6 @@ class LevelSelectScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final progress = ref.watch(progressProvider);
-    final isPurchased = ref.watch(iapProvider).purchased;
-    final isPaidPro = ref.watch(subscriptionProvider).isPaidPro;
     final recommended = progress.adaptiveLevels[mode.name]?.recommendedLevel ?? -1;
 
     return Scaffold(
@@ -98,10 +94,7 @@ class LevelSelectScreen extends ConsumerWidget {
                 itemBuilder: (_, index) {
                   final level = index + 1;
                   final ld = progress.getOrCreateLevel(mode, level);
-                  final canPlay = progress.isLevelUnlocked(mode, level) &&
-                      (level <= mode.freeLevelCount ||
-                          isPurchased ||
-                          isPaidPro);
+                  final canPlay = progress.isLevelUnlocked(mode, level);
                   if (level == recommended) {
                     return Stack(
                       children: [
@@ -182,11 +175,7 @@ class _AdUnlockBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final isPaidPro = ref.watch(subscriptionProvider).isPaidPro;
-    final isPurchased = ref.watch(iapProvider).purchased;
-    if (isPaidPro || isPurchased) return const SizedBox.shrink();
 
-    final progress = ref.watch(progressProvider);
     final count = mode.adUnlockCount;
 
     // Check if there are any ad-unlockable levels
@@ -197,6 +186,7 @@ class _AdUnlockBanner extends ConsumerWidget {
 
     if (!hasLockedLevels) return const SizedBox.shrink();
 
+    // 看广告解锁关卡 — 所有用户均可用
     return GestureDetector(
       onTap: () async {
         final notifier = ref.read(progressProvider.notifier);

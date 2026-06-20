@@ -10,7 +10,6 @@ import 'widgets/milestone_overlay.dart';
 import 'screens/home_screen.dart';
 import 'screens/level_select_screen.dart';
 import 'screens/game_screen.dart';
-import 'screens/store_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/assessment_screen.dart';
 import 'screens/assessment_play_screen.dart';
@@ -20,7 +19,6 @@ import 'screens/profile_screen.dart';
 import 'screens/tournament_screen.dart';
 import 'screens/challenge_screen.dart';
 import 'screens/challenge_detail_screen.dart';
-import 'screens/pro_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/achievement_screen.dart';
 import 'screens/science_screen.dart';
@@ -82,11 +80,6 @@ final GoRouter appRouter = GoRouter(
       },
     ),
     GoRoute(
-      path: '/store',
-      name: 'store',
-      builder: (_, _) => const StoreScreen(),
-    ),
-    GoRoute(
       path: '/settings',
       name: 'settings',
       builder: (_, _) => const SettingsScreen(),
@@ -113,11 +106,6 @@ final GoRouter appRouter = GoRouter(
         final code = state.pathParameters['code'] ?? '';
         return ChallengeDetailScreen(code: code);
       },
-    ),
-    GoRoute(
-      path: '/pro',
-      name: 'pro',
-      builder: (_, _) => const ProScreen(),
     ),
     GoRoute(
       path: '/assessment',

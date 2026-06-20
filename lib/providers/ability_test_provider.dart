@@ -81,14 +81,12 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
   }
 
   /// Start a new ability test session with random mode order.
-  ///
-  /// [isPro] — whether the user has an active Pro subscription or trial.
-  /// Non-Pro users are limited to 1 completed test per day + 1 ad extra attempt.
-  StartSessionResult startSession({required bool isPro}) {
+  /// Free users are limited to 1 completed test per day + 1 ad extra attempt.
+  StartSessionResult startSession() {
     final today = _dateKey(DateTime.now());
 
-    // Non-Pro: check if already completed today and extra attempt also used
-    if (!isPro && hasCompletedToday && extraAttemptUsed) {
+    // Check if already completed today and extra attempt also used
+    if (hasCompletedToday && extraAttemptUsed) {
       return StartSessionResult.dailyLimitReached;
     }
 

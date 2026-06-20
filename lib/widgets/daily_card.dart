@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/daily_provider.dart';
-import '../providers/subscription_provider.dart';
 import '../services/ad_service.dart';
 
 class DailyCard extends ConsumerWidget {
@@ -19,8 +18,7 @@ class DailyCard extends ConsumerWidget {
     final storage = StorageService.instanceOrNull;
     final extraAttemptUsed =
         ref.watch(dailyProvider.notifier).extraAttemptUsed;
-    final isPro = ref.watch(subscriptionProvider).isPro;
-    final showAdButton = !isPro && challenge.completed && !extraAttemptUsed;
+    final showAdButton = challenge.completed && !extraAttemptUsed;
 
     debugPrint('🟢 [DailyCard.build] completed=${challenge.completed}, extraAttemptUsed=$extraAttemptUsed, showAdButton=$showAdButton, score=${challenge.score}, stars=${challenge.stars}, mode=${challenge.mode.name}, level=${challenge.level}, compact=$compact');
 
@@ -34,16 +32,14 @@ class DailyCard extends ConsumerWidget {
 
     if (compact) {
       return GestureDetector(
-        onTap: (challenge.completed && !isPro)
-            ? null
-            : () {
-                if (storage?.hasSeenDailyTutorial() ?? false) {
-                  _startDailyChallenge(context, challenge);
-                } else {
-                  storage?.markDailyTutorialSeen();
-                  context.push('/tutorial/daily');
-                }
-              },
+        onTap: () {
+            if (storage?.hasSeenDailyTutorial() ?? false) {
+              _startDailyChallenge(context, challenge);
+            } else {
+              storage?.markDailyTutorialSeen();
+              context.push('/tutorial/daily');
+            }
+          },
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -145,16 +141,14 @@ class DailyCard extends ConsumerWidget {
     }
 
     return GestureDetector(
-      onTap: (challenge.completed && !isPro)
-          ? null
-          : () {
-              if (storage?.hasSeenDailyTutorial() ?? false) {
-                _startDailyChallenge(context, challenge);
-              } else {
-                storage?.markDailyTutorialSeen();
-                context.push('/tutorial/daily');
-              }
-            },
+        onTap: () {
+            if (storage?.hasSeenDailyTutorial() ?? false) {
+              _startDailyChallenge(context, challenge);
+            } else {
+              storage?.markDailyTutorialSeen();
+              context.push('/tutorial/daily');
+            }
+          },
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(

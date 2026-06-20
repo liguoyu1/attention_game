@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/cognitive_profile.dart';
 import '../providers/cognitive_provider.dart';
-import '../providers/subscription_provider.dart';
 import '../services/cognitive_age.dart';
 import '../widgets/radar_chart.dart';
-import '../widgets/pro_gate.dart';
 import '../i18n/app_localizations.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -15,11 +13,6 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(cognitiveProfileProvider);
     final l10n = AppLocalizations.of(context)!;
-    // Single source of truth for "is this player allowed to see
-    // detailed analytics?". True when the user has an active paid
-    // subscription OR is inside the 3-day free trial.
-    final subState = ref.watch(subscriptionProvider);
-    final isPro = subState.isPro;
     final scores = {
       'attention': profile.attention,
       'memory': profile.memory,
@@ -57,17 +50,8 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             const SizedBox(height: 10),
 
-            // Radar chart — gated as a block (no per-dimension
-            // gymnastics). The 3-day free trial already exposes this
-            // for new users.
-            if (isPro)
-              Center(child: RadarChart(scores: scores, size: 240))
-            else
-              ProGate(
-                feature: AppLocalizations.of(context)!.radarChart,
-                height: 260,
-                child: Center(child: RadarChart(scores: scores, size: 240)),
-              ),
+            // Radar chart — 全部免费展示
+            Center(child: RadarChart(scores: scores, size: 240)),
             const SizedBox(height: 8),
             Text(
               '${profile.overall.round()} / 100',
@@ -86,42 +70,15 @@ class ProfileScreen extends ConsumerWidget {
             const SizedBox(height: 16),
 
             // ─── 大脑年龄卡片 ───
-
-            // ─── 大脑年龄卡片 ───
-            if (isPro)
-              _buildBrainAgeCard(context, profile, l10n)
-            else
-              ProGate(
-                feature: l10n.brainAge,
-                height: 100,
-                child: _buildBrainAgeCard(context, profile, l10n),
-              ),
+            // 全部免费展示
+            _buildBrainAgeCard(context, profile, l10n),
             const SizedBox(height: 24),
 
-            // Dimension breakdown — all 5 dimensions for everyone
-            // (free and Pro). The 3-day free trial is the conversion
-            // moment; once it expires we gate the whole screen
-            // behind a single ProGate so the player either upgrades
-            // or stops seeing detailed data.
-            if (subState.isPro)
-              ...dims.map((d) => _DimensionCard(dim: d))
-            else
-              // Trial expired: show a single ProGate covering the
-              // full breakdown. The gate also shows a "X days left"
-              // banner when the trial is still active — handled in
-              // `ProGate` via the new `isPro` flag.
-              ProGate(
-                feature: l10n.moreDimensions(dims.length),
-                height: 80.0 * dims.length + 24,
-                child: Column(
-                  children: dims
-                      .map((d) => Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: _DimensionCard(dim: d),
-                          ))
-                      .toList(),
-                ),
-              ),
+            // Dimension breakdown — 全部免费展示
+            ...dims.map((d) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _DimensionCard(dim: d),
+            )),
 
             const SizedBox(height: 24),
 
@@ -139,11 +96,7 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              ProGate(
-                feature: l10n.trendChart,
-                height: 220,
-                child: _TrendChart(history: trend),
-              ),
+              _TrendChart(history: trend),
             ],
 
             const SizedBox(height: 40),
