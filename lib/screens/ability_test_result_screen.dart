@@ -6,6 +6,7 @@ import '../i18n/app_localizations.dart';
 import '../models/ability_test_session.dart';
 import '../models/game_mode.dart';
 import '../providers/ability_test_provider.dart';
+import '../services/ad_service.dart';
 
 class AbilityTestResultScreen extends ConsumerStatefulWidget {
   const AbilityTestResultScreen({super.key});
@@ -466,8 +467,25 @@ class _AbilityTestResultScreenState
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () =>
-                    context.go('/ability-test'),
+                onPressed: () async {
+                  final session = ref.read(abilityTestProvider);
+                  final notifier = ref.read(abilityTestProvider.notifier);
+                  if (session?.completed == true && notifier.extraAttemptUsed) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(AppLocalizations.of(context)!.dailyLimitReached)),
+                      );
+                    }
+                    return;
+                  }
+                  if (session?.completed == true && !notifier.extraAttemptUsed) {
+                    final result = await notifier.watchAdForExtraAttempt(
+                      adUnitId: 'ability_test_extra_attempt',
+                    );
+                    if (result != AdRewardResult.completed) return;
+                  }
+                  if (context.mounted) context.go('/ability-test');
+                },
                 icon: const Icon(Icons.replay_rounded),
                 label: Text(l.retest),
                 style: OutlinedButton.styleFrom(
