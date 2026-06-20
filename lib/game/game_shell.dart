@@ -1,10 +1,12 @@
 import 'dart:math';
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
+import '../core/design_tokens.dart';
 import '../core/audio_manager.dart';
 import '../models/game_mode.dart';
 import '../models/game_result.dart';
@@ -447,54 +449,23 @@ class _GameShellState extends ConsumerState<GameShell>
       padding: const EdgeInsets.symmetric(horizontal: AppLayout.paddingMd),
       child: Row(
         children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          _FrostedButton(
+            padding: 8,
             onTap: _onBackPressed,
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFFFFF).withAlpha(180),
-                borderRadius: BorderRadius.circular(AppLayout.radiusSm),
-              ),
-              child: const Icon(
-                Icons.arrow_back_ios_new_rounded,
-                color: AppColors.textSecondary,
-                size: 20,
-              ),
-            ),
+            child: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.textSecondary, size: 20),
           ),
           const SizedBox(width: 8),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          _FrostedButton(
+            padding: 8,
             onTap: _togglePause,
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFFFFF).withAlpha(180),
-                borderRadius: BorderRadius.circular(AppLayout.radiusSm),
-              ),
-              child: Icon(
-                _isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-                color: AppColors.textSecondary,
-                size: 22,
-              ),
-            ),
+            child: Icon(_isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                color: AppColors.textSecondary, size: 22),
           ),
           const Spacer(),
-          Container(
+          _FrostedButton(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFFFF).withAlpha(180),
-              borderRadius: BorderRadius.circular(AppLayout.radiusSm),
-            ),
-            child: Text(
-              'Lv.${widget.level}',
-              style: const TextStyle(
-                color: AppColors.text,
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-              ),
-            ),
+            child: Text('Lv.${widget.level}',
+                style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600, fontSize: 14)),
           ),
         ],
       ),
@@ -502,52 +473,44 @@ class _GameShellState extends ConsumerState<GameShell>
   }
 
   Widget _buildPauseOverlay() {
-    debugPrint('🔵 [GameShell._buildPauseOverlay] building, _isPaused=$_isPaused, _result=$_result');
     return GestureDetector(
-      // Absorb taps on the background so they don't pass through
       behavior: HitTestBehavior.opaque,
       onTap: () {},
       child: Container(
-        color: Colors.black.withAlpha(120),
+        color: Colors.black.withAlpha(80),
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                padding: const EdgeInsets.all(AppLayout.paddingXl),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppLayout.radiusXl),
-                ),
-                child: Column(
-                  children: [
-                    Text(_strings.pause, style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: AppLayout.paddingLg),
-                    _PauseButton(icon: Icons.play_arrow_rounded, label: _strings.resume, onTap: () {
-                      debugPrint('🔵 [PauseOverlay] RESUME tapped');
-                      _togglePause();
-                    }),
-                    const SizedBox(height: AppLayout.paddingSm),
-                  _PauseButton(
-                    icon: Icons.replay_rounded, label: _strings.restart, color: AppColors.warning,
-                    onTap: () {
-                      debugPrint('🔵 [PauseOverlay] RESTART tapped');
-                      _ticker.stop();
-                      // Use pushReplacement to force a new GameShell instance
-                      context.pushReplacement('/game/${widget.mode.name}/${widget.level}');
-                    },
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppLayout.radiusXl),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                  child: Container(
+                    padding: const EdgeInsets.all(AppLayout.paddingXl),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withAlpha(220),
+                      borderRadius: BorderRadius.circular(AppLayout.radiusXl),
+                      boxShadow: DesignShadows.modal,
+                    ),
+                    child: Column(
+                      children: [
+                        Text(_strings.pause, style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: AppLayout.paddingLg),
+                        _PauseButton(icon: Icons.play_arrow_rounded, label: _strings.resume, onTap: _togglePause),
+                        const SizedBox(height: AppLayout.paddingSm),
+                        _PauseButton(icon: Icons.replay_rounded, label: _strings.restart, color: AppColors.warning, onTap: () {
+                          _ticker.stop();
+                          context.pushReplacement('/game/${widget.mode.name}/${widget.level}');
+                        }),
+                        const SizedBox(height: AppLayout.paddingSm),
+                        _PauseButton(icon: Icons.exit_to_app_rounded, label: _strings.exit, color: AppColors.error, onTap: () {
+                          _ticker.stop();
+                          context.go('/');
+                        }),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: AppLayout.paddingSm),
-                  _PauseButton(
-                    icon: Icons.exit_to_app_rounded, label: _strings.exit, color: AppColors.error,
-                    onTap: () {
-                      debugPrint('🔵 [PauseOverlay] EXIT tapped');
-                      _ticker.stop();
-                      // Use go('/') to navigate home regardless of route stack
-                      context.go('/');
-                    },
-                  ),
-                  ],
                 ),
               ),
             ],
@@ -561,36 +524,69 @@ class _GameShellState extends ConsumerState<GameShell>
     return GestureDetector(
       onTap: () => setState(() => _showTutorial = false),
       child: Container(
-        color: Colors.black.withAlpha(100),
+        color: Colors.black.withAlpha(80),
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 48),
-                padding: const EdgeInsets.all(AppLayout.paddingLg),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppLayout.radiusLg),
-                  boxShadow: [
-                    BoxShadow(color: Colors.black.withAlpha(30), blurRadius: 20, offset: const Offset(0, 8)),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    const Icon(Icons.touch_app_rounded, size: 48, color: AppColors.primary),
-                    const SizedBox(height: AppLayout.paddingMd),
-                    Text(_strings.tapAppearingShape, textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.text, fontSize: 18, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: AppLayout.paddingSm),
-                    Text(_strings.tapHint, textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 14, height: 1.5)),
-                  ],
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppLayout.radiusLg),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 48),
+                    padding: const EdgeInsets.all(AppLayout.paddingXl),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withAlpha(230),
+                      borderRadius: BorderRadius.circular(AppLayout.radiusLg),
+                      boxShadow: DesignShadows.elevated,
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(Icons.touch_app_rounded, size: 48, color: AppColors.primary),
+                        const SizedBox(height: AppLayout.paddingMd),
+                        Text(_strings.tapAppearingShape, textAlign: TextAlign.center,
+                          style: const TextStyle(color: AppColors.text, fontSize: 18, fontWeight: FontWeight.w600)),
+                        const SizedBox(height: AppLayout.paddingSm),
+                        Text(_strings.tapHint, textAlign: TextAlign.center,
+                          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14, height: 1.5)),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: AppLayout.paddingLg),
-              Text(_strings.tapToClose, style: TextStyle(color: Colors.white.withAlpha(180), fontSize: 13)),
+              Text(_strings.tapToClose, style: TextStyle(color: Colors.white.withAlpha(200), fontSize: 13)),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FrostedButton extends StatelessWidget {
+  final EdgeInsetsGeometry? padding;
+  final VoidCallback? onTap;
+  final Widget child;
+  const _FrostedButton({this.padding, this.onTap, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppLayout.radiusSm),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: Container(
+            padding: padding ?? const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white.withAlpha(180),
+              borderRadius: BorderRadius.circular(AppLayout.radiusSm),
+            ),
+            child: child,
           ),
         ),
       ),
