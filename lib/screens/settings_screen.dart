@@ -1,3 +1,4 @@
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -233,48 +234,57 @@ void _showLanguagePicker(BuildContext context, WidgetRef ref) {
   final currentLocale = ref.read(localeProvider);
   showModalBottomSheet(
     context: context,
-    backgroundColor: AppColors.background,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
+    backgroundColor: Colors.transparent,
     builder: (ctx) {
       final l = AppLocalizations.of(ctx)!;
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40, height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.border,
-                borderRadius: BorderRadius.circular(2),
+      return ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.background.withAlpha(230),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 40, height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.border,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    l.selectLanguage,
+                    style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w700,
+                      color: AppColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ...languageOptions.map((opt) {
+                    final isSelected = currentLocale.languageCode == opt.code;
+                    return ListTile(
+                      title: Text(opt.label, style: const TextStyle(fontSize: 16)),
+                      trailing: isSelected
+                          ? const Icon(Icons.check, color: Color(0xFF6C63FF))
+                          : null,
+                      onTap: () {
+                        ref.read(localeProvider.notifier).setLocale(opt.code);
+                        Navigator.pop(ctx);
+                      },
+                    );
+                  }),
+                  const SizedBox(height: 12),
+                ],
               ),
             ),
-            const SizedBox(height: 20),
-            Text(
-              l.selectLanguage,
-              style: const TextStyle(
-                fontSize: 18, fontWeight: FontWeight.w700,
-                color: AppColors.text,
-              ),
-            ),
-            const SizedBox(height: 16),
-            ...languageOptions.map((opt) {
-              final isSelected = currentLocale.languageCode == opt.code;
-              return ListTile(
-                title: Text(opt.label, style: const TextStyle(fontSize: 16)),
-                trailing: isSelected
-                    ? const Icon(Icons.check, color: Color(0xFF6C63FF))
-                    : null,
-                onTap: () {
-                  ref.read(localeProvider.notifier).setLocale(opt.code);
-                  Navigator.pop(ctx);
-                },
-              );
-            }),
-            const SizedBox(height: 12),
-          ],
+          ),
         ),
       );
     },

@@ -136,10 +136,8 @@ class _HomeHeader extends ConsumerWidget {
       // 已打卡 → 展示汇总
       showModalBottomSheet(
         context: context,
-        backgroundColor: AppColors.background,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
+        backgroundColor: Colors.transparent,
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
         builder: (_) => _StreakSummarySheet(
           streakDays: info.currentStreak,
           longestStreak: info.longestStreak,
@@ -155,11 +153,8 @@ class _HomeHeader extends ConsumerWidget {
     final milestone = MilestoneData.hit(updatedInfo.currentStreak, MilestoneData.defaults);
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (_) => _CheckInCelebrationSheet(
         streakDays: updatedInfo.currentStreak,
         longestStreak: updatedInfo.longestStreak,
@@ -172,10 +167,7 @@ class _HomeHeader extends ConsumerWidget {
   void _showDebugPanel(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.background,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
+      backgroundColor: Colors.transparent,
       builder: (_) => const _DebugStreakPanel(),
     );
   }
