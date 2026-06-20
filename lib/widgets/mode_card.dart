@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
+import '../core/design_tokens.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
@@ -57,10 +58,11 @@ class ModeCard extends ConsumerWidget {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
             boxShadow: [
+              ...DesignShadows.card,
               BoxShadow(
-                color: mode.color.withAlpha(15),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
+                color: mode.color.withAlpha(12),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
               ),
             ],
           ),
