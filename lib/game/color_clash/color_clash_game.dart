@@ -158,7 +158,6 @@ class ColorClashGame extends BaseGame {
           color: wordColor,
           fontSize: 48,
           fontWeight: FontWeight.w800,
-          fontFamily: 'System',
         ),
       ),
       textDirection: TextDirection.ltr,
