@@ -4,10 +4,12 @@ import 'dart:ui';
 class ColorWord {
   final String word;
   final Color displayColor;
+  final Color meaningColor;
 
   ColorWord({
     required this.word,
     required this.displayColor,
+    required this.meaningColor,
   });
 }
 

@@ -143,14 +143,15 @@ class ColorClashGame extends BaseGame {
     if (_currentWord == null) return;
     final center = Offset(canvasSize.width / 2, canvasSize.height * 0.35);
     final wordColor = _currentWord!.displayColor;
+    final meaningColor = _currentWord!.meaningColor;
 
-    // Background circle
+    // Background circle — conflict color (word's meaning, not display)
     final bgPaint = Paint()
-      ..color = wordColor.withAlpha(20)
+      ..color = meaningColor.withAlpha(20)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(center, 80, bgPaint);
 
-    // Word text
+    // Word text — display color
     final textPainter = TextPainter(
       text: TextSpan(
         text: _currentWord!.word,
@@ -313,6 +314,7 @@ class ColorClashGame extends BaseGame {
     _currentWord = ColorWord(
       word: strings.colorNames[wordIndex],
       displayColor: StroopColors.colorValues[finalDisplayIndex],
+      meaningColor: StroopColors.colorValues[wordIndex],
     );
   }
 

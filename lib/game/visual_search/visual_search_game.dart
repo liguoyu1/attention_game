@@ -42,6 +42,7 @@ class VisualSearchGame extends BaseGame {
   bool _showingFeedback = false;
   double _feedbackTimer = 0;
   bool _lastWasCorrect = false;
+  Offset? _lastTargetCenter;
   int _hits = 0;
   int _misses = 0;
   int _timeouts = 0;
@@ -239,6 +240,7 @@ class VisualSearchGame extends BaseGame {
       _trialTimer += dt * 1000;
       if (_trialTimer >= _timeLimitMs) {
         _timeouts++;
+        _lastTargetCenter = _items.where((e) => e.isTarget).firstOrNull?.bounds.center;
         gameState.addWrong();
         gameState.addScore(VisualSearchConfig.timePenalty);
         onWrong?.call();
@@ -348,6 +350,26 @@ class VisualSearchGame extends BaseGame {
       canvas,
       Offset(center.dx - painter.width / 2, center.dy - painter.height / 2),
     );
+
+    // Show correct target location when wrong
+    if (!_lastWasCorrect && _lastTargetCenter != null) {
+      final target = _lastTargetCenter!;
+      final ringPaint = Paint()
+        ..color = AppColors.primary.withAlpha(180)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3;
+      canvas.drawCircle(target, 24, ringPaint);
+      // Arrow text
+      final hint = TextPainter(
+        text: const TextSpan(
+          text: '← 正确答案',
+          style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w600),
+        ),
+        textDirection: TextDirection.ltr,
+      );
+      hint.layout();
+      hint.paint(canvas, Offset(target.dx - hint.width - 30, target.dy - hint.height / 2));
+    }
   }
 
   void _renderHUD(Canvas canvas) {
@@ -466,6 +488,7 @@ class VisualSearchGame extends BaseGame {
           );
         } else {
           _misses++;
+          _lastTargetCenter = _items.where((e) => e.isTarget).firstOrNull?.bounds.center;
           gameState.addWrong();
           onWrong?.call();
           gameState.addScore(VisualSearchConfig.wrongPenalty);
