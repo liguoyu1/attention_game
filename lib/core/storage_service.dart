@@ -136,6 +136,8 @@ class StorageService {
     final data = _progressBoxRef.get(_progressKey);
     if (data != null && data is PlayerProgress) {
       data.ensureInitialUnlocks();
+      // 旧数据迁移：免费范围外的关卡锁定（之前版本可能已解锁）
+      data.enforceFreeTier();
       return data;
     }
     final fresh = PlayerProgress();

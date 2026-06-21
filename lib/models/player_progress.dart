@@ -110,6 +110,16 @@ class PlayerProgress extends HiveObject {
     }
   }
 
+  /// 旧数据迁移：锁定免费范围外的关卡（之前版本可能已解锁）
+  void enforceFreeTier() {
+    for (final mode in GameMode.values) {
+      for (int lvl = mode.freeLevelCount + 1; lvl <= mode.totalLevels; lvl++) {
+        final ld = getOrCreateLevel(mode, lvl);
+        ld.unlocked = false;
+      }
+    }
+  }
+
   Map<String, dynamic> toJson() => {
         'levelProgress': levelProgress.map(
           (k, v) => MapEntry(k, v.map((ld) => ld.toJson()).toList()),
