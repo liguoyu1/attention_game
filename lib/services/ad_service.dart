@@ -24,7 +24,9 @@ abstract class AdService {
   void dispose();
 }
 
-/// No-op implementation: shows a mock dialog in debug mode.
+/// No-op implementation: simulates a timed ad in debug mode.
+/// Shows a 3s countdown, auto-completes if user waits, returns
+/// [skipped] if the overlay is dismissed early.
 /// In release mode returns [AdRewardResult.skipped] (ad SDK not integrated).
 class NoOpAdService implements AdService {
   @override
@@ -33,40 +35,108 @@ class NoOpAdService implements AdService {
     required VoidCallback onReward,
   }) async {
     if (kDebugMode) {
-      // Show a mock ad dialog so dev can test both paths
       final ctx = AdServiceManager._navigatorKey?.currentContext;
       if (ctx != null) {
         final result = await showDialog<AdRewardResult>(
           context: ctx,
-          barrierDismissible: false,
-          builder: (_) => AlertDialog(
-            title: const Text('🧪 模拟激励广告'),
-            content: const Text('选择操作来模拟广告结果'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(AdRewardResult.skipped),
-                child: const Text('跳过 (不给奖励)'),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.of(ctx).pop(AdRewardResult.completed),
-                child: const Text('完整看完 (给奖励)'),
-              ),
-            ],
-          ),
+          barrierDismissible: true,
+          builder: (ctx) => _MockAdDialog(),
         );
-        if (result == AdRewardResult.completed) {
-          onReward();
-          return AdRewardResult.completed;
+        // Dismissed → skipped
+        if (result != AdRewardResult.completed) {
+          return AdRewardResult.skipped;
         }
-        return AdRewardResult.skipped;
+        onReward();
+        return AdRewardResult.completed;
       }
-      // Fallback: auto-complete if no context
-      onReward();
-      return AdRewardResult.completed;
     }
     debugPrint('AdService: no-op rewarded ad');
     return AdRewardResult.skipped;
   }
+
+  @override
+  Future<void> showInterstitial({required String adUnitId}) async {
+    debugPrint('AdService: no-op interstitial ad');
+  }
+
+  @override
+  bool get isRewardedReady => false;
+
+  @override
+  void dispose() {}
+}
+
+/// Mock ad overlay — 3s countdown, auto-completes when timer finishes.
+/// Tapping the close button or dismissing returns [skipped].
+class _MockAdDialog extends StatefulWidget {
+  @override
+  State<_MockAdDialog> createState() => _MockAdDialogState();
+}
+
+class _MockAdDialogState extends State<_MockAdDialog>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(vsync: this, duration: const Duration(seconds: 3));
+    _ctrl.addListener(() => setState(() {}));
+    _ctrl.addStatusListener((s) {
+      if (s == AnimationStatus.completed && context.mounted) {
+        Navigator.of(context).pop(AdRewardResult.completed);
+      }
+    });
+    _ctrl.forward();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: true,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Navigator.of(context).pop(AdRewardResult.skipped);
+      },
+      child: AlertDialog(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('🎬', style: TextStyle(fontSize: 40)),
+            const SizedBox(height: 12),
+            const Text('模拟激励广告'),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: 200,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: _ctrl.value,
+                  minHeight: 6,
+                  backgroundColor: Colors.grey.shade200,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text('${3 - (_ctrl.value * 3).toInt()}s',
+                style: const TextStyle(fontSize: 12, color: Colors.grey)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(AdRewardResult.skipped),
+            child: const Text('✕ 跳过'),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
   @override
   Future<void> showInterstitial({required String adUnitId}) async {
