@@ -90,8 +90,12 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
       ld.setStars(result.stars);
 
       if (result.isPassed && result.level < result.mode.totalLevels) {
-        final nextLd = state.getOrCreateLevel(result.mode, result.level + 1);
-        nextLd.unlocked = true;
+        final nextLevel = result.level + 1;
+        // 免费范围内自动解锁，付费关卡必须看广告
+        if (nextLevel <= result.mode.freeLevelCount) {
+          final nextLd = state.getOrCreateLevel(result.mode, nextLevel);
+          nextLd.unlocked = true;
+        }
       }
     }
 
