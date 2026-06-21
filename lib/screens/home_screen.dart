@@ -724,63 +724,58 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                     ),
                   ),
                 ],
-                // 看广告补签昨天（昨天漏打卡时显示）
-                if (widget.canRepairYesterday) ...[
-                  const SizedBox(height: 16),
-                  GestureDetector(
-                    onTap: () => _repairWithAd(context),
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1).withAlpha(15),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: const Color(0xFF6366F1).withAlpha(40),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.play_circle_outline_rounded,
-                            size: 18,
-                            color: Color(0xFF6366F1),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            l.adRepairYesterday,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF6366F1),
+                const SizedBox(height: 20),
+                // 补打卡 + 继续 并列
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => _repairWithAd(context),
+                        child: Container(
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF6366F1).withAlpha(15),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: const Color(0xFF6366F1).withAlpha(40),
                             ),
                           ),
-                        ],
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.play_circle_outline_rounded, size: 18, color: Color(0xFF6366F1)),
+                              const SizedBox(width: 4),
+                              Text(
+                                l.adRepairYesterday,
+                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF6366F1)),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ],
-                const SizedBox(height: 24),
-                // 关闭按钮
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF6B35),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFFF6B35),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            elevation: 0,
+                          ),
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: Text(
+                            l.continueTrainingBtn,
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                          ),
+                        ),
                       ),
-                      elevation: 0,
                     ),
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(
-                      l.continueTrainingBtn,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                    ),
-                  ),
+                  ],
                 ),
               ],
             ),
