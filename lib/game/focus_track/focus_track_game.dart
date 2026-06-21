@@ -424,7 +424,7 @@ class FocusTrackGame extends BaseGame {
       textDirection: TextDirection.ltr,
     );
     scorePainter.layout();
-    scorePainter.paint(canvas, const Offset(20, 50));
+    scorePainter.paint(canvas, const Offset(20, 95));
 
     // Timer
     final remaining = max(0, _totalDurationMs - _elapsedMs);
@@ -445,7 +445,7 @@ class FocusTrackGame extends BaseGame {
     timerPainter.layout();
     timerPainter.paint(
       canvas,
-      Offset(canvasSize.width - timerPainter.width - 20, 56),
+      Offset(canvasSize.width - timerPainter.width - 20, 95),
     );
 
     // Instruction
