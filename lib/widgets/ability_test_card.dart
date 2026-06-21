@@ -34,12 +34,14 @@ class AbilityTestCard extends ConsumerWidget {
           ),
         ),
         child: GestureDetector(
-          onTap: () {
+          onTap: () async {
             if (hasCompletedToday) {
               if (showAdButton) {
-                ref.read(abilityTestProvider.notifier).watchAdForExtraAttempt(
-                  adUnitId: 'ability_test_extra_attempt',
-                );
+                final result = await ref.read(abilityTestProvider.notifier)
+                    .watchAdForExtraAttempt(adUnitId: 'ability_test_extra_attempt');
+                if (result == AdRewardResult.completed && context.mounted) {
+                  context.push('/ability-test');
+                }
               }
               return;
             }

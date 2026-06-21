@@ -65,7 +65,6 @@ class GoogleAdMobService implements AdService {
     required String adUnitId,
     required VoidCallback onReward,
   }) async {
-    // 如果还没加载完成，等最多15秒
     if (_rewardedAd == null) {
       debugPrint('AdMob: no rewarded ad ready, waiting for load...');
       _loadRewarded();
@@ -77,8 +76,9 @@ class GoogleAdMobService implements AdService {
 
     final ad = _rewardedAd;
     if (ad == null) {
-      debugPrint('AdMob: rewarded ad failed to load within timeout');
-      return AdRewardResult.failed;
+      debugPrint('AdMob: no ad available, falling back to mock dialog');
+      // AdMob不可用时降级到模拟广告
+      return NoOpAdService().showRewarded(adUnitId: adUnitId, onReward: onReward);
     }
 
     final completer = Completer<AdRewardResult>();
