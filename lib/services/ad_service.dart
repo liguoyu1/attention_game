@@ -107,9 +107,23 @@ class _MockAdDialogState extends State<_MockAdDialog>
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).pop(AdRewardResult.skipped),
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade200,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Icon(Icons.close, size: 20, color: Colors.black54),
+                ),
+              ),
+            ),
             const Text('🎬', style: TextStyle(fontSize: 40)),
             const SizedBox(height: 12),
-            const Text('模拟激励广告'),
+            const Text('观看激励广告...'),
             const SizedBox(height: 16),
             SizedBox(
               width: 200,
@@ -125,29 +139,16 @@ class _MockAdDialogState extends State<_MockAdDialog>
             const SizedBox(height: 8),
             Text('${3 - (_ctrl.value * 3).toInt()}s',
                 style: const TextStyle(fontSize: 12, color: Colors.grey)),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(AdRewardResult.skipped),
+              child: const Text('跳过广告', style: TextStyle(color: Colors.grey)),
+            ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(AdRewardResult.skipped),
-            child: const Text('✕ 跳过'),
-          ),
-        ],
       ),
     );
   }
-}
-
-  @override
-  Future<void> showInterstitial({required String adUnitId}) async {
-    debugPrint('AdService: no-op interstitial ad');
-  }
-
-  @override
-  bool get isRewardedReady => false;
-
-  @override
-  void dispose() {}
 }
 
 /// Singleton accessor (can be swapped at app startup)
