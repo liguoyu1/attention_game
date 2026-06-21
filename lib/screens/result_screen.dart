@@ -218,7 +218,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (widget.result.isPassed && !isLastLevel)
+                      if (widget.result.isPassed && !isLastLevel &&
+                          ref.read(progressProvider.notifier).canPlayLevel(widget.mode, nextLevel))
                         GradientButton(
                           label: AppLocalizations.of(context)!.nextLevel,
                           icon: Icons.arrow_forward_rounded,
