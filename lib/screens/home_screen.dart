@@ -736,7 +736,7 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                         child: Container(
                           height: 48,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withAlpha(15),
+                            color: const Color(0xFF6366F1).withAlpha(25),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: const Color(0xFF6366F1).withAlpha(40),
@@ -932,9 +932,9 @@ class _StreakSummarySheet extends StatelessWidget {
                   child: Container(
                     height: 48,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF6366F1).withAlpha(15),
+                      color: const Color(0xFF6366F1).withAlpha(25),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFF6366F1).withAlpha(40)),
+                      border: Border.all(color: const Color(0xFF6366F1).withAlpha(80)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
