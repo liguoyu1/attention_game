@@ -76,9 +76,8 @@ class GoogleAdMobService implements AdService {
 
     final ad = _rewardedAd;
     if (ad == null) {
-      debugPrint('AdMob: no ad available, falling back to mock dialog');
-      // AdMob不可用时降级到模拟广告
-      return NoOpAdService().showRewarded(adUnitId: adUnitId, onReward: onReward);
+      debugPrint('AdMob: no ad available, returning failed');
+      return AdRewardResult.failed;
     }
 
     final completer = Completer<AdRewardResult>();
