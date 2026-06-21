@@ -473,7 +473,7 @@ class _AbilityTestResultScreenState
                   if (session?.completed == true && notifier.extraAttemptUsed) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(AppLocalizations.of(context)!.dailyLimitReached)),
+                        const SnackBar(content: Text('今日测试次数已用完，明天再来')),
                       );
                     }
                     return;

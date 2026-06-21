@@ -73,52 +73,55 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppLayout.paddingLg),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(flex: 2),
+        child: Column(
+          children: [
+            // Scrollable content
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppLayout.paddingLg),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 24),
 
-              // Result header
-              Text(
-                widget.result.isPassed ? AppLocalizations.of(context)!.levelPassed : AppLocalizations.of(context)!.levelFailed,
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: widget.result.isPassed ? AppColors.success : AppColors.error,
+                    // Result header
+                    Text(
+                      widget.result.isPassed ? AppLocalizations.of(context)!.levelPassed : AppLocalizations.of(context)!.levelFailed,
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: widget.result.isPassed ? AppColors.success : AppColors.error,
+                          ),
                     ),
-              ),
-              const SizedBox(height: AppLayout.paddingLg),
+                    const SizedBox(height: AppLayout.paddingLg),
 
-              // Stars
-              StarRating(stars: widget.result.stars, size: 48),
-              const SizedBox(height: AppLayout.paddingXl),
+                    // Stars
+                    StarRating(stars: widget.result.stars, size: 48),
+                    const SizedBox(height: AppLayout.paddingXl),
 
-              // Score
-              Text(
-                '${widget.result.score}',
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      fontSize: 56,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.text,
+                    // Score
+                    Text(
+                      '${widget.result.score}',
+                      style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                            fontSize: 56,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.text,
+                          ),
                     ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                AppLocalizations.of(context)!.highScore,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: AppLayout.paddingLg),
+                    const SizedBox(height: 4),
+                    Text(
+                      AppLocalizations.of(context)!.highScore,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: AppLayout.paddingLg),
 
-              // Stats
-              Container(
-                padding: const EdgeInsets.all(AppLayout.paddingMd),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppLayout.radiusLg),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    // Stats
+                    Container(
+                      padding: const EdgeInsets.all(AppLayout.paddingMd),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(AppLayout.radiusLg),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Expanded(
                       child: _ResultStat(
@@ -202,103 +205,110 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                   ),
                 );
               }),
-
-              const Spacer(flex: 2),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          ),
 
               // Action buttons
               SafeArea(
-                child: Column(
-                  children: [
-                    if (widget.result.isPassed && !isLastLevel)
-                      GradientButton(
-                        label: AppLocalizations.of(context)!.nextLevel,
-                        icon: Icons.arrow_forward_rounded,
-                        gradient: const LinearGradient(
-                          colors: [AppColors.primary, AppColors.primaryDark],
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(AppLayout.paddingLg, 0, AppLayout.paddingLg, AppLayout.paddingSm),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (widget.result.isPassed && !isLastLevel)
+                        GradientButton(
+                          label: AppLocalizations.of(context)!.nextLevel,
+                          icon: Icons.arrow_forward_rounded,
+                          gradient: const LinearGradient(
+                            colors: [AppColors.primary, AppColors.primaryDark],
+                          ),
+                          onPressed: () => context.go('/game/${widget.mode.name}/$nextLevel'),
                         ),
-                        onPressed: () => context.go('/game/${widget.mode.name}/$nextLevel'),
+                      const SizedBox(height: AppLayout.paddingMd),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () =>
+                                  context.go('/game/${widget.mode.name}/${widget.level}'),
+                              icon: const Icon(Icons.replay_rounded),
+                              label: Text(AppLocalizations.of(context)!.retry),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.text,
+                                side: const BorderSide(color: AppColors.border),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: AppLayout.paddingMd,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.circular(AppLayout.radiusMd),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: AppLayout.paddingMd),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () => context.go('/'),
+                              icon: const Icon(Icons.exit_to_app_rounded),
+                              label: Text(AppLocalizations.of(context)!.exit),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.error,
+                                side: BorderSide(color: AppColors.error.withAlpha(80)),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: AppLayout.paddingMd,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.circular(AppLayout.radiusMd),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    const SizedBox(height: AppLayout.paddingMd),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () =>
-                                context.go('/game/${widget.mode.name}/${widget.level}'),
-                            icon: const Icon(Icons.replay_rounded),
-                            label: Text(AppLocalizations.of(context)!.retry),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.text,
-                              side: const BorderSide(color: AppColors.border),
-                              padding: const EdgeInsets.symmetric(
-                                vertical: AppLayout.paddingMd,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.circular(AppLayout.radiusMd),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppLayout.paddingMd),
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () => context.go('/'),
-                            icon: const Icon(Icons.exit_to_app_rounded),
-                            label: Text(AppLocalizations.of(context)!.exit),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.error,
-                              side: BorderSide(color: AppColors.error.withAlpha(80)),
-                              padding: const EdgeInsets.symmetric(
-                                vertical: AppLayout.paddingMd,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.circular(AppLayout.radiusMd),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppLayout.paddingSm),
+                      const SizedBox(height: AppLayout.paddingSm),
 
-                    // Challenge a friend
-                    if (widget.result.isPassed && widget.result.score > 0)
-                      SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton.icon(
-                          onPressed: () async {
-                            final code = await ref.read(challengeProvider.notifier).createChallenge(
-                              mode: widget.mode.name,
-                              level: widget.level,
-                              score: widget.result.score,
-                              stars: widget.result.stars,
-                            );
-                            if (code != null && context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('挑战码已生成: $code'), duration: const Duration(seconds: 4)),
+                      // Challenge a friend
+                      if (widget.result.isPassed && widget.result.score > 0)
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: () async {
+                              final code = await ref.read(challengeProvider.notifier).createChallenge(
+                                mode: widget.mode.name,
+                                level: widget.level,
+                                score: widget.result.score,
+                                stars: widget.result.stars,
                               );
-                            } else if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('创建挑战失败，请重试')),
-                              );
-                            }
-                          },
-                          icon: const Icon(Icons.emoji_events_rounded),
-                          label: Text(AppLocalizations.of(context)!.friendChallenge),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: const Color(0xFF6C63FF),
-                            side: const BorderSide(color: Color(0xFF6C63FF)),
-                            padding: const EdgeInsets.symmetric(vertical: AppLayout.paddingMd),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppLayout.radiusMd),
+                              if (code != null && context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('挑战码已生成: $code'), duration: const Duration(seconds: 4)),
+                                );
+                              } else if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('创建挑战失败，请重试')),
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.emoji_events_rounded),
+                            label: Text(AppLocalizations.of(context)!.friendChallenge),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFF6C63FF),
+                              side: const BorderSide(color: Color(0xFF6C63FF)),
+                              padding: const EdgeInsets.symmetric(vertical: AppLayout.paddingMd),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(AppLayout.radiusMd),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    const SizedBox(height: AppLayout.paddingSm),
-                  ],
+                      const SizedBox(height: AppLayout.paddingSm),
+                    ],
+                  ),
                 ),
               ),
             ],
