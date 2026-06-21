@@ -233,9 +233,9 @@ class VisualSearchConfig {
 
   /// Difficulty type per level: 0=color, 1=shape, 2=rotation, 3=combo
   static const List<int> diffType = [
-    0, 0, 0, 1, 1, // L1-5
-    1, 1, 2, 2, 2, // L6-10
-    2, 2, 2, 3, 3, // L11-15
+    0, 0, 0, 0, 0, // L1-5
+    0, 0, 1, 1, 1, // L6-10
+    1, 1, 1, 3, 3, // L11-15
     3, 3, 3, 3, 3, // L16-20
   ];
 
