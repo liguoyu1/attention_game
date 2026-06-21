@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -346,8 +345,6 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
     final modeIdx = session.currentModeIndex;
     final totalModes = session.modeOrder.length;
     final composite = ref.read(assessmentProvider.notifier).compositeScore(session);
-    final trend = ref.read(assessmentProvider.notifier).abilityTrend;
-    final mom = trend.momentum[_currentMode?.name ?? ''] ?? 0.0;
     final ability = ((_low + _high) / 2).round();
 
     return Container(

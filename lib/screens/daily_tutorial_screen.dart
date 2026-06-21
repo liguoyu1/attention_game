@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
-import '../models/game_mode.dart';
 import '../providers/daily_provider.dart';
 
 /// Tutorial screen shown before daily challenge for the first time.

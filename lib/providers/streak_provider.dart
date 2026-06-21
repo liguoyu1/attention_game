@@ -129,9 +129,9 @@ class StreakNotifier extends Notifier<StreakData> {
       currentStreak: days,
       longestStreak: days > state.longestStreak ? days : state.longestStreak,
       frozenDays: state.frozenDays,
-      // Back-date so next checkIn today won't auto-trigger
+      // Back-date by 2 days so canRepairYesterday (diff==2) triggers
       lastLoginDate: DateTime(now.year, now.month, now.day)
-          .subtract(Duration(days: 1)),
+          .subtract(const Duration(days: 2)),
     );
     await box.put('streak', fresh);
     state = fresh;

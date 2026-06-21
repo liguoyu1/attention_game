@@ -206,18 +206,6 @@ class AssessmentNotifier extends Notifier<AssessmentDailyState> {
   static const int _abstractMin = 1;       // abstract difficulty floor
   static const int _abstractMax = 100;     // abstract difficulty ceiling
 
-  /// Per-mode consecutive-failure tolerance. Higher tolerance for
-  /// modes with steeper learning curves (N-Back, Visual Search).
-  static const Map<String, int> _failureTolerance = {
-    'quickTap': 2,
-    'colorClash': 2,
-    'dualNBack': 4,
-    'visualSearch': 3,
-    'focusTrack': 3,
-  };
-
-  int _toleranceFor(String modeName) =>
-      _failureTolerance[modeName] ?? 3;
 
   /// Map abstract difficulty 1-100 to game level 1-20.
   /// 1-20 → L1, 21-40 → L2, ..., 81-100 → L20. This gives 100
@@ -660,8 +648,6 @@ class AssessmentNotifier extends Notifier<AssessmentDailyState> {
     return '$y$m$day';
   }
 }
-
-final _rng = Random();
 
 final assessmentProvider =
     NotifierProvider<AssessmentNotifier, AssessmentDailyState>(
