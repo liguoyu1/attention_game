@@ -70,21 +70,19 @@ class StreakNotifier extends Notifier<StreakData> {
     return ok;
   }
 
-  /// Reward-ad flow: back-fill a single missed day, then perform a
-  /// normal today check-in. Returns true when the repair actually
-  /// changed something (i.e. yesterday was missed but the day
-  /// before was checked).
+  /// Reward-ad flow: back-fill a missed day (repair) OR add a freeze
+  /// day when no gap exists (reward). Always returns true (the ad was
+  /// watched and something was granted).
   bool repairYesterdayWithAd() {
     final now = DateTime.now();
     final data = state;
     final repaired = data.repairMissedYesterday(now);
-    if (!repaired) return false;
-    data.checkIn(now);
-    // Publish a new instance so Riverpod listeners (the home button
-    // and the streakInfoProvider derived provider) actually rebuild.
-    // Put the new instance into the box rather than calling
-    // HiveObject.save() on it (save() requires the object to already
-    // be in a box).
+    if (repaired) {
+      data.checkIn(now);
+    } else {
+      // No gap to repair → give a freeze day as reward
+      data.frozenDays++;
+    }
     final fresh = StreakData(
       currentStreak: data.currentStreak,
       longestStreak: data.longestStreak,
