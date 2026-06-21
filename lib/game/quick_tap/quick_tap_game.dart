@@ -98,7 +98,7 @@ class QuickTapGame extends BaseGame {
       textDirection: TextDirection.ltr,
     );
     textPainter.layout();
-    textPainter.paint(canvas, const Offset(20, 95));
+    textPainter.paint(canvas, const Offset(20, 120));
 
     // Progress
     if (_started) {
@@ -116,7 +116,7 @@ class QuickTapGame extends BaseGame {
       progressText.layout();
       progressText.paint(
         canvas,
-        Offset(canvasSize.width - progressText.width - 20, 95),
+        Offset(canvasSize.width - progressText.width - 20, 120),
       );
 
       // Combo

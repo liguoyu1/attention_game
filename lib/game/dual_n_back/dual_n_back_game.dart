@@ -663,7 +663,7 @@ class DualNBackGame extends BaseGame {
       textDirection: TextDirection.ltr,
     );
     scorePainter.layout();
-    scorePainter.paint(canvas, const Offset(20, 95));
+    scorePainter.paint(canvas, const Offset(20, 120));
 
     // Instruction
     final hintPainter = TextPainter(

@@ -97,7 +97,7 @@ class ColorClashGame extends BaseGame {
       textDirection: TextDirection.ltr,
     );
     scorePainter.layout();
-    scorePainter.paint(canvas, const Offset(20, 95));
+    scorePainter.paint(canvas, const Offset(20, 120));
 
     // Progress
     final progressPainter = TextPainter(
@@ -114,7 +114,7 @@ class ColorClashGame extends BaseGame {
     progressPainter.layout();
     progressPainter.paint(
       canvas,
-      Offset(canvasSize.width - progressPainter.width - 20, 95),
+      Offset(canvasSize.width - progressPainter.width - 20, 120),
     );
 
     // Instruction text
