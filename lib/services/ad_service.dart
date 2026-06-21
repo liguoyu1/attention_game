@@ -34,23 +34,20 @@ class NoOpAdService implements AdService {
     required String adUnitId,
     required VoidCallback onReward,
   }) async {
-    if (kDebugMode) {
-      final ctx = AdServiceManager._navigatorKey?.currentContext;
-      if (ctx != null) {
-        final result = await showDialog<AdRewardResult>(
-          context: ctx,
-          barrierDismissible: true,
-          builder: (ctx) => _MockAdDialog(),
-        );
-        // Dismissed → skipped
-        if (result != AdRewardResult.completed) {
-          return AdRewardResult.skipped;
-        }
-        onReward();
-        return AdRewardResult.completed;
+    final ctx = AdServiceManager._navigatorKey?.currentContext;
+    if (ctx != null) {
+      final result = await showDialog<AdRewardResult>(
+        context: ctx,
+        barrierDismissible: true,
+        builder: (ctx) => _MockAdDialog(),
+      );
+      if (result != AdRewardResult.completed) {
+        return AdRewardResult.skipped;
       }
+      onReward();
+      return AdRewardResult.completed;
     }
-    debugPrint('AdService: no-op rewarded ad');
+    debugPrint('AdService: no-op rewarded ad (no context)');
     return AdRewardResult.skipped;
   }
 
