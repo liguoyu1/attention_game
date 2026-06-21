@@ -513,6 +513,30 @@ class _DividerDot extends StatelessWidget {
   }
 }
 
+// ─── 看广告补打卡（弹窗级通用） ────────────────────────────────
+
+Future<void> _repairWithAd(BuildContext context) async {
+  final rootRef = ProviderScope.containerOf(context);
+  final result = await AdServiceManager.instance.showRewarded(
+    adUnitId: AdConfig.rewardedFreeze,
+    onReward: () {
+      rootRef.read(streakProvider.notifier).repairYesterdayWithAd();
+    },
+  );
+  if (context.mounted) {
+    if (result == AdRewardResult.skipped) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.adNotCompleted),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
+}
+
 // ─── 打卡庆祝弹窗 ───────────────────────────────────────────────
 
 class _CheckInCelebrationSheet extends StatefulWidget {
@@ -558,28 +582,6 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
   void dispose() {
     _anim.dispose();
     super.dispose();
-  }
-
-  Future<void> _repairWithAd(BuildContext context) async {
-    final rootRef = ProviderScope.containerOf(context);
-    final result = await AdServiceManager.instance.showRewarded(
-      adUnitId: AdConfig.rewardedFreeze,
-      onReward: () {
-        rootRef.read(streakProvider.notifier).repairYesterdayWithAd();
-      },
-    );
-    if (context.mounted) {
-      if (result == AdRewardResult.skipped) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.adNotCompleted),
-            duration: const Duration(seconds: 2),
-          ),
-        );
-      } else {
-        Navigator.of(context).pop(); // 关闭打卡弹窗，刷新主页面
-      }
-    }
   }
 
   @override
@@ -920,23 +922,49 @@ class _StreakSummarySheet extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF6B35),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                elevation: 0,
+          const SizedBox(height: 20),
+          // 补打卡 + 确定 并列
+          Row(
+            children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: () => _repairWithAd(context),
+                  child: Container(
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF6366F1).withAlpha(15),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: const Color(0xFF6366F1).withAlpha(40)),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.play_circle_outline_rounded, size: 18, color: Color(0xFF6366F1)),
+                        const SizedBox(width: 4),
+                        Text(l.adRepairYesterday,
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF6366F1))),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(
-                l.ok,
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+              const SizedBox(width: 10),
+              Expanded(
+                child: SizedBox(
+                  height: 48,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF6B35),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      elevation: 0,
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(l.ok, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ],
       ),
