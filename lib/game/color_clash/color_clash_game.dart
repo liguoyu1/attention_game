@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/painting.dart';
 import '../base_game.dart';
+import '../game_strings.dart';
 import '../components/particle_emitter.dart';
 import '../components/score_display.dart';
 import '../../core/constants.dart';
