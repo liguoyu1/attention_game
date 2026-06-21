@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ad_config.dart';
@@ -75,42 +74,10 @@ class GoogleAdMobService implements AdService {
       }
     }
 
-    // 先弹出确认弹窗，用户可选择退出
-    final ctx = AdServiceManager.navigatorKey?.currentContext;
-    if (ctx != null) {
-      final shouldProceed = await showDialog<bool>(
-        context: ctx,
-        barrierDismissible: true,
-        builder: (ctx) => AlertDialog(
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('🎬', style: TextStyle(fontSize: 40)),
-              SizedBox(height: 12),
-              Text('观看激励广告可获得奖励', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-              SizedBox(height: 4),
-              Text('完整看完即可获得奖励，中途退出无奖励', style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text('✕ 不看', style: TextStyle(color: Colors.grey.shade600)),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: Text('开始观看'),
-            ),
-          ],
-        ),
-      );
-      if (shouldProceed != true) return AdRewardResult.skipped;
-    }
-
     final ad = _rewardedAd;
     if (ad == null) {
-      debugPrint('AdMob: no ad available, returning failed');
-      return AdRewardResult.failed;
+      debugPrint('AdMob: no ad available, fallback to mock ad');
+      return NoOpAdService().showRewarded(adUnitId: adUnitId, onReward: onReward);
     }
 
     final completer = Completer<AdRewardResult>();
