@@ -239,6 +239,20 @@ class ColorClashGame extends BaseGame {
         center.dy - painter.height / 2,
       ),
     );
+
+    // When wrong: highlight the correct button
+    if (!_lastWasCorrect && _currentWord != null) {
+      final correctIdx = StroopColors.colorValues.indexOf(_currentWord!.displayColor);
+      final btnIdx = _availableIndices.indexOf(correctIdx);
+      if (btnIdx >= 0 && btnIdx < _buttonRects.length) {
+        final rect = _buttonRects[btnIdx];
+        final ringPaint = Paint()
+          ..color = AppColors.success.withAlpha(180)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4;
+        canvas.drawRRect(RRect.fromRectAndRadius(rect, const Radius.circular(12)), ringPaint);
+      }
+    }
   }
 
   @override
