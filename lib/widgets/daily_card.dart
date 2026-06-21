@@ -47,7 +47,10 @@ class DailyCard extends ConsumerWidget {
         },
               child: GestureDetector(
         onTap: () {
-            if (challenge.completed) return;
+            if (challenge.completed) {
+              _watchAdForDaily(context, ref);
+              return;
+            }
             if (storage?.hasSeenDailyTutorial() ?? false) {
               _startDailyChallenge(context, challenge);
             } else {
