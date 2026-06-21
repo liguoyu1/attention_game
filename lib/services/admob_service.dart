@@ -65,16 +65,24 @@ class GoogleAdMobService implements AdService {
     required String adUnitId,
     required VoidCallback onReward,
   }) async {
+    // 如果还没加载完成，等最多15秒
+    if (_rewardedAd == null) {
+      debugPrint('AdMob: no rewarded ad ready, waiting for load...');
+      _loadRewarded();
+      for (int i = 0; i < 30; i++) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        if (_rewardedAd != null) break;
+      }
+    }
+
     final ad = _rewardedAd;
     if (ad == null) {
-      debugPrint('AdMob: no rewarded ad ready, loading one...');
-      _loadRewarded();
+      debugPrint('AdMob: rewarded ad failed to load within timeout');
       return AdRewardResult.failed;
     }
 
     final completer = Completer<AdRewardResult>();
 
-    // Set callbacks BEFORE show() to avoid race (user closing ad before override)
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (dismissedAd) {
         _rewardedAd = null;
@@ -100,11 +108,11 @@ class GoogleAdMobService implements AdService {
       },
     );
 
-    // 1s timeout: 广告1s不返回则跳过，避免卡UI
+    // 30s timeout, bail as skipped
     return completer.future.timeout(
-      const Duration(seconds: 1),
+      const Duration(seconds: 30),
       onTimeout: () {
-        debugPrint('AdMob: rewarded ad timeout (1s) treating as skipped');
+        debugPrint('AdMob: rewarded ad timeout (30s) treating as skipped');
         _rewardedAd = null;
         _loadRewarded();
         return AdRewardResult.skipped;
