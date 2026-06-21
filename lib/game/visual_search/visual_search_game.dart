@@ -363,7 +363,7 @@ class VisualSearchGame extends BaseGame {
       textDirection: TextDirection.ltr,
     );
     scorePainter.layout();
-    scorePainter.paint(canvas, const Offset(20, 120));
+    scorePainter.paint(canvas, Offset((canvasSize.width - scorePainter.width) / 2, 120));
 
     final progressPainter = TextPainter(
       text: TextSpan(
