@@ -162,6 +162,9 @@ class AdServiceManager {
     _navigatorKey = key;
   }
 
+  /// Root navigator key for showing dialogs from non-widget contexts.
+  static GlobalKey<NavigatorState>? get navigatorKey => _navigatorKey;
+
   static void init(AdService service) {
     _instance = service;
     debugPrint('AdService: initialized with ${service.runtimeType}');
