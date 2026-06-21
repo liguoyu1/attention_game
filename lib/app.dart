@@ -7,6 +7,7 @@ import 'i18n/app_localizations.dart';
 import 'models/game_mode.dart';
 import 'providers/locale_provider.dart';
 import 'providers/connectivity_provider.dart';
+import 'services/ad_service.dart';
 import 'widgets/milestone_overlay.dart';
 import 'screens/home_screen.dart';
 import 'screens/level_select_screen.dart';
@@ -247,6 +248,7 @@ class AttentionForgeApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    AdServiceManager.registerNavigatorKey(_rootNavigatorKey);
     final currentLocale = ref.watch(localeProvider);
     final isOnline = ref.watch(connectivityProvider).valueOrNull ?? true;
 
