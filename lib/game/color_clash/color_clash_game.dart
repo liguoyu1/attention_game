@@ -39,6 +39,21 @@ class ColorClashGame extends BaseGame {
     _applyLevel(level);
   }
 
+  @override
+  void setStrings(GameStrings s) {
+    final wasDummy = strings.colorNames.every((n) => n.isEmpty);
+    super.setStrings(s);
+    if (wasDummy && _currentWord != null && _wordIndex >= 0) {
+      _currentWord = ColorWord(
+        word: strings.colorNames[_wordIndex],
+        displayColor: _currentWord!.displayColor,
+        meaningColor: _currentWord!.meaningColor,
+      );
+    }
+  }
+
+  int _wordIndex = -1;
+
   void _applyLevel(int lvl) {
     final idx = (lvl - 1).clamp(0, ColorClashConfig.totalLevels - 1);
     _colorCount = ColorClashConfig.colorCount[idx];
@@ -330,6 +345,7 @@ class ColorClashGame extends BaseGame {
       displayColor: StroopColors.colorValues[finalDisplayIndex],
       meaningColor: StroopColors.colorValues[wordIndex],
     );
+    _wordIndex = wordIndex;
   }
 
   void _showFeedback(bool correct) {
