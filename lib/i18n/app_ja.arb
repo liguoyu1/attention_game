@@ -483,5 +483,11 @@
   "difficultyLabel": "難易度: {level}",
   "detailBreakdown": "詳細内訳",
   "averageLabel": "平均",
-  "assessmentStageIntro": "ステージ {stage}/{total}: {mode}"
+  "assessmentStageIntro": "ステージ {stage}/{total}: {mode}",
+  "deleteAccount": "アカウント削除",
+  "deleteAccountWarning": "この操作は取り消せません。すべてのデータが完全に削除されます。",
+  "deleteAccountConfirmMsg": "アカウントを削除してもよろしいですか？すべてのデータが完全に削除されます。",
+  "deleteAccountBtn": "アカウントを削除",
+  "deleteAccountSuccess": "アカウントが正常に削除されました",
+  "deleteAccountFailed": "アカウントの削除に失敗しました"
 }

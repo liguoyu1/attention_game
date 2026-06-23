@@ -1607,5 +1607,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get legalLimitationBody => 'Attention Forge 按"现状"提供，不提供任何担保。';
+
+  @override
+  String get deleteAccount => '删除账户';
+
+  @override
+  String get deleteAccountWarning => '此操作不可撤销，所有数据将永久删除。';
+
+  @override
+  String get deleteAccountConfirmMsg => '确认删除账户？所有数据将被永久清除。';
+
+  @override
+  String get deleteAccountBtn => '删除账户';
+
+  @override
+  String get deleteAccountSuccess => '账户已成功删除';
+
+  @override
+  String get deleteAccountFailed => '删除账户失败';
 }
 

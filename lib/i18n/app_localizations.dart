@@ -3107,6 +3107,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attention Forge is provided as is without warranty.'**
   String get legalLimitationBody;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone. All your data will be permanently deleted.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountConfirmMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete your account? All your data will be permanently removed.'**
+  String get deleteAccountConfirmMsg;
+
+  /// No description provided for @deleteAccountBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccountBtn;
+
+  /// No description provided for @deleteAccountSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted successfully'**
+  String get deleteAccountSuccess;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete account'**
+  String get deleteAccountFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

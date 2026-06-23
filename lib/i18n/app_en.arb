@@ -1206,5 +1206,11 @@
   "difficultyLabel": "Difficulty: {level}",
   "detailBreakdown": "Detail Breakdown",
   "averageLabel": "Average",
-  "assessmentStageIntro": "Stage {stage}/{total}: {mode}"
+  "assessmentStageIntro": "Stage {stage}/{total}: {mode}",
+  "deleteAccount": "Delete Account",
+  "deleteAccountWarning": "This action cannot be undone. All your data will be permanently deleted.",
+  "deleteAccountConfirmMsg": "Are you sure you want to delete your account? All your data will be permanently removed.",
+  "deleteAccountBtn": "Delete Account",
+  "deleteAccountSuccess": "Account deleted successfully",
+  "deleteAccountFailed": "Failed to delete account"
 }

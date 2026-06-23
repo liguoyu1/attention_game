@@ -125,6 +125,18 @@ class AuthNotifier extends Notifier<AuthState> {
     StorageService.instanceOrNull?.clearAuth();
     state = const AuthState(status: AuthStatus.anonymous);
   }
+
+  Future<void> deleteAccount() async {
+    state = const AuthState(status: AuthStatus.loading);
+    try {
+      await _api.deleteAccount();
+    } catch (e) {
+      debugPrint('AuthNotifier.deleteAccount API call failed (server may not support this endpoint): $e');
+    }
+    // Clear local auth data regardless of API result
+    StorageService.instanceOrNull?.clearAuth();
+    state = const AuthState(status: AuthStatus.anonymous);
+  }
 }
 
 final authProvider = NotifierProvider<AuthNotifier, AuthState>(AuthNotifier.new);

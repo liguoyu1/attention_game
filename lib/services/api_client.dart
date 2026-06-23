@@ -24,7 +24,7 @@ class ApiClient {
   Future<String> getToken() async {
     if (_token != null) return _token!;
 
-    // Try loading from Hive
+    // Try loading from Hive (previously saved JWT or local fallback)
     final box = await Hive.openBox(_tokenBox);
     final stored = box.get(_tokenKey) as String?;
     if (stored != null && stored.isNotEmpty) {
@@ -32,23 +32,9 @@ class ApiClient {
       return _token!;
     }
 
-    // Register anonymous with backend
-    try {
-      final resp = await _http.post(
-        Uri.parse('$baseUrl/v1/auth/anonymous'),
-        headers: {'Content-Type': 'application/json'},
-      );
-      if (resp.statusCode == 200) {
-        final data = jsonDecode(resp.body) as Map<String, dynamic>;
-        _token = data['token'] as String;
-        await box.put(_tokenKey, _token);
-        return _token!;
-      }
-    } catch (e) {
-      debugPrint('ApiClient: failed to register anonymous token: $e');
-    }
-
-    // Fallback: generate local token
+    // Local-only fallback — no server-side account created.
+    // Server features (leaderboard, daily, tournament) require explicit
+    // login/register; local gameplay works without any account.
     final fallback = 'local-${DateTime.now().millisecondsSinceEpoch}-${Random().nextInt(99999)}';
     _token = fallback;
     await box.put(_tokenKey, fallback);
@@ -71,8 +57,8 @@ class ApiClient {
       body: jsonEncode(body),
     );
     if (resp.statusCode == 401 && retries > 0) {
-      // Stale token — clear and retry anonymous registration once
-      debugPrint('ApiClient: 401 on POST $path — re-registering anonymous token');
+      // Stale JWT — clear and retry once (no anonymous re-registration)
+      debugPrint('ApiClient: 401 on POST $path — clearing token and retrying');
       _token = null;
       final box = await Hive.openBox(_tokenBox);
       await box.delete(_tokenKey);
@@ -93,8 +79,8 @@ class ApiClient {
       },
     );
     if (resp.statusCode == 401 && retries > 0) {
-      // Stale token — clear and retry once
-      debugPrint('ApiClient: 401 on GET $path — re-registering anonymous token');
+      // Stale JWT — clear and retry once (no anonymous re-registration)
+      debugPrint('ApiClient: 401 on GET $path — clearing token and retrying');
       _token = null;
       final box = await Hive.openBox(_tokenBox);
       await box.delete(_tokenKey);
@@ -277,6 +263,32 @@ class ApiClient {
       'email': email,
       'password': password,
     });
+  }
+
+  Future<Map<String, dynamic>> _delete(String path, {int retries = 1}) async {
+    final token = await getToken();
+    final resp = await _http.delete(
+      Uri.parse('$baseUrl$path'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+    );
+    if (resp.statusCode == 401 && retries > 0) {
+      debugPrint('ApiClient: 401 on DELETE $path — clearing token and retrying');
+      _token = null;
+      final box = await Hive.openBox(_tokenBox);
+      await box.delete(_tokenKey);
+      return _delete(path, retries: retries - 1);
+    }
+    if (resp.statusCode >= 400) {
+      throw ApiException(resp.statusCode, resp.body);
+    }
+    return jsonDecode(resp.body) as Map<String, dynamic>;
+  }
+
+  /// Permanently delete the authenticated account on the server.
+  Future<Map<String, dynamic>> deleteAccount() async {
+    return _delete('/v1/auth/account');
   }
 
   // Token obfuscation helpers (mirror StorageService)

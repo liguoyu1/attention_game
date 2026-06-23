@@ -483,5 +483,11 @@
   "difficultyLabel": "难度: {level}",
   "detailBreakdown": "详细分析",
   "averageLabel": "平均",
-  "assessmentStageIntro": "第 {stage}/{total} 阶段: {mode}"
+  "assessmentStageIntro": "第 {stage}/{total} 阶段: {mode}",
+  "deleteAccount": "删除账户",
+  "deleteAccountWarning": "此操作不可撤销，所有数据将永久删除。",
+  "deleteAccountConfirmMsg": "确认删除账户？所有数据将被永久清除。",
+  "deleteAccountBtn": "删除账户",
+  "deleteAccountSuccess": "账户已成功删除",
+  "deleteAccountFailed": "删除账户失败"
 }

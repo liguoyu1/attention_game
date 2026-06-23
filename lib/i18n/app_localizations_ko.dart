@@ -1607,5 +1607,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get legalLimitationBody => 'Attention Forge는 "있는 그대로" 제공되며 보증이 없습니다.';
+
+  @override
+  String get deleteAccount => '계정 삭제';
+
+  @override
+  String get deleteAccountWarning => '이 작업은 되돌릴 수 없습니다. 모든 데이터가 영구적으로 삭제됩니다.';
+
+  @override
+  String get deleteAccountConfirmMsg => '계정을 삭제하시겠습니까? 모든 데이터가 영구적으로 제거됩니다.';
+
+  @override
+  String get deleteAccountBtn => '계정 삭제';
+
+  @override
+  String get deleteAccountSuccess => '계정이 성공적으로 삭제되었습니다';
+
+  @override
+  String get deleteAccountFailed => '계정 삭제 실패';
 }
 

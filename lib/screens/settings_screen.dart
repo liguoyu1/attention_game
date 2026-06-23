@@ -66,6 +66,38 @@ class SettingsScreen extends ConsumerWidget {
                     : const Icon(Icons.chevron_right, color: AppColors.disabled),
                   onTap: auth.isAuthenticated ? null : () => context.push('/login'),
                 ),
+                if (auth.isAuthenticated) ...[
+                  const Divider(height: 1, color: AppColors.border),
+                  ListTile(
+                    leading: const Icon(Icons.delete_forever_outlined, color: AppColors.error),
+                    title: Text(l.deleteAccount, style: const TextStyle(color: AppColors.error)),
+                    subtitle: Text(l.deleteAccountWarning, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    onTap: () async {
+                      final confirmed = await showDialog<bool>(
+                        context: context,
+                        builder: (ctx) => AlertDialog(
+                          title: Text(l.deleteAccount),
+                          content: Text(l.deleteAccountConfirmMsg),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+                            TextButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: Text(l.deleteAccountBtn, style: const TextStyle(color: Colors.red)),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (confirmed == true && context.mounted) {
+                        await ref.read(authProvider.notifier).deleteAccount();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l.deleteAccountSuccess)),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                ],
                 const Divider(height: 1, color: AppColors.border),
               ]);
             }),

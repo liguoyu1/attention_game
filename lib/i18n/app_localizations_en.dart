@@ -1613,5 +1613,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalLimitationBody => 'Attention Forge is provided as is without warranty.';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountWarning => 'This action cannot be undone. All your data will be permanently deleted.';
+
+  @override
+  String get deleteAccountConfirmMsg => 'Are you sure you want to delete your account? All your data will be permanently removed.';
+
+  @override
+  String get deleteAccountBtn => 'Delete Account';
+
+  @override
+  String get deleteAccountSuccess => 'Account deleted successfully';
+
+  @override
+  String get deleteAccountFailed => 'Failed to delete account';
 }
 

@@ -37,9 +37,7 @@ Attention Forge is a science-based brain training app designed to improve your c
 
 Regular cognitive training has been shown to produce significant improvements in cognitive function (Ball et al., 2002). We recommend 10–15 minutes of daily training for best results.
 
-**Subscription**
-
-Attention Forge is free to download and play with limited levels. Upgrade to Pro for unlimited access to all 20 levels across every mode, the full 5-day AI training plan, unlimited tournament entries, unlimited friend challenges, full history and trend charts, and an ad-free experience.
+Attention Forge is free to download and play. No account is required to start training — just open the app and jump into any game. An optional account lets you sync progress across devices and compete on leaderboards.
 
 ---
 
