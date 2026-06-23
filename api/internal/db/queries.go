@@ -2,6 +2,7 @@ package db
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -215,6 +216,32 @@ func (d *DB) InsertDailyCompletion(ctx context.Context, playerID string, date ti
 		playerID, date, score, stars,
 	)
 	return err
+}
+
+// DeletePlayer permanently removes a player and all their data.
+func (d *DB) DeletePlayer(ctx context.Context, playerID string) error {
+	tx, err := d.Pool.Begin(ctx)
+	if err != nil {
+		return fmt.Errorf("delete player begin tx: %w", err)
+	}
+	defer tx.Rollback(ctx)
+
+	tables := []string{
+		"scores", "daily_completions", "challenges",
+		"tournament_entries", "subscriptions", "stripe_checkout_sessions",
+	}
+	for _, t := range tables {
+		if _, err := tx.Exec(ctx, "DELETE FROM "+t+" WHERE player_id = $1", playerID); err != nil {
+			return fmt.Errorf("delete from %s: %w", t, err)
+		}
+	}
+	if _, err := tx.Exec(ctx, "DELETE FROM players WHERE id = $1", playerID); err != nil {
+		return fmt.Errorf("delete player: %w", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return fmt.Errorf("delete player commit tx: %w", err)
+	}
+	return nil
 }
 
 // CheckRateLimit returns true if the player can submit for this mode.

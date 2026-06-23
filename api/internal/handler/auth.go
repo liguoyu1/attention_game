@@ -165,6 +165,22 @@ func (h *Handler) HandleLinkEmail(w http.ResponseWriter, r *http.Request) {
 	h.respondJSON(w, http.StatusOK, AuthResponse{Token: token, PlayerID: playerID, Email: req.Email})
 }
 
+// HandleDeleteAccount permanently deletes the authenticated player and all their data.
+func (h *Handler) HandleDeleteAccount(w http.ResponseWriter, r *http.Request) {
+	playerID, ok := middleware.GetPlayerID(r.Context())
+	if !ok || playerID == "" {
+		h.respondError(w, http.StatusUnauthorized, "authentication required")
+		return
+	}
+
+	if err := h.DB.DeletePlayer(r.Context(), playerID); err != nil {
+		h.respondError(w, http.StatusInternalServerError, "failed to delete account")
+		return
+	}
+
+	h.respondJSON(w, http.StatusOK, map[string]string{"status": "deleted"})
+}
+
 // generateJWT creates a signed JWT for the given player.
 func generateJWT(playerID, email string) (string, error) {
 	secret := os.Getenv("JWT_SECRET")

@@ -1,34 +1,38 @@
-Attention Forge is a science-based attention training game designed to sharpen your focus, improve reaction time, and boost cognitive performance through engaging gameplay.
+## Description (English UK)
 
-FEATURES:
+Brain training grounded in cognitive science. 5 core games × 20 difficulty levels. 10 minutes a day to sharpen your mind.
 
-MULTIPLE TRAINING MODES
-- Quick Tap: Test your reaction speed with precision-based tapping challenges
-- Color Clash (Stroop): Train executive function by identifying the correct color despite conflicting text
-- Pattern Recall: Strengthen working memory by remembering and reproducing sequences
-- Balance Beam: Improve sustained attention with steady-state control challenges
-- And more modes coming in updates!
+---
 
-PERSONALIZED TRAINING
-Track your performance across multiple metrics: reaction time, accuracy, consistency, and cognitive load. The adaptive difficulty system ensures you're always challenged at the right level — not too easy, not too hard.
+Attention Forge is a science-based brain training app designed to improve your core cognitive abilities through short, engaging daily sessions. Built around five classic cognitive science paradigms, each game targets a specific mental faculty:
 
-SCIENTIFIC FOUNDATION
-Each game mode is inspired by established cognitive science paradigms including Stroop tests, N-back tasks, and flanker tasks. Regular play can help improve:
-- Reaction time and processing speed
-- Sustained attention and focus
-- Working memory capacity
-- Executive function and cognitive flexibility
-- Impulse control and inhibition
+- **Quick Tap** — Reaction speed & processing. Tap targets as they appear before they disappear.
+- **Color Clash** — Inhibition control (Stroop paradigm). Select the ink colour, ignore the word.
+- **Dual N-Back** — Working memory. Remember positions and letters from N steps back.
+- **Visual Search** — Visual attention. Find the odd one out in a field of similar items.
+- **Focus Track** — Sustained attention & vigilance. Detect subtle changes in moving dots.
 
-DAILY CHALLENGES
-Complete daily challenges to build consistency. Track your streak and watch your cognitive metrics improve over time with structured training.
+**Key Features**
 
-OFFLINE FIRST
-Play anywhere, anytime. No internet connection required for core gameplay. Your progress syncs when you're back online.
+- **Cognitive Profile** — After each session, your performance updates a 5-dimension radar chart (attention, memory, reaction, inhibition, focus). Track your improvement over time with trend charts and weekly history.
+- **Brain Age** — A single, easy-to-understand metric that estimates your cognitive age based on composite performance. Watch it trend younger as you train.
+- **Daily Challenge** — A fresh challenge every day with a random mode and level. Complete it to earn bonus rewards and maintain your training streak.
+- **Weekly Tournament** — Compete on a global leaderboard each week. See how your scores stack up against other players.
+- **Friend Challenges** — Generate a share code and challenge a friend head-to-head on the same game.
+- **AI Training Plan** — The app analyses your weakest dimensions and recommends a personalised 5-day training plan to balance your cognitive profile.
+- **Achievements & Streaks** — Unlock milestones as you progress, from your first game to 100 games played. Keep your daily streak alive to build lasting habits.
+- **Ability Assessment** — A 5-minute multi-mode test that pinpoints your ability level in each cognitive dimension using an adaptive bisection method.
 
-FAMILY SHARING
-One purchase works across all devices via Family Sharing. Individual subscriptions also available.
+**Science Behind the Games**
 
-Privacy guaranteed: No account required. No personal data collected. Your training data stays on your device.
+- Posner Spatial Cueing Paradigm (Visual Search) — trains selective and orienting attention.
+- Stroop Effect (Color Clash) — trains cognitive inhibition by creating word-colour conflict.
+- Dual N-Back (Dual N-Back) — the most studied working memory training paradigm; research links it to fluid intelligence improvements.
+- Hick's Law / Choice Reaction Time (Quick Tap) — trains rapid decision-making under time pressure.
+- Continuous Performance Task (Focus Track) — trains sustained attention and vigilance.
 
-Download Attention Forge today and start forging a sharper, more focused mind.
+Regular cognitive training has been shown to produce significant improvements in cognitive function (Ball et al., 2002). We recommend 10–15 minutes of daily training for best results.
+
+**Free to Play**
+
+No account required. All training modes, cognitive profiling, daily challenges, tournaments, and training plans are fully free. The first 10 levels of Quick Tap and first 3 levels of other modes are immediately accessible — watch a short rewarded ad to unlock additional levels. No subscription needed.

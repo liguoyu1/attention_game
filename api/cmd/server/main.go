@@ -84,6 +84,7 @@ func main() {
 		// Scores - auth required
 		r.Group(func(r chi.Router) {
 			r.Use(middleware.AuthMiddleware(database))
+			r.Delete("/auth/account", h.HandleDeleteAccount)
 			r.Post("/scores", h.HandleSubmitScore)
 
 			// Daily challenges - auth required
