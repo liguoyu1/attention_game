@@ -23,6 +23,10 @@
 class AdConfig {
   AdConfig._();
 
+  /// Whether to use Google test ad units instead of production.
+  /// Set false for release builds or when AdMob account has live traffic.
+  static const bool useTestAds = true;
+
   // ──────────────────────────────────────────────
   // App ID（平台级）
   // ──────────────────────────────────────────────
@@ -33,20 +37,28 @@ class AdConfig {
   // Banner 广告位
   // ──────────────────────────────────────────────
   /// 游戏内底部 banner
-  static const String bannerGame = 'ca-app-pub-6426641989736114/8974846198';
+  static String get bannerGame => useTestAds
+      ? 'ca-app-pub-3940256099942544/6300978111'
+      : 'ca-app-pub-6426641989736114/8974846198';
 
   // ──────────────────────────────────────────────
   // 插页广告位（Interstitial）
   // ──────────────────────────────────────────────
   /// 每3局游戏后展示
-  static const String interstitialGame = 'ca-app-pub-6426641989736114/9098969272';
+  static String get interstitialGame => useTestAds
+      ? 'ca-app-pub-3940256099942544/1033173712'
+      : 'ca-app-pub-6426641989736114/9098969272';
 
   // ──────────────────────────────────────────────
   // 激励广告位（Rewarded）
   // ──────────────────────────────────────────────
   /// 看广告解除冻结
-  static const String rewardedFreeze = 'ca-app-pub-6426641989736114/1096356175';
+  static String get rewardedFreeze => useTestAds
+      ? 'ca-app-pub-3940256099942544/5224354917'
+      : 'ca-app-pub-6426641989736114/1096356175';
 
   /// 看广告解锁关卡
-  static const String rewardedUnlockLevels = 'ca-app-pub-6426641989736114/1096356175';
+  static String get rewardedUnlockLevels => useTestAds
+      ? 'ca-app-pub-3940256099942544/5224354917'
+      : 'ca-app-pub-6426641989736114/1096356175';
 }

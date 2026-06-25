@@ -18,11 +18,11 @@ class TrainingRecommendation {
 
 /// Dimension labels (used by planner, displayed via i18n in UI).
 const Map<String, String> dimLabelMap = {
-  'attention': 'Attention',
-  'memory': 'Memory',
-  'reaction': 'Reaction',
-  'inhibition': 'Inhibition',
-  'focus': 'Focus',
+  'attention': 'attention',
+  'memory': 'memory',
+  'reaction': 'reaction',
+  'inhibition': 'inhibition',
+  'focus': 'focus',
 };
 
 /// Rule-based training planner.
@@ -117,6 +117,18 @@ class TrainingPlanner {
 
 /// Resolve a reason string from TrainingPlanner into a displayable i18n string.
 String resolveReason(String reason, dynamic l10n) {
+  // Map dimension key to localized name
+  String localizedDimension(String key) {
+    switch (key) {
+      case 'attention': return l10n.attention;
+      case 'memory': return l10n.memory;
+      case 'reaction': return l10n.reaction;
+      case 'inhibition': return l10n.inhibition;
+      case 'focus': return l10n.focus;
+      default: return key;
+    }
+  }
+
   if (reason == 'trainingReasonKeepFit') {
     return l10n.trainingReasonKeepFit;
   }
@@ -128,13 +140,13 @@ String resolveReason(String reason, dynamic l10n) {
   }
   if (reason.startsWith('trainingReasonImprove:')) {
     final parts = reason.split(':');
-    final dim = parts.length > 1 ? parts[1] : '';
+    final dim = parts.length > 1 ? localizedDimension(parts[1]) : '';
     final score = parts.length > 2 ? parts[2] : '';
     return '${l10n.trainingReasonImprove(dim)}（${l10n.trainingReasonCurrentScore(score)}）';
   }
   if (reason.startsWith('trainingReasonStrengthen:')) {
     final parts = reason.split(':');
-    final dim = parts.length > 1 ? parts[1] : '';
+    final dim = parts.length > 1 ? localizedDimension(parts[1]) : '';
     return l10n.trainingReasonStrengthen(dim);
   }
   return reason;

@@ -8,6 +8,7 @@ import 'core/storage_service.dart';
 import 'core/audio_manager.dart';
 import 'services/ad_service.dart';
 import 'services/admob_service.dart';
+import 'services/ad_config.dart';
 import 'services/notification_service.dart';
 import 'app.dart';
 
@@ -91,7 +92,10 @@ void main() async {
   } catch (e, st) {
     debugPrint('AdMob init failed: $e\n$st');
   }
-  AdServiceManager.init(GoogleAdMobService());
+  AdServiceManager.init(GoogleAdMobService(
+    rewardedAdUnitId: AdConfig.rewardedFreeze,
+    interstitialAdUnitId: AdConfig.interstitialGame,
+  ));
 
   // Initialize notifications and schedule daily reminder
   try {

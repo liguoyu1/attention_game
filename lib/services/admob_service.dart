@@ -17,8 +17,8 @@ class GoogleAdMobService implements AdService {
   bool _isLoadingInterstitial = false;
 
   GoogleAdMobService({
-    this.rewardedAdUnitId = AdConfig.rewardedFreeze,
-    this.interstitialAdUnitId = AdConfig.interstitialGame,
+    required this.rewardedAdUnitId,
+    required this.interstitialAdUnitId,
   }) {
     _loadRewarded();
     _loadInterstitial();
