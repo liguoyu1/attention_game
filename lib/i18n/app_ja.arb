@@ -448,9 +448,9 @@
   "retest": "再テスト",
   "reportSaved": "能力レポートを保存しました",
   "dailyOnce": "1日1回",
-  "todayTestLimit": "本日のテスト回数を使い切りました。Proにアップグレードで無制限に。",
+  "todayTestLimit": "本日のテスト回数を使い切りました。また明日お越しください。",
   "todayFreeAdAvailable": "本日の無料回数を使い切りました。広告視聴でもう1回（当日有効）",
-  "freeUserDailyLimit": "無料ユーザーは1日1回テスト可能。Proにアップグレードで無制限に。",
+  "freeUserDailyLimit": "無料ユーザーは1日1回テスト可能。広告視聴で追加1回。",
   "watchAdForTest": "広告視聴でテスト機会を獲得（当日有効）",
   "assessBullet1": "5モード · ランダム順序 · 二分法",
   "assessBullet2": "各モード最大7ラウンドで能力を特定",
@@ -489,5 +489,9 @@
   "deleteAccountConfirmMsg": "アカウントを削除してもよろしいですか？すべてのデータが完全に削除されます。",
   "deleteAccountBtn": "アカウントを削除",
   "deleteAccountSuccess": "アカウントが正常に削除されました",
-  "deleteAccountFailed": "アカウントの削除に失敗しました"
+  "deleteAccountFailed": "アカウントの削除に失敗しました",
+  "correctAnswer": "← 正解",
+  "challengeCodeCreated": "チャレンジコード: {code}",
+  "createChallengeFailed": "チャレンジの作成に失敗しました。もう一度お試しください",
+  "testLimitReached": "本日のテスト回数が上限に達しました。また明日お越しください"
 }

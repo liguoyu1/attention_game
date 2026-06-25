@@ -1462,13 +1462,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyOnce => 'Once Daily';
 
   @override
-  String get todayTestLimit => 'Daily free tests used up. Upgrade to Pro for unlimited tests.';
+  String get todayTestLimit => 'Daily free tests used up. Come back tomorrow.';
 
   @override
   String get todayFreeAdAvailable => 'Daily free attempts used. Watch an ad for one more (valid today).';
 
   @override
-  String get freeUserDailyLimit => 'Free users get 1 test per day. Upgrade to Pro for unlimited tests.';
+  String get freeUserDailyLimit => 'Free users: 1 test/day. Watch an ad for 1 extra test.';
 
   @override
   String get watchAdForTest => 'Watch ad for one test attempt (valid today)';
@@ -1631,5 +1631,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountFailed => 'Failed to delete account';
+
+  @override
+  String get correctAnswer => '← Correct Answer';
+
+  @override
+  String challengeCodeCreated(Object code) => 'Challenge code: $code';
+
+  @override
+  String get createChallengeFailed => 'Failed to create challenge, please retry';
+
+  @override
+  String get testLimitReached => 'Daily test limit reached, come back tomorrow';
 }
 

@@ -40,6 +40,7 @@ class GameStrings {
 
   // ── Visual Search ──
   final String findDifferentOne;
+  final String correctAnswer;
 
   // ── Focus Track ──
   final String tapWhenDotChanges;
@@ -69,6 +70,7 @@ class GameStrings {
     required this.bonusPosition,
     required this.bonusLetter,
     required this.findDifferentOne,
+    required this.correctAnswer,
     required this.tapWhenDotChanges,
     required this.hitRate,
     required this.hits,
@@ -105,6 +107,7 @@ class GameStrings {
       bonusPosition: (s) => l10n.bonusPosition(s),
       bonusLetter: (s) => l10n.bonusLetter(s),
       findDifferentOne: l10n.findDifferentOne,
+      correctAnswer: l10n.correctAnswer,
       tapWhenDotChanges: l10n.tapWhenDotChanges,
       hitRate: (h, m, f) => l10n.hitRate(h, m, f),
       hits: l10n.hits,
@@ -137,6 +140,7 @@ class GameStrings {
       bonusPosition: (s) => '',
       bonusLetter: (s) => '',
       findDifferentOne: '',
+      correctAnswer: '',
       tapWhenDotChanges: '',
       hitRate: (h, m, f) => '',
       hits: '',

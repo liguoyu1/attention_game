@@ -1181,9 +1181,9 @@
   "retest": "Retest",
   "reportSaved": "Ability report saved",
   "dailyOnce": "Once Daily",
-  "todayTestLimit": "Daily free tests used up. Upgrade to Pro for unlimited tests.",
+  "todayTestLimit": "Daily free tests used up. Come back tomorrow.",
   "todayFreeAdAvailable": "Daily free attempts used. Watch an ad for one more (valid today).",
-  "freeUserDailyLimit": "Free users get 1 test per day. Upgrade to Pro for unlimited tests.",
+  "freeUserDailyLimit": "Free users: 1 test/day. Watch an ad for 1 extra test.",
   "watchAdForTest": "Watch ad for one test attempt (valid today)",
   "assessBullet1": "5 modes · Random order · Bisection method",
   "assessBullet2": "Up to 7 rounds per mode to locate ability",
@@ -1212,5 +1212,21 @@
   "deleteAccountConfirmMsg": "Are you sure you want to delete your account? All your data will be permanently removed.",
   "deleteAccountBtn": "Delete Account",
   "deleteAccountSuccess": "Account deleted successfully",
-  "deleteAccountFailed": "Failed to delete account"
+  "deleteAccountFailed": "Failed to delete account",
+  "correctAnswer": "← Correct Answer",
+  "@correctAnswer": {
+    "description": "Visual search: arrow pointing to correct answer"
+  },
+  "challengeCodeCreated": "Challenge code: {code}",
+  "@challengeCodeCreated": {
+    "description": "Snackbar when challenge code is generated"
+  },
+  "createChallengeFailed": "Failed to create challenge, please retry",
+  "@createChallengeFailed": {
+    "description": "Snackbar when challenge creation fails"
+  },
+  "testLimitReached": "Daily test limit reached, come back tomorrow",
+  "@testLimitReached": {
+    "description": "Snackbar when user hits daily test limit"
+  }
 }

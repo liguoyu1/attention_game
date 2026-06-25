@@ -1456,13 +1456,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dailyOnce => '1日1回';
 
   @override
-  String get todayTestLimit => '本日のテスト回数を使い切りました。Proにアップグレードで無制限に。';
+  String get todayTestLimit => '本日のテスト回数を使い切りました。また明日お越しください。';
 
   @override
   String get todayFreeAdAvailable => '本日の無料回数を使い切りました。広告視聴でもう1回（当日有効）';
 
   @override
-  String get freeUserDailyLimit => '無料ユーザーは1日1回テスト可能。Proにアップグレードで無制限に。';
+  String get freeUserDailyLimit => '無料ユーザーは1日1回テスト可能。広告視聴で追加1回。';
 
   @override
   String get watchAdForTest => '広告視聴でテスト機会を獲得（当日有効）';
@@ -1625,5 +1625,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deleteAccountFailed => 'アカウントの削除に失敗しました';
+
+  @override
+  String get correctAnswer => '← 正解';
+
+  @override
+  String challengeCodeCreated(Object code) => 'チャレンジコード: $code';
+
+  @override
+  String get createChallengeFailed => 'チャレンジの作成に失敗しました。もう一度お試しください';
+
+  @override
+  String get testLimitReached => '本日のテスト回数が上限に達しました。また明日お越しください';
 }
 

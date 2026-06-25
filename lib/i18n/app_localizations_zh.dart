@@ -1456,13 +1456,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dailyOnce => '每日一次';
 
   @override
-  String get todayTestLimit => '今日测试次数已用完，升级 Pro 即可无限测试';
+  String get todayTestLimit => '今日测试次数已用完，明天再来';
 
   @override
   String get todayFreeAdAvailable => '今日免费次数已用完，看奖励视频可追加一次（当日有效）';
 
   @override
-  String get freeUserDailyLimit => '免费用户每天可测试 1 次，升级 Pro 即可无限测试';
+  String get freeUserDailyLimit => '免费用户每天可测试 1 次，看完视频广告可再测试一次';
 
   @override
   String get watchAdForTest => '看广告获得一次测试机会（当日有效）';
@@ -1625,5 +1625,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAccountFailed => '删除账户失败';
+
+  @override
+  String get correctAnswer => '← 正确答案';
+
+  @override
+  String challengeCodeCreated(Object code) => '挑战码已生成: $code';
+
+  @override
+  String get createChallengeFailed => '创建挑战失败，请重试';
+
+  @override
+  String get testLimitReached => '今日测试次数已用完，明天再来';
 }
 

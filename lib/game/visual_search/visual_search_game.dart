@@ -361,8 +361,8 @@ class VisualSearchGame extends BaseGame {
       canvas.drawCircle(target, 24, ringPaint);
       // Arrow text
       final hint = TextPainter(
-        text: const TextSpan(
-          text: '← 正确答案',
+        text: TextSpan(
+          text: strings.correctAnswer,
           style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w600),
         ),
         textDirection: TextDirection.ltr,

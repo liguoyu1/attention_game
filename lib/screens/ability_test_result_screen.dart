@@ -176,7 +176,7 @@ class _AbilityTestResultScreenState
                 children: [
                   Text(level.emoji,
                       style: const TextStyle(fontSize: 28)),
-                  Text(level.displayName,
+                  Text(level.localizedDisplayName(l),
                       style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white70)),
@@ -285,7 +285,7 @@ class _AbilityTestResultScreenState
                   color: color.withAlpha(25),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(level.displayName,
+                child: Text(level.localizedDisplayName(l),
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -473,7 +473,7 @@ class _AbilityTestResultScreenState
                   if (session?.completed == true && notifier.extraAttemptUsed) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('今日测试次数已用完，明天再来')),
+                        SnackBar(content: Text(AppLocalizations.of(context)!.testLimitReached)),
                       );
                     }
                     return;

@@ -448,9 +448,9 @@
   "retest": "재테스트",
   "reportSaved": "능력 보고서가 저장되었습니다",
   "dailyOnce": "1일 1회",
-  "todayTestLimit": "오늘의 테스트 횟수를 모두 사용했습니다. Pro로 업그레이드하여 무제한 이용하세요.",
+  "todayTestLimit": "오늘의 테스트 횟수를 모두 사용했습니다. 내일 다시 방문해 주세요.",
   "todayFreeAdAvailable": "오늘의 무료 횟수를 모두 사용했습니다. 광고 시청으로 1회 추가 (당일 유효)",
-  "freeUserDailyLimit": "무료 사용자는 하루 1회 테스트 가능. Pro로 업그레이드하여 무제한 이용하세요.",
+  "freeUserDailyLimit": "무료 사용자는 하루 1회 테스트 가능. 광고 시청 후 1회 추가.",
   "watchAdForTest": "광고 시청으로 테스트 기회 획득 (당일 유효)",
   "assessBullet1": "5모드 · 무작위 순서 · 이분법",
   "assessBullet2": "모드당 최대 7라운드로 능력 측정",
@@ -489,5 +489,9 @@
   "deleteAccountConfirmMsg": "계정을 삭제하시겠습니까? 모든 데이터가 영구적으로 제거됩니다.",
   "deleteAccountBtn": "계정 삭제",
   "deleteAccountSuccess": "계정이 성공적으로 삭제되었습니다",
-  "deleteAccountFailed": "계정 삭제 실패"
+  "deleteAccountFailed": "계정 삭제 실패",
+  "correctAnswer": "← 정답",
+  "challengeCodeCreated": "챌린지 코드: {code}",
+  "createChallengeFailed": "챌린지 생성 실패, 다시 시도해 주세요",
+  "testLimitReached": "오늘 테스트 횟수가 모두 소진되었습니다. 내일 다시 방문해 주세요"
 }

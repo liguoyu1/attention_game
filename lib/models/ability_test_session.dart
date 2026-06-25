@@ -1,4 +1,5 @@
 import '../models/game_mode.dart';
+import '../i18n/app_localizations.dart';
 
 /// One mode's result within an ability test session.
 class AbilityTestModeResult {
@@ -186,6 +187,21 @@ enum AbilityLevel {
         return 'Needs Work';
       case beginner:
         return 'Beginner';
+    }
+  }
+
+  String localizedDisplayName(AppLocalizations l10n) {
+    switch (this) {
+      case excellent:
+        return l10n.abilityLevelExcellent;
+      case good:
+        return l10n.abilityLevelGood;
+      case average:
+        return l10n.abilityLevelAverage;
+      case needsWork:
+        return l10n.abilityLevelNeedsWork;
+      case beginner:
+        return l10n.abilityLevelBeginner;
     }
   }
 

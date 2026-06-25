@@ -287,11 +287,11 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                               );
                               if (code != null && context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text('挑战码已生成: $code'), duration: const Duration(seconds: 4)),
+                                  SnackBar(content: Text(AppLocalizations.of(context)!.challengeCodeCreated(code)), duration: const Duration(seconds: 4)),
                                 );
                               } else if (context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('创建挑战失败，请重试')),
+                                  SnackBar(content: Text(AppLocalizations.of(context)!.createChallengeFailed)),
                                 );
                               }
                             },

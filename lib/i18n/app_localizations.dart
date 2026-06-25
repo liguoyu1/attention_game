@@ -3143,6 +3143,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to delete account'**
   String get deleteAccountFailed;
+
+  /// No description provided for @correctAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'← Correct Answer'**
+  String get correctAnswer;
+
+  /// No description provided for @challengeCodeCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge code: {code}'**
+  String challengeCodeCreated(Object code);
+
+  /// No description provided for @createChallengeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create challenge, please retry'**
+  String get createChallengeFailed;
+
+  /// No description provided for @testLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily test limit reached, come back tomorrow'**
+  String get testLimitReached;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

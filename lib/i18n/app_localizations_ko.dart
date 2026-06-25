@@ -1456,13 +1456,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dailyOnce => '1일 1회';
 
   @override
-  String get todayTestLimit => '오늘의 테스트 횟수를 모두 사용했습니다. Pro로 업그레이드하여 무제한 이용하세요.';
+  String get todayTestLimit => '오늘의 테스트 횟수를 모두 사용했습니다. 내일 다시 방문해 주세요.';
 
   @override
   String get todayFreeAdAvailable => '오늘의 무료 횟수를 모두 사용했습니다. 광고 시청으로 1회 추가 (당일 유효)';
 
   @override
-  String get freeUserDailyLimit => '무료 사용자는 하루 1회 테스트 가능. Pro로 업그레이드하여 무제한 이용하세요.';
+  String get freeUserDailyLimit => '무료 사용자는 하루 1회 테스트 가능. 광고 시청 후 1회 추가.';
 
   @override
   String get watchAdForTest => '광고 시청으로 테스트 기회 획득 (당일 유효)';
@@ -1625,5 +1625,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deleteAccountFailed => '계정 삭제 실패';
+
+  @override
+  String get correctAnswer => '← 정답';
+
+  @override
+  String challengeCodeCreated(Object code) => '챌린지 코드: $code';
+
+  @override
+  String get createChallengeFailed => '챌린지 생성 실패, 다시 시도해 주세요';
+
+  @override
+  String get testLimitReached => '오늘 테스트 횟수가 모두 소진되었습니다. 내일 다시 방문해 주세요';
 }
 
