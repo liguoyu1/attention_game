@@ -502,31 +502,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sameAsLast => '和上次持平';
 
   @override
-  String get gameQuickTap => 'Quick Tap';
+  String get gameQuickTap => '快速点击';
 
   @override
   String get gameQuickTapDesc => '快速点击测试反应速度';
 
   @override
-  String get gameColorClash => 'Color Clash';
+  String get gameColorClash => '色彩冲突';
 
   @override
   String get gameColorClashDesc => '颜色识别训练抑制力';
 
   @override
-  String get gameDualNBack => 'Dual N-Back';
+  String get gameDualNBack => '双任务记忆';
 
   @override
   String get gameDualNBackDesc => '双重任务训练记忆力';
 
   @override
-  String get gameVisualSearch => 'Visual Search';
+  String get gameVisualSearch => '视觉搜索';
 
   @override
   String get gameVisualSearchDesc => '视觉搜索训练注意力';
 
   @override
-  String get gameFocusTrack => 'Focus Track';
+  String get gameFocusTrack => '专注追踪';
 
   @override
   String get gameFocusTrackDesc => '持续注意训练专注力';
