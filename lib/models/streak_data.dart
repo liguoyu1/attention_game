@@ -86,8 +86,11 @@ class StreakData extends HiveObject {
     final lastDate = DateTime(last.year, last.month, last.day);
     final diff = todayDate.difference(lastDate).inDays;
     if (diff != 2) return false; // only valid when exactly 1 day behind
+    // Increment streak for yesterday (the missed day)
+    currentStreak++;
+    if (currentStreak > longestStreak) longestStreak = currentStreak;
     // Move lastLogin to yesterday so the next checkIn(today) sees
-    // diff == 1 and increments instead of resetting.
+    // diff == 1 and adds today's day as well.
     lastLoginDate = lastDate.add(const Duration(days: 1));
     return true;
   }
