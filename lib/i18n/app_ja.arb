@@ -376,7 +376,6 @@
   "abilityTest": "総合能力テスト",
   "abilityTestSubtitle": "5モード · 能力を評価",
   "abilityTestSubtitleFull": "5モードランダム出題 · 各能力を評価",
-  "inProgress": "進行中",
   "startTest": "テスト開始",
   "abilityLevelExcellent": "卓越",
   "abilityLevelGood": "優秀",
@@ -493,5 +492,7 @@
   "correctAnswer": "← 正解",
   "challengeCodeCreated": "チャレンジコード: {code}",
   "createChallengeFailed": "チャレンジの作成に失敗しました。もう一度お試しください",
-  "testLimitReached": "本日のテスト回数が上限に達しました。また明日お越しください"
+  "testLimitReached": "本日のテスト回数が上限に達しました。また明日お越しください",
+  "repairDesc": "昨日のチェックインを忘れました。広告を見て連続記録を維持しましょう！",
+  "repairSkip": "スキップ — 連続記録をリセット"
 }

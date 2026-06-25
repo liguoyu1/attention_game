@@ -472,6 +472,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repairFailed => 'No missed day to back-fill.';
 
   @override
+  String get repairDesc => 'You missed yesterday. Watch an ad to back-fill and keep your streak!';
+
+  @override
+  String get repairSkip => 'Skip — reset streak';
+
+  @override
   String proOnly(Object plan) {
     return '$plan members only';
   }

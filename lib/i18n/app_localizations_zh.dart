@@ -466,6 +466,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repairFailed => '昨日未缺卡，无需补打。';
 
   @override
+  String get repairDesc => '你昨天漏打卡了。看广告补签，保住你的连击！';
+
+  @override
+  String get repairSkip => '跳过 — 重置连击';
+
+  @override
   String proOnly(Object plan) {
     return '仅限 $plan 会员';
   }

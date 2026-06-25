@@ -969,6 +969,18 @@ abstract class AppLocalizations {
   /// **'No missed day to back-fill.'**
   String get repairFailed;
 
+  /// No description provided for @repairDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed yesterday. Watch an ad to back-fill and keep your streak!'**
+  String get repairDesc;
+
+  /// No description provided for @repairSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip — reset streak'**
+  String get repairSkip;
+
   /// 仅限xx会员
   ///
   /// In en, this message translates to:

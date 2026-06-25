@@ -466,6 +466,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repairFailed => '補填が必要な日はありません。';
 
   @override
+  String get repairDesc => '昨日のチェックインを忘れました。広告を見て連続記録を維持しましょう！';
+
+  @override
+  String get repairSkip => 'スキップ — 連続記録をリセット';
+
+  @override
   String proOnly(Object plan) {
     return '$plan 会員限定';
   }

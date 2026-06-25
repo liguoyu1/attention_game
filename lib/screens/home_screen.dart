@@ -175,22 +175,17 @@ class _HomeHeader extends ConsumerWidget {
       return;
     }
 
-    // 执行打卡前先保存 canRepairYesterday 状态（checkIn 后 lastLoginDate 变为今天，diff=0）
+    // 判断是否有昨天可补签，传进去让弹窗决定
     final notifier = ref.read(streakProvider.notifier);
     final canRepair = notifier.canRepairYesterday;
-    notifier.checkIn();
 
-    // 刷新后的数据
-    final updatedInfo = ref.read(streakInfoProvider);
-    final milestone = MilestoneData.hit(updatedInfo.currentStreak, MilestoneData.defaults);
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (_) => _CheckInCelebrationSheet(
-        streakDays: updatedInfo.currentStreak,
-        longestStreak: updatedInfo.longestStreak,
-        milestone: milestone,
+        streakDays: info.currentStreak,
+        longestStreak: info.longestStreak,
         canRepairYesterday: canRepair,
       ),
     );
@@ -538,17 +533,18 @@ Future<void> _repairWithAd(BuildContext context) async {
 }
 
 // ─── 打卡庆祝弹窗 ───────────────────────────────────────────────
+// Two-phase flow:
+//   Phase 1 (canRepairYesterday=true): show repair option → user chooses
+//   Phase 2: execute checkIn → show celebration
 
 class _CheckInCelebrationSheet extends StatefulWidget {
   final int streakDays;
   final int longestStreak;
-  final MilestoneData? milestone;
-  final bool canRepairYesterday; // 看广告补签资格
+  final bool canRepairYesterday;
 
   const _CheckInCelebrationSheet({
     required this.streakDays,
     required this.longestStreak,
-    this.milestone,
     this.canRepairYesterday = false,
   });
 
@@ -561,6 +557,13 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
   late AnimationController _anim;
   late Animation<double> _scale;
   late Animation<double> _fade;
+
+  bool _repaired = false;   // true after ad repair completed
+  bool _checkedIn = false;  // true after checkIn executed
+  bool _repairing = false;  // true while ad is playing
+  int _displayStreak = 0;   // streak after checkIn
+
+  bool get _needRepair => widget.canRepairYesterday && !_repaired;
 
   @override
   void initState() {
@@ -575,7 +578,23 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
     _fade = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _anim, curve: const Interval(0.0, 0.3, curve: Curves.easeOut)),
     );
-    _anim.forward();
+
+    // If no repair needed, go straight to checkIn
+    if (!_needRepair) {
+      _doCheckIn();
+    }
+  }
+
+  void _doCheckIn() {
+    if (_checkedIn) return;
+    final rootRef = ProviderScope.containerOf(context);
+    rootRef.read(streakProvider.notifier).checkIn();
+    final info = rootRef.read(streakInfoProvider);
+    setState(() {
+      _checkedIn = true;
+      _displayStreak = info.currentStreak;
+    });
+    _anim.forward(from: 0);
   }
 
   @override
@@ -584,12 +603,115 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
     super.dispose();
   }
 
+  Future<void> _onRepairWithAd() async {
+    if (_repairing) return;
+    setState(() => _repairing = true);
+    final rootRef = ProviderScope.containerOf(context);
+    final l = AppLocalizations.of(context)!;
+    final result = await AdServiceManager.instance.showRewarded(
+      adUnitId: AdConfig.rewardedFreeze,
+      onReward: () {
+        rootRef.read(streakProvider.notifier).repairYesterdayWithAd();
+      },
+    );
+    if (!context.mounted) return;
+    if (result == AdRewardResult.skipped) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l.adNotCompleted), duration: const Duration(seconds: 2)),
+      );
+      setState(() => _repairing = false);
+      return;
+    }
+    // Repair done — now do checkIn
+    setState(() => _repaired = true);
+    _doCheckIn();
+  }
+
+  void _onSkipRepair() {
+    // User chose not to repair — just checkIn and reset streak
+    _doCheckIn();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final m = widget.milestone;
-    final hasMilestone = m != null;
-    final milestoneColor = m != null ? Color(m.color) : Colors.transparent;
+
+    // Phase 1: repair prompt
+    if (_needRepair) {
+      return AnimatedBuilder(
+        animation: _anim,
+        builder: (context, child) => FadeTransition(
+          opacity: _fade,
+          child: ScaleTransition(
+            scale: _scale,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 40, height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.border,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  const Icon(Icons.local_fire_department_rounded, size: 48, color: Color(0xFFFF6B35)),
+                  const SizedBox(height: 16),
+                  Text(
+                    l.repairYesterday,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.text),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l.repairDesc,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 14, color: AppColors.textSecondary, height: 1.4),
+                  ),
+                  const SizedBox(height: 28),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: FilledButton.icon(
+                      onPressed: _repairing ? null : _onRepairWithAd,
+                      icon: _repairing
+                          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                          : const Icon(Icons.play_circle_fill_rounded, size: 20),
+                      label: Text(_repairing ? l.loading : l.adRepairYesterday,
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF6366F1),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: OutlinedButton(
+                      onPressed: _repairing ? null : _onSkipRepair,
+                      child: Text(l.repairSkip,
+                          style: const TextStyle(fontSize: 14)),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.textSecondary,
+                        side: const BorderSide(color: AppColors.border),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Phase 2: celebration
+    final hasMilestone = _displayStreak >= 3;
+    final milestone = hasMilestone ? MilestoneData.hit(_displayStreak, MilestoneData.defaults) : null;
 
     return AnimatedBuilder(
       animation: _anim,
@@ -602,7 +724,6 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // 拖拽条
                 Container(
                   width: 40, height: 4,
                   decoration: BoxDecoration(
@@ -611,173 +732,67 @@ class _CheckInCelebrationSheetState extends State<_CheckInCelebrationSheet>
                   ),
                 ),
                 const SizedBox(height: 20),
-                // 火焰图标 + 天数
+                // Fire icon
                 Container(
                   width: 80, height: 80,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFFFF6B35), Color(0xFFFF8C42)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+                      begin: Alignment.topLeft, end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
                         color: const Color(0xFFFF6B35).withAlpha(80),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
+                        blurRadius: 20, offset: const Offset(0, 8),
                       ),
                     ],
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        hasMilestone ? m.emoji : '🔥',
-                        style: TextStyle(fontSize: hasMilestone ? 28 : 32),
-                      ),
+                      Text(hasMilestone ? (milestone?.emoji ?? '🔥') : '🔥',
+                          style: TextStyle(fontSize: hasMilestone ? 28 : 32)),
                       const SizedBox(height: 2),
                       Text(
-                        '${widget.streakDays}',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          height: 1,
-                        ),
+                        '$_displayStreak',
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white, height: 1),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 16),
-                // 标题
                 Text(
-                  hasMilestone ? l.milestoneReached : l.checkInDone,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.text,
-                  ),
+                  _repaired ? l.repairSuccess : l.checkInDone,
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.text),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  l.streakDaysRow(widget.streakDays),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  l.streakDaysRow(_displayStreak),
+                  style: const TextStyle(fontSize: 15, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                 ),
-                if (hasMilestone) ...[
-                  const SizedBox(height: 16),
-                  // 里程碑卡片
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [milestoneColor.withAlpha(30), milestoneColor.withAlpha(10)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: milestoneColor.withAlpha(60)),
-                    ),
-                    child: Row(
-                      children: [
-                        Text(m.emoji, style: const TextStyle(fontSize: 36)),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                m.title,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
-                                  color: milestoneColor,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                m.subtitle,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                // 最长记录
-                if (widget.longestStreak > widget.streakDays) ...[
+                if (widget.longestStreak > _displayStreak) ...[
                   const SizedBox(height: 12),
                   Text(
                     l.longestRecord(widget.longestStreak),
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                   ),
                 ],
-                const SizedBox(height: 20),
-                // 补打卡 + 继续 并列
-                Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => _repairWithAd(context),
-                        child: Container(
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF6366F1).withAlpha(25),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: const Color(0xFF6366F1).withAlpha(40),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.play_circle_outline_rounded, size: 18, color: Color(0xFF6366F1)),
-                              const SizedBox(width: 4),
-                              Text(
-                                l.adRepairYesterday,
-                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF6366F1)),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF6B35),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      elevation: 0,
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: SizedBox(
-                        height: 48,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFF6B35),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            elevation: 0,
-                          ),
-                          onPressed: () => Navigator.of(context).pop(),
-                          child: Text(
-                            l.continueTrainingBtn,
-                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(l.continueTrainingBtn,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  ),
                 ),
               ],
             ),

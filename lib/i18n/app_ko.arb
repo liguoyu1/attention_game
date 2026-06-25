@@ -376,7 +376,6 @@
   "abilityTest": "종합 능력 테스트",
   "abilityTestSubtitle": "5가지 모드 · 능력 평가",
   "abilityTestSubtitleFull": "5가지 모드 무작위 출제 · 각 능력 평가",
-  "inProgress": "진행 중",
   "startTest": "테스트 시작",
   "abilityLevelExcellent": "탁월",
   "abilityLevelGood": "우수",
@@ -493,5 +492,7 @@
   "correctAnswer": "← 정답",
   "challengeCodeCreated": "챌린지 코드: {code}",
   "createChallengeFailed": "챌린지 생성 실패, 다시 시도해 주세요",
-  "testLimitReached": "오늘 테스트 횟수가 모두 소진되었습니다. 내일 다시 방문해 주세요"
+  "testLimitReached": "오늘 테스트 횟수가 모두 소진되었습니다. 내일 다시 방문해 주세요",
+  "repairDesc": "어제 출석 체크를 놓쳤습니다. 광고를 보고 스트리크를 유지하세요!",
+  "repairSkip": "건너뛰기 — 스트리크 초기화"
 }

@@ -525,8 +525,12 @@
   "milestoneAgeBracket": "Brain age: {prev} → {curr}",
   "@milestoneAgeBracket": {
     "placeholders": {
-      "prev": {"type": "int"},
-      "curr": {"type": "int"}
+      "prev": {
+        "type": "int"
+      },
+      "curr": {
+        "type": "int"
+      }
     }
   },
   "milestoneAgeBracketSub": "You crossed a 5-year threshold.",
@@ -1037,23 +1041,41 @@
   "hidePassword": "Hide password",
   "copied": "Copied to clipboard",
   "skip": "Skip",
-  "@skip": { "description": "跳过" },
+  "@skip": {
+    "description": "跳过"
+  },
   "next": "Next",
-  "@next": { "description": "下一步" },
+  "@next": {
+    "description": "下一步"
+  },
   "howToPlay": "How to Play",
-  "@howToPlay": { "description": "玩法说明" },
+  "@howToPlay": {
+    "description": "玩法说明"
+  },
   "difficulty": "Difficulty",
-  "@difficulty": { "description": "难度" },
+  "@difficulty": {
+    "description": "难度"
+  },
   "trainsReaction": "Trains: Reaction & Attention",
-  "@trainsReaction": { "description": "训练反应力" },
+  "@trainsReaction": {
+    "description": "训练反应力"
+  },
   "trainsInhibition": "Trains: Inhibition Control",
-  "@trainsInhibition": { "description": "训练抑制控制" },
+  "@trainsInhibition": {
+    "description": "训练抑制控制"
+  },
   "trainsWorkingMemory": "Trains: Working Memory",
-  "@trainsWorkingMemory": { "description": "训练工作记忆" },
+  "@trainsWorkingMemory": {
+    "description": "训练工作记忆"
+  },
   "trainsVisualAttention": "Trains: Visual Attention",
-  "@trainsVisualAttention": { "description": "训练视觉注意力" },
+  "@trainsVisualAttention": {
+    "description": "训练视觉注意力"
+  },
   "trainsSustainedAttention": "Trains: Sustained Attention",
-  "@trainsSustainedAttention": { "description": "训练持续注意力" },
+  "@trainsSustainedAttention": {
+    "description": "训练持续注意力"
+  },
   "tutorialQuickTapDesc": "Tap targets as they appear on screen.\nThe faster and more accurately you respond, the higher your score.",
   "tutorialQuickTapStep1": "Target shapes will appear at random positions",
   "tutorialQuickTapStep2": "Tap each target before it disappears",
@@ -1080,7 +1102,9 @@
   "tutorialFocusTrackStep3": "Tap the dot that changed before the time runs out",
   "tutorialFocusTrackTip": "Don't chase every dot. Keep a wide gaze and let your peripheral vision detect changes.",
   "gotIt": "Got It",
-  "@gotIt": { "description": "知道了" },
+  "@gotIt": {
+    "description": "知道了"
+  },
   "dailyTutorialDesc": "A new challenge every day! Complete the daily challenge to earn bonus rewards and keep your streak going.",
   "dailyTutorialBenefit": "Bonus rewards & streak progress",
   "dailyTutorialRule1": "Each day you get a random game mode and level to play",
@@ -1089,19 +1113,43 @@
   "dailyTutorialTip": "Daily challenges are the best way to maintain your training consistency and streak!",
   "expiryWarningTomorrow": "⚠️ Your Pro membership expires tomorrow. Renew to keep full access.",
   "expiryWarningDays": "⚠️ Your Pro membership expires in {days} days. Renew to keep full access.",
-  "@expiryWarningDays": { "placeholders": { "days": { "type": "int" } } },
+  "@expiryWarningDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "renewNow": "Renew Now →",
   "milestoneReached": "🎉 Milestone Reached!",
   "checkInDone": "Checked In!",
   "streakDaysRow": "Trained {count} days in a row",
-  "@streakDaysRow": { "placeholders": { "count": { "type": "int" } } },
+  "@streakDaysRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "continueTrainingBtn": "Continue Training",
   "thisWeekCheckIn": "Check-in This Week",
   "longestRecord": "🏅 Longest: {days} days",
-  "@longestRecord": { "placeholders": { "days": { "type": "int" } } },
+  "@longestRecord": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "debugStreakTitle": "Debug: Set Streak Days",
   "debugStreakSet": "Streak set to {days} days",
-  "@debugStreakSet": { "placeholders": { "days": { "type": "int" } } },
+  "@debugStreakSet": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "logoutTitle": "Log Out",
   "logoutConfirmMsg": "Your data won't be lost. You can log back in anytime. Are you sure?",
   "logoutBtn": "Log Out",
@@ -1109,7 +1157,6 @@
   "abilityTest": "Ability Test",
   "abilityTestSubtitle": "5 modes · Assess your skills",
   "abilityTestSubtitleFull": "5 modes randomized · Assess each ability",
-  "inProgress": "In Progress",
   "startTest": "Start Test",
   "abilityLevelExcellent": "Excellent",
   "abilityLevelGood": "Good",
@@ -1228,5 +1275,7 @@
   "testLimitReached": "Daily test limit reached, come back tomorrow",
   "@testLimitReached": {
     "description": "Snackbar when user hits daily test limit"
-  }
+  },
+  "repairDesc": "You missed yesterday. Watch an ad to back-fill and keep your streak!",
+  "repairSkip": "Skip — reset streak"
 }

@@ -466,6 +466,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repairFailed => '보충이 필요한 날이 없습니다.';
 
   @override
+  String get repairDesc => '어제 출석 체크를 놓쳤습니다. 광고를 보고 스트리크를 유지하세요!';
+
+  @override
+  String get repairSkip => '건너뛰기 — 스트리크 초기화';
+
+  @override
   String proOnly(Object plan) {
     return '$plan 회원 전용';
   }

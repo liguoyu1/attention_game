@@ -386,7 +386,6 @@
   "abilityTest": "综合能力测试",
   "abilityTestSubtitle": "5种模式 · 评估能力分",
   "abilityTestSubtitleFull": "5种模式随机出题 · 评估各项能力分",
-  "inProgress": "进行中",
   "startTest": "开始测试",
   "abilityLevelExcellent": "卓越",
   "abilityLevelGood": "优秀",
@@ -493,5 +492,7 @@
   "correctAnswer": "← 正确答案",
   "challengeCodeCreated": "挑战码已生成: {code}",
   "createChallengeFailed": "创建挑战失败，请重试",
-  "testLimitReached": "今日测试次数已用完，明天再来"
+  "testLimitReached": "今日测试次数已用完，明天再来",
+  "repairDesc": "你昨天漏打卡了。看广告补签，保住你的连击！",
+  "repairSkip": "跳过 — 重置连击"
 }
