@@ -8,6 +8,7 @@ import '../game/base_game.dart';
 import '../game/color_clash/color_clash_game.dart';
 import '../game/dual_n_back/dual_n_back_game.dart';
 import '../game/focus_track/focus_track_game.dart';
+import '../game/game_strings.dart';
 import '../game/quick_tap/quick_tap_game.dart';
 import '../game/visual_search/visual_search_game.dart';
 import '../i18n/app_localizations.dart';
@@ -96,6 +97,7 @@ class _AbilityTestPlayScreenState
     _game!.onCorrect = () {};
     _game!.onWrong = () {};
     _game!.onCombo = () {};
+    _game!.setStrings(GameStrings.from(AppLocalizations.of(context)!));
     _gameOver = false;
 
     // Start countdown then play

@@ -7,6 +7,7 @@ import '../game/base_game.dart';
 import '../game/color_clash/color_clash_game.dart';
 import '../game/dual_n_back/dual_n_back_game.dart';
 import '../game/focus_track/focus_track_game.dart';
+import '../game/game_strings.dart';
 import '../game/quick_tap/quick_tap_game.dart';
 import '../game/visual_search/visual_search_game.dart';
 import '../i18n/app_localizations.dart';
@@ -82,6 +83,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
       _game = _createGame(mode, ((run.current - 1) ~/ 5 + 1).clamp(1, 20));
       _game!.canvasSize = MediaQuery.of(context).size;
       _game!.onGameOver = _onGameOver;
+      _game!.setStrings(GameStrings.from(AppLocalizations.of(context)!));
     }
     // Always re-apply the new mode's difficulty & start a fresh
     // session of the same game instance. No instance recreation.
