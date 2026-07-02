@@ -13,6 +13,7 @@ class DailyChallenge {
   final int level;
   final int seed;
   final bool completed;
+  final bool inProgress;
   final int? score;
   final int? stars;
 
@@ -22,6 +23,7 @@ class DailyChallenge {
     required this.level,
     required this.seed,
     this.completed = false,
+    this.inProgress = false,
     this.score,
     this.stars,
   });
@@ -106,12 +108,17 @@ class DailyNotifier extends Notifier<DailyChallenge> {
     final extraRaw = box.get(extraKey);
     debugPrint('🔵 [DailyNotifier._buildLocal] completion=$completion, extraKey=$extraKey, extraRaw=$extraRaw (type=${extraRaw.runtimeType})');
 
+    final progressKey = 'daily_progress_$dateId';
+    final settingsBox = Hive.box('settings');
+    final inProgress = settingsBox.get(progressKey, defaultValue: false) == true;
+
     return DailyChallenge(
       date: today,
       mode: mode,
       level: level,
       seed: seed,
       completed: completion != null,
+      inProgress: inProgress,
       score: completion?.score,
       stars: completion?.stars,
     );
@@ -163,6 +170,10 @@ class DailyNotifier extends Notifier<DailyChallenge> {
     );
     debugPrint('🔵 [DailyNotifier.completeChallenge] saved to Hive, box key=${state.id}');
 
+    // Clear in-progress flag
+    final settingsBox = Hive.box('settings');
+    await settingsBox.delete('daily_progress_${state.id}');
+
     // Increment daily challenge completion counter (for achievements)
     StorageService.instanceOrNull?.incrementDailyChallengeCount();
 
@@ -185,6 +196,14 @@ class DailyNotifier extends Notifier<DailyChallenge> {
     final value = box.get(key, defaultValue: false);
     debugPrint('🔵 [DailyNotifier.extraAttemptUsed] key=$key, value=$value (type=${value.runtimeType}), state.id=${state.id}');
     return value == true;
+  }
+
+  /// Mark today's daily challenge as started. Once set, the user
+  /// cannot re-enter without watching an ad, even if they exit mid-game.
+  Future<void> markInProgress() async {
+    final settingsBox = Hive.box('settings');
+    await settingsBox.put('daily_progress_${state.id}', true);
+    ref.invalidateSelf();
   }
 
   /// Watch a rewarded ad to earn one extra daily challenge attempt.
@@ -210,6 +229,8 @@ class DailyNotifier extends Notifier<DailyChallenge> {
       // Clear completion so the user can play again
       final dailyBox = Hive.box<DailyCompletion>('daily');
       await dailyBox.delete(state.id);
+      // Clear in-progress too
+      await settingsBox.delete('daily_progress_${state.id}');
       debugPrint('🔵 [DailyNotifier.watchAdForExtraAttempt] deleted ${state.id} from daily box');
       ref.invalidateSelf();
     }

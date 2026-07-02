@@ -2922,17 +2922,7 @@ abstract class AppLocalizations {
   /// **'Ability {score}'**
   String abilityHud(Object score);
 
-  /// No description provided for @adUnlockLevels.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch ad to unlock {count} levels'**
-  String adUnlockLevels(Object count);
 
-  /// No description provided for @unlockedNLevels.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlocked {count} levels!'**
-  String unlockedNLevels(Object count);
 
   /// No description provided for @assessmentStart.
   ///

@@ -12,42 +12,27 @@ class StreakNotifier extends Notifier<StreakData> {
       box.put('streak', fresh);
       return fresh;
     }
-
-    // No auto check-in on build — the user must actively tap the fire
-    // icon or complete a daily challenge to trigger checkIn. This keeps
-    // the canRepairYesterday flow functional: if yesterday was missed, the
-    // repair button shows on the next manual check-in.
     return raw;
   }
 
-  /// Manually trigger a check-in (e.g., after watching an ad to recover)
   void checkIn() {
     final now = DateTime.now();
     final data = state;
     final updated = data.checkIn(now);
-    if (updated) {
-      // Persist the original (in-box) instance — `HiveObject.save()`
-      // only works for objects already registered in a box.
-      data.save();
-    }
-    // Always publish a NEW StreakData instance so Riverpod's
-    // reference comparison sees a change and notifies downstream
-    // listeners (notably `streakInfoProvider`, which drives the home
-    // button's checked-in-today flag). Reassigning the same
-    // HiveObject is a no-op because Notifier's `state =` setter
-    // short-circuits on `==`.
+    if (updated) data.save();
     final fresh = StreakData(
       currentStreak: data.currentStreak,
       longestStreak: data.longestStreak,
       frozenDays: data.frozenDays,
       lastLoginDate: data.lastLoginDate,
+      repairedDateDays: data.repairedDateDays,
+      checkedInDays: data.checkedInDays,
     );
     final box = Hive.box<StreakData>('streak');
     box.put('streak', fresh);
     state = fresh;
   }
 
-  /// Add freeze days (from rewarded ad or purchase)
   Future<void> addFreeze(int days) async {
     final data = state;
     data.addFreeze(days);
@@ -57,7 +42,6 @@ class StreakNotifier extends Notifier<StreakData> {
     state = data;
   }
 
-  /// Use a freeze to protect the streak
   Future<bool> useFreeze() async {
     final data = state;
     final ok = data.useFreeze();
@@ -70,29 +54,60 @@ class StreakNotifier extends Notifier<StreakData> {
     return ok;
   }
 
-  /// Reward-ad flow: back-fill a missed day (repair) OR add a freeze
-  /// day when no gap exists (reward). Always returns true (the ad was
-  /// watched and something was granted).
+  /// Legacy: repair yesterday + checkIn today. Delegate to per-date
+  /// repair when possible, else try backwards-compat repairMissedYesterday.
   bool repairYesterdayWithAd() {
     final now = DateTime.now();
+    final yesterday = now.subtract(const Duration(days: 1));
+    // Try new per-date repair first
     final data = state;
-    final repaired = data.repairMissedYesterday(now);
-    if (repaired) {
+    if (data.repairDate(yesterday, now)) {
+      // Repair succeeded — now checkIn for today
       data.checkIn(now);
     } else {
-      // No gap to repair → give a freeze day as reward
-      data.frozenDays++;
+      // Already repaired or no gap — fallback to old logic
+      final repaired = data.repairMissedYesterday(now);
+      if (repaired) {
+        data.checkIn(now);
+      } else {
+        data.frozenDays++;
+      }
     }
     final fresh = StreakData(
       currentStreak: data.currentStreak,
       longestStreak: data.longestStreak,
       frozenDays: data.frozenDays,
       lastLoginDate: data.lastLoginDate,
+      repairedDateDays: data.repairedDateDays,
+      checkedInDays: data.checkedInDays,
     );
     final box = Hive.box<StreakData>('streak');
     box.put('streak', fresh);
     state = fresh;
     return true;
+  }
+
+  /// Repair a specific date by watching an ad. Returns true when
+  /// the repair actually granted a streak day.
+  bool repairDateWithAd(DateTime date) {
+    final now = DateTime.now();
+    final data = state;
+    final ok = data.repairDate(date, now);
+    if (ok) {
+      final fresh = StreakData(
+        currentStreak: data.currentStreak,
+        longestStreak: data.longestStreak,
+        frozenDays: data.frozenDays,
+        lastLoginDate: data.lastLoginDate,
+        repairedDateDays: data.repairedDateDays,
+      checkedInDays: data.checkedInDays,
+      );
+      final box = Hive.box<StreakData>('streak');
+      box.put('streak', fresh);
+      state = fresh;
+      return true;
+    }
+    return false;
   }
 
   /// True when the player has not checked in today AND missed exactly
@@ -106,10 +121,9 @@ class StreakNotifier extends Notifier<StreakData> {
     final todayDate = DateTime(now.year, now.month, now.day);
     final lastDate = DateTime(last.year, last.month, last.day);
     final diff = todayDate.difference(lastDate).inDays;
-    return diff == 2;
+    return diff == 2 && !data.isDateRepaired(now.subtract(const Duration(days: 1)));
   }
 
-  /// Reset streak (only for testing)
   Future<void> reset() async {
     final fresh = StreakData();
     final box = Hive.box<StreakData>('streak');
@@ -117,9 +131,6 @@ class StreakNotifier extends Notifier<StreakData> {
     state = fresh;
   }
 
-  /// Debug: set streak to simulate N days of continuous check-in.
-  /// Sets currentStreak=N, longestStreak=max(N, current), and back-dates
-  /// lastLoginDate so the next manual checkIn will be N+1.
   Future<void> debugSetStreak(int days) async {
     final now = DateTime.now();
     final box = Hive.box<StreakData>('streak');
@@ -127,7 +138,8 @@ class StreakNotifier extends Notifier<StreakData> {
       currentStreak: days,
       longestStreak: days > state.longestStreak ? days : state.longestStreak,
       frozenDays: state.frozenDays,
-      // Back-date by 2 days so canRepairYesterday (diff==2) triggers
+      repairedDateDays: state.repairedDateDays,
+      checkedInDays: state.checkedInDays,
       lastLoginDate: DateTime(now.year, now.month, now.day)
           .subtract(const Duration(days: 2)),
     );
@@ -153,29 +165,38 @@ final streakInfoProvider = Provider<StreakInfo>((ref) {
     checkedInToday = lastDate == todayDate;
   }
 
-  // Which weekdays this week were checked in.
-  // Walk backward from lastCheckinDate, marking each day that falls in this week.
   final todayDate = DateTime(now.year, now.month, now.day);
-  final weekdayNow = now.weekday - 1; // 0=Mon..6=Sun
+  final weekdayNow = now.weekday - 1;
   final mondayDate = todayDate.subtract(Duration(days: weekdayNow));
 
   final checkedWeekdays = <int>{};
   int streakInWeek = 0;
-  if (data.currentStreak > 0) {
-    final lastCheckinDate = checkedInToday
-        ? todayDate
-        : todayDate.subtract(const Duration(days: 1));
+
+  // Mark consecutive streak days ending at lastLoginDate
+  if (last != null && data.currentStreak > 0) {
+    final lastDate = DateTime(last.year, last.month, last.day);
     for (int d = 0; d < data.currentStreak; d++) {
-      final date = lastCheckinDate.subtract(Duration(days: d));
+      final date = lastDate.subtract(Duration(days: d));
       if (date.isBefore(mondayDate)) break;
-      final idx = date.weekday - 1;
-      if (idx >= 0 && idx <= 6) {
-        checkedWeekdays.add(idx);
-      }
+      if (date.isAfter(todayDate)) continue;
+      checkedWeekdays.add(date.weekday - 1);
     }
   }
-  // Count checked days this week
+
+  // Mark repaired dates that fall in this week
+  for (final epochDay in data.repairedDateDays) {
+    final date = DateTime.fromMillisecondsSinceEpoch(epochDay * 86400000);
+    if (date.isBefore(mondayDate)) continue;
+    if (date.isAfter(todayDate)) continue;
+    checkedWeekdays.add(date.weekday - 1);
+  }
   streakInWeek = checkedWeekdays.length;
+
+  // This week's missing past days (not checked in, not repaired, not future)
+  final missedThisWeek = <int>{};
+  for (int i = 0; i < weekdayNow; i++) {
+    if (!checkedWeekdays.contains(i)) missedThisWeek.add(i);
+  }
 
   return StreakInfo(
     currentStreak: data.currentStreak,
@@ -184,6 +205,7 @@ final streakInfoProvider = Provider<StreakInfo>((ref) {
     checkedInToday: checkedInToday,
     currentStreakInWeek: streakInWeek,
     checkedWeekdays: checkedWeekdays,
+    missedThisWeek: missedThisWeek,
     canRepairYesterday: !checkedInToday &&
         last != null &&
         DateTime(now.year, now.month, now.day)
@@ -200,7 +222,8 @@ class StreakInfo {
   final bool checkedInToday;
   final int currentStreakInWeek;
   final Set<int> checkedWeekdays; // 0=Mon..6=Sun
-  final bool canRepairYesterday; // true when yesterday was missed
+  final Set<int> missedThisWeek;  // weekday idx missed this week, can be repaired
+  final bool canRepairYesterday;
 
   StreakInfo({
     required this.currentStreak,
@@ -209,6 +232,7 @@ class StreakInfo {
     required this.checkedInToday,
     this.currentStreakInWeek = 0,
     this.checkedWeekdays = const {},
+    this.missedThisWeek = const {},
     this.canRepairYesterday = false,
   });
 }

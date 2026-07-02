@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
 import '../core/storage_service.dart';
 import '../i18n/app_localizations.dart';
+import '../models/game_mode.dart';
 import '../providers/daily_provider.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
 class DailyCard extends ConsumerWidget {
@@ -19,7 +21,7 @@ class DailyCard extends ConsumerWidget {
     final storage = StorageService.instanceOrNull;
     final extraAttemptUsed =
         ref.watch(dailyProvider.notifier).extraAttemptUsed;
-    final showAdButton = challenge.completed && !extraAttemptUsed;
+    final showAdButton = challenge.completed && !extraAttemptUsed || challenge.inProgress;
 
     debugPrint('🟢 [DailyCard.build] completed=${challenge.completed}, extraAttemptUsed=$extraAttemptUsed, showAdButton=$showAdButton, score=${challenge.score}, stars=${challenge.stars}, mode=${challenge.mode.name}, level=${challenge.level}, compact=$compact');
 
@@ -47,12 +49,13 @@ class DailyCard extends ConsumerWidget {
         },
               child: GestureDetector(
         onTap: () {
-            if (challenge.completed) {
+            if (challenge.completed || challenge.inProgress) {
               _watchAdForDaily(context, ref);
               return;
             }
             if (storage?.hasSeenDailyTutorial() ?? false) {
-              _startDailyChallenge(context, challenge);
+              ref.read(dailyProvider.notifier).markInProgress();
+              _startDailyChallenge(context, challenge.mode, challenge.level);
             } else {
               storage?.markDailyTutorialSeen();
               context.push('/tutorial/daily');
@@ -174,8 +177,13 @@ class DailyCard extends ConsumerWidget {
       },
       child: GestureDetector(
         onTap: () {
+            if (challenge.completed || challenge.inProgress) {
+              _watchAdForDaily(context, ref);
+              return;
+            }
             if (storage?.hasSeenDailyTutorial() ?? false) {
-              _startDailyChallenge(context, challenge);
+              ref.read(dailyProvider.notifier).markInProgress();
+              _startDailyChallenge(context, challenge.mode, challenge.level);
             } else {
               storage?.markDailyTutorialSeen();
               context.push('/tutorial/daily');
@@ -389,9 +397,18 @@ class DailyCard extends ConsumerWidget {
   Future<void> _watchAdForDaily(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context)!;
     debugPrint('🟢 [DailyCard._watchAdForDaily] start');
+
+    // Capture mode/level BEFORE ad call — after ad completes, ref.invalidateSelf()
+    // in the notifier rebuilds the provider; reading it again after may get a
+    // different challenge state. We cache what we need for navigation.
+    final challenge = ref.read(dailyProvider);
+    final cachedMode = challenge.mode;
+    final cachedLevel = challenge.level;
+    final hasSeenTutorial = StorageService.instanceOrNull?.hasSeenDailyTutorial() ?? false;
+
     final notifier = ref.read(dailyProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
-      adUnitId: 'daily_extra_attempt',
+      adUnitId: AdConfig.rewardedFreeze,
     );
 
     debugPrint('🟢 [DailyCard._watchAdForDaily] result=$result');
@@ -399,13 +416,12 @@ class DailyCard extends ConsumerWidget {
 
     switch (result) {
       case AdRewardResult.completed:
-        final challenge = ref.read(dailyProvider);
-        debugPrint('🟢 [DailyCard._watchAdForDaily] after ad: completed=${challenge.completed}, score=${challenge.score}');
+        debugPrint('🟢 [DailyCard._watchAdForDaily] after ad: cachedMode=${cachedMode.name}, cachedLevel=$cachedLevel');
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l.adRewardDaily)),
         );
-        if (StorageService.instanceOrNull?.hasSeenDailyTutorial() ?? false) {
-          _startDailyChallenge(context, challenge);
+        if (hasSeenTutorial) {
+          _startDailyChallenge(context, cachedMode, cachedLevel);
         } else {
           StorageService.instanceOrNull?.markDailyTutorialSeen();
           context.push('/tutorial/daily');
@@ -418,12 +434,12 @@ class DailyCard extends ConsumerWidget {
     }
   }
 
-  void _startDailyChallenge(BuildContext context, DailyChallenge challenge) {
+  void _startDailyChallenge(BuildContext context, GameMode mode, int level) {
     context.goNamed(
       'game',
       pathParameters: {
-        'mode': challenge.mode.name,
-        'level': '${challenge.level}',
+        'mode': mode.name,
+        'level': '$level',
       },
       extra: {'isDaily': true},
     );

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// Result of a rewarded ad
@@ -6,8 +5,13 @@ enum AdRewardResult { completed, skipped, failed }
 
 /// Abstract ad service. Implementations:
 /// - NoOpAdService (default, no ads shown)
-/// - GoogleAdMobService (requires google_mobile_ads package)
+/// - GoogleAdMobService (Google AdMob, overseas)
+/// - PangleAdService (穿山甲, China mainland)
 abstract class AdService {
+  /// Initialize the ad SDK. Returns true on success.
+  /// Must be called before any show* method.
+  Future<bool> initialize();
+
   /// Show a rewarded video ad. User gets reward only on [completed].
   Future<AdRewardResult> showRewarded({
     required String adUnitId,
@@ -16,6 +20,17 @@ abstract class AdService {
 
   /// Show an interstitial ad (non-rewarded, between levels).
   Future<void> showInterstitial({required String adUnitId});
+
+  /// Show a splash interstitial at startup. Calls [onComplete] when the ad
+  /// is dismissed, fails, or times out (3s safety timeout).
+  Future<void> showSplashInterstitial({
+    required String adUnitId,
+    required VoidCallback onComplete,
+  });
+
+  /// Build a banner ad Widget. The returned widget manages its own lifecycle.
+  /// Returns SizedBox.shrink() when banner ads are not supported.
+  Widget buildBannerAd({required String adUnitId});
 
   /// True if a rewarded ad is ready to show
   bool get isRewardedReady;
@@ -30,6 +45,12 @@ abstract class AdService {
 /// In release mode returns [AdRewardResult.skipped] (ad SDK not integrated).
 class NoOpAdService implements AdService {
   @override
+  Future<bool> initialize() async {
+    debugPrint('AdService: no-op initialize');
+    return true;
+  }
+
+  @override
   Future<AdRewardResult> showRewarded({
     required String adUnitId,
     required VoidCallback onReward,
@@ -38,7 +59,7 @@ class NoOpAdService implements AdService {
     if (ctx != null) {
       final result = await showDialog<AdRewardResult>(
         context: ctx,
-        barrierDismissible: true,
+        barrierDismissible: false,
         builder: (ctx) => _MockAdDialog(),
       );
       if (result != AdRewardResult.completed) {
@@ -57,7 +78,21 @@ class NoOpAdService implements AdService {
   }
 
   @override
+  Future<void> showSplashInterstitial({
+    required String adUnitId,
+    required VoidCallback onComplete,
+  }) async {
+    debugPrint('AdService: no-op splash interstitial');
+    onComplete();
+  }
+
+  @override
   bool get isRewardedReady => false;
+
+  @override
+  Widget buildBannerAd({required String adUnitId}) {
+    return const SizedBox.shrink();
+  }
 
   @override
   void dispose() {}

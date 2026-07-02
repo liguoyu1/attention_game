@@ -37,37 +37,25 @@ class ProgressNotifier extends Notifier<PlayerProgress> {
     return true;
   }
 
-  /// Unlock the next [count] locked levels in this mode via ad reward.
-  /// Returns the number of levels actually unlocked.
-  int unlockLevelsViaAd(GameMode mode, int count) {
-    int unlocked = 0;
-    for (int level = 1; level <= mode.totalLevels; level++) {
-      if (unlocked >= count) break;
-      if (!canAdUnlock(mode, level)) continue;
-      final ld = state.getOrCreateLevel(mode, level);
-      ld.unlocked = true;
-      unlocked++;
-    }
-    if (unlocked > 0) {
-      state = PlayerProgress.copyWith(state)..ensureInitialUnlocks();
-      save();
-    }
-    return unlocked;
+  /// Unlock a single level via ad reward. Returns true on success.
+  bool unlockLevelViaAd(GameMode mode, int level) {
+    if (!canAdUnlock(mode, level)) return false;
+    final ld = state.getOrCreateLevel(mode, level);
+    ld.unlocked = true;
+    state = PlayerProgress.copyWith(state)..ensureInitialUnlocks();
+    save();
+    return true;
   }
 
-  /// Show rewarded ad to unlock levels. Returns number of levels unlocked (-1 on failure).
-  Future<int> watchAdToUnlockLevels(GameMode mode) async {
-    final count = mode.adUnlockCount;
+  /// Show rewarded ad to unlock a single level. Returns true if unlocked.
+  Future<bool> watchAdToUnlockSingleLevel(GameMode mode, int level) async {
     final result = await AdServiceManager.instance.showRewarded(
       adUnitId: AdConfig.rewardedUnlockLevels,
       onReward: () {
-        unlockLevelsViaAd(mode, count);
+        unlockLevelViaAd(mode, level);
       },
     );
-    if (result == AdRewardResult.completed) {
-      return count;
-    }
-    return -1;
+    return result == AdRewardResult.completed;
   }
 
   Future<GameResult> recordResult(GameResult result, {bool isDaily = false}) async {

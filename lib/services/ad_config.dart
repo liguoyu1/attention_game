@@ -1,64 +1,55 @@
-/// AdMob 广告位集中配置。
+import 'dart:io' show Platform;
+import 'ad_config_android.dart' show AdConfigAndroid;
+import 'ad_config_ios.dart' show AdConfigIos;
+
+/// 广告位配置入口。
 ///
-/// ## 使用方式
+/// 运行时根据平台自动委托到：
+/// - [AdConfigAndroid]（Android 独立管理）
+/// - [AdConfigIos]（iOS 独立管理）
 ///
-/// 1. 在 AdMob 后台添加你的 App，获取 App ID。
-/// 2. 将 App ID 填入 [androidAppId] 和 [iosAppId]。
-/// 3. 在 AdMob 后台创建广告单元，获取 Ad Unit ID。
-/// 4. 将 Ad Unit ID 填入下方对应字段。
-///
-/// ## AdMob 控制台
-///
-/// 发布商 ID: pub-6426641989736114
-/// URL: https://apps.admob.com
-///
-/// ## 测试阶段
-///
-/// 测试时请使用 Google 提供的测试 ID：
-/// - Banner: ca-app-pub-3940256099942544/6300978111
-/// - Interstitial: ca-app-pub-3940256099942544/1033173712
-/// - Rewarded: ca-app-pub-3940256099942544/5224354917
-///
-/// 真实 ID 上架前替换即可。
+/// 各平台请修改各自的独立文件，互不影响。
 class AdConfig {
   AdConfig._();
 
-  /// Whether to use Google test ad units instead of production.
-  /// Set false for release builds or when AdMob account has live traffic.
-  static const bool useTestAds = true;
+  static bool get _isAndroid => Platform.operatingSystem == 'android';
 
-  // ──────────────────────────────────────────────
-  // App ID（平台级）
-  // ──────────────────────────────────────────────
-  static const String androidAppId = 'ca-app-pub-6426641989736114~6337347633';
-  static const String iosAppId = 'ca-app-pub-6426641989736114~6337347633';
+  /// AdMob App ID — 各平台独立。
+  static String get admobAppId =>
+      _isAndroid ? AdConfigAndroid.admobAppId : AdConfigIos.admobAppId;
 
-  // ──────────────────────────────────────────────
-  // Banner 广告位
-  // ──────────────────────────────────────────────
-  /// 游戏内底部 banner
-  static String get bannerGame => useTestAds
-      ? 'ca-app-pub-3940256099942544/6300978111'
-      : 'ca-app-pub-6426641989736114/8974846198';
+  // ── 广告单元 ID（运行时按平台委托）──
 
-  // ──────────────────────────────────────────────
-  // 插页广告位（Interstitial）
-  // ──────────────────────────────────────────────
-  /// 每3局游戏后展示
-  static String get interstitialGame => useTestAds
-      ? 'ca-app-pub-3940256099942544/1033173712'
-      : 'ca-app-pub-6426641989736114/9098969272';
+  static String get bannerGame =>
+      _isAndroid ? AdConfigAndroid.bannerGame : AdConfigIos.bannerGame;
 
-  // ──────────────────────────────────────────────
-  // 激励广告位（Rewarded）
-  // ──────────────────────────────────────────────
-  /// 看广告解除冻结
-  static String get rewardedFreeze => useTestAds
-      ? 'ca-app-pub-3940256099942544/5224354917'
-      : 'ca-app-pub-6426641989736114/1096356175';
+  static String get interstitialGame =>
+      _isAndroid ? AdConfigAndroid.interstitialGame : AdConfigIos.interstitialGame;
 
-  /// 看广告解锁关卡
-  static String get rewardedUnlockLevels => useTestAds
-      ? 'ca-app-pub-3940256099942544/5224354917'
-      : 'ca-app-pub-6426641989736114/1096356175';
+  static String get rewardedFreeze =>
+      _isAndroid ? AdConfigAndroid.rewardedFreeze : AdConfigIos.rewardedFreeze;
+
+  static String get rewardedUnlockLevels =>
+      _isAndroid ? AdConfigAndroid.rewardedUnlockLevels : AdConfigIos.rewardedUnlockLevels;
+
+  static String get splashInterstitial =>
+      _isAndroid ? AdConfigAndroid.splashInterstitial : AdConfigIos.splashInterstitial;
+
+  // ── Pangle（穿山甲）— 各平台独立预留 ──
+
+  static bool get useTestAds => _isAndroid
+      ? AdConfigAndroid.useTestAds
+      : AdConfigIos.useTestAds;
+  static String get pangleAppId => _isAndroid
+      ? AdConfigAndroid.pangleAppId
+      : AdConfigIos.pangleAppId;
+  static String get pangleRewarded => _isAndroid
+      ? AdConfigAndroid.pangleRewarded
+      : AdConfigIos.pangleRewarded;
+  static String get pangleInterstitial => _isAndroid
+      ? AdConfigAndroid.pangleInterstitial
+      : AdConfigIos.pangleInterstitial;
+  static String get pangleBanner => _isAndroid
+      ? AdConfigAndroid.pangleBanner
+      : AdConfigIos.pangleBanner;
 }

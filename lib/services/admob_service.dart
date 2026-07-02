@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ad_config.dart';
 import 'ad_service.dart';
@@ -19,9 +19,20 @@ class GoogleAdMobService implements AdService {
   GoogleAdMobService({
     required this.rewardedAdUnitId,
     required this.interstitialAdUnitId,
-  }) {
+  });
+
+  @override
+  Future<bool> initialize() async {
+    try {
+      final status = await MobileAds.instance.initialize();
+      debugPrint('AdMob: initialized: ${status.adapterStatuses}');
+    } catch (e, st) {
+      debugPrint('AdMob: init failed: $e\n$st');
+      return false;
+    }
     _loadRewarded();
     _loadInterstitial();
+    return true;
   }
 
   // ─── Rewarded Ad ────────────────────────────────────────
@@ -76,8 +87,8 @@ class GoogleAdMobService implements AdService {
 
     final ad = _rewardedAd;
     if (ad == null) {
-      debugPrint('AdMob: no ad available, fallback to mock ad');
-      return NoOpAdService().showRewarded(adUnitId: adUnitId, onReward: onReward);
+      debugPrint('AdMob: no ad available, skipping');
+      return AdRewardResult.failed;
     }
 
     final completer = Completer<AdRewardResult>();
@@ -169,6 +180,54 @@ class GoogleAdMobService implements AdService {
     ad.show();
   }
 
+  // ─── Splash Interstitial ─────────────────────────────────
+
+  @override
+  Future<void> showSplashInterstitial({
+    required String adUnitId,
+    required VoidCallback onComplete,
+  }) async {
+    AppOpenAd? ad;
+    AppOpenAd.load(
+      adUnitId: adUnitId,
+      request: const AdRequest(),
+      adLoadCallback: AppOpenAdLoadCallback(
+        onAdLoaded: (loadedAd) {
+          ad = loadedAd;
+          loadedAd.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (_) {
+              ad?.dispose();
+              ad = null;
+              onComplete();
+            },
+            onAdFailedToShowFullScreenContent: (_, error) {
+              debugPrint('AdMob: app open ad failed to show: $error');
+              ad?.dispose();
+              ad = null;
+              onComplete();
+            },
+          );
+          loadedAd.show();
+        },
+        onAdFailedToLoad: (error) {
+          debugPrint('AdMob: app open ad failed to load: $error');
+          onComplete();
+        },
+      ),
+    );
+    Future.delayed(const Duration(seconds: 3), () {
+      ad?.dispose();
+      onComplete();
+    });
+  }
+
+  // ─── Banner Ad ──────────────────────────────────────────
+
+  @override
+  Widget buildBannerAd({required String adUnitId}) {
+    return _AdMobBannerWidget(adUnitId: adUnitId);
+  }
+
   // ─── Lifecycle ──────────────────────────────────────────
 
   @override
@@ -177,5 +236,61 @@ class GoogleAdMobService implements AdService {
     _interstitialAd?.dispose();
     _rewardedAd = null;
     _interstitialAd = null;
+  }
+}
+
+/// Internal banner ad widget for Google AdMob.
+/// Loads a [BannerAd] on init and displays an [AdWidget] when ready.
+class _AdMobBannerWidget extends StatefulWidget {
+  final String adUnitId;
+  const _AdMobBannerWidget({required this.adUnitId});
+
+  @override
+  State<_AdMobBannerWidget> createState() => _AdMobBannerWidgetState();
+}
+
+class _AdMobBannerWidgetState extends State<_AdMobBannerWidget> {
+  BannerAd? _bannerAd;
+  bool _isLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _createBannerAd();
+  }
+
+  void _createBannerAd() {
+    _bannerAd?.dispose();
+    _bannerAd = BannerAd(
+      adUnitId: widget.adUnitId,
+      size: AdSize.largeBanner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (_) {
+          if (mounted) setState(() => _isLoaded = true);
+        },
+        onAdFailedToLoad: (ad, error) {
+          ad.dispose();
+          debugPrint('AdMob: banner ad failed to load: $error');
+        },
+      ),
+    );
+    _bannerAd!.load();
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_isLoaded || _bannerAd == null) return const SizedBox(height: 120);
+    return SizedBox(
+      width: double.infinity,
+      height: _bannerAd!.size.height.toDouble(),
+      child: AdWidget(ad: _bannerAd!),
+    );
   }
 }

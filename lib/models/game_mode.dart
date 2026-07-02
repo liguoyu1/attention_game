@@ -263,20 +263,6 @@ enum GameMode {
     }
   }
 
-  /// Number of levels unlocked per ad watch.
-  /// QuickTap & ColorClash: 3 levels/ad, others: 2 levels/ad.
-  int get adUnlockCount {
-    switch (this) {
-      case GameMode.quickTap:
-      case GameMode.colorClash:
-        return 3;
-      case GameMode.dualNBack:
-      case GameMode.visualSearch:
-      case GameMode.focusTrack:
-        return 2;
-    }
-  }
-
   String localizedDisplayName(AppLocalizations l10n) {
     switch (this) {
       case GameMode.quickTap: return l10n.gameQuickTap;

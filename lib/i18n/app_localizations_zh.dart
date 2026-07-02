@@ -1504,16 +1504,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String adUnlockLevels(Object count) {
-    return '看广告解锁 $count 关';
-  }
-
-  @override
-  String unlockedNLevels(Object count) {
-    return '已解锁 $count 关！';
-  }
-
-  @override
   String get assessmentStart => '开始评估';
 
   @override

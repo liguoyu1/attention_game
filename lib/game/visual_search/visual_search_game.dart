@@ -373,54 +373,7 @@ class VisualSearchGame extends BaseGame {
   }
 
   void _renderHUD(Canvas canvas) {
-    final scorePainter = TextPainter(
-      text: TextSpan(
-        text: '${gameState.score}',
-        style: TextStyle(
-          color: const Color(0xFF1E293B),
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    scorePainter.layout();
-    scorePainter.paint(canvas, Offset((canvasSize.width - scorePainter.width) / 2, 120));
-
-    final progressPainter = TextPainter(
-      text: TextSpan(
-        text: '$_hits/${_hits + _misses + _timeouts}/$_totalTrials',
-        style: TextStyle(
-          color: const Color(0xFF64748B),
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    progressPainter.layout();
-    progressPainter.paint(
-      canvas,
-      Offset(canvasSize.width - progressPainter.width - 20, 120),
-    );
-
-    final hintPainter = TextPainter(
-      text: TextSpan(
-        text: strings.findDifferentOne,
-        style: TextStyle(
-          color: const Color(0xFF64748B),
-          fontSize: 13,
-          fontWeight: FontWeight.w400,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    hintPainter.layout();
-    hintPainter.paint(
-      canvas,
-      Offset((canvasSize.width - hintPainter.width) / 2, 10),
-    );
-
+    // Timer bar at bottom
     if (_trialActive && _timeLimitMs > 0) {
       final barWidth = canvasSize.width - 40;
       final barHeight = 4.0;

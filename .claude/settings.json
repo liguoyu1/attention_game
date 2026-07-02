@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(strings /Users/guoyuli/Library/Developer/CoreSimulator/Devices/A4FD353B-25F1-4FAD-9516-AF60054A02BB/data/Containers/Data/Application/66677260-9AE0-4D98-ACC1-AFCC74BC5694/tmp/progress.hive | head -100)",
+      "Read(//Users/guoyuli/Library/Developer/CoreSimulator/Devices/A4FD353B-25F1-4FAD-9516-AF60054A02BB/data/Containers/Data/Application/66677260-9AE0-4D98-ACC1-AFCC74BC5694/tmp/**)",
+      "Bash(python3)",
+      "WebSearch",
+      "Bash(find /Users/guoyuli/Documents/code_s -path \"*/attention-api*\" -type f -name \"*.js\" -o -name \"*.ts\" -o -name \"*.py\" -o -name \"*.go\" -o -name \"*.rs\" 2>/dev/null | head -30)",
+      "Read(//Users/guoyuli/Documents/code_s/**)",
+      "Read(//Users/guoyuli/**)",
+      "Bash(cd /Users/guoyuli 2>/dev/null; find . -maxdepth 4 -iname \"*admob*\" -o -iname \"main.dart\" 2>/dev/null | grep -v pub-cache | head -20)",
+      "Bash(flutter devices *)",
+      "Bash(flutter emulators *)",
+      "Bash(adb -s emulator-5554 logcat -c)",
+      "Bash(flutter run *)",
+      "Bash(echo \"app launching in background, PID=$!\")",
+      "Bash(grep -aE \"PangleAdService|AdMob:|AdService:|IP geo|_region_cn|region|China\" /private/tmp/claude-501/-Users-guoyuli-Documents-code-s-attention-game/14d57b77-bbdd-4a6d-9975-a6f2f6597cf3/tasks/bz16kp55p.output | head -40; echo \"=== run.log tail ===\"; tail -20 /tmp/flutter_run.log 2>/dev/null)",
+      "Read(//private/tmp/**)",
+      "Bash(adb -s emulator-5554 logcat -d -s flutter:I '*:F')",
+      "Bash(adb -s emulator-5554 logcat -d)",
+      "Read(//Users/guoyuli/.pub-cache/hosted/pub.dev/**)",
+      "Bash(grep \"google_mobile_ads\" pubspec.yaml; echo \"===\"; grep -A20 \"static Future<void> load\" /Users/guoyuli/.pub-cache/hosted/pub.dev/google_mobile_ads-5.3.1/lib/src/ad_containers.dart | head -60)",
+      "Read(//Users/guoyuli/.pub-cache/hosted/pub.dev/google_mobile_ads-5.3.1/lib/src/**)",
+      "Bash(echo \"launching, PID=$!\")",
+      "Bash(adb -s emulator-5554 logcat -d -s flutter:I)"
+    ]
+  }
+}

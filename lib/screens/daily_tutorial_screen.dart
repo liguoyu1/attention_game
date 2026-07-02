@@ -283,6 +283,7 @@ class _DailyTutorialScreenState extends ConsumerState<DailyTutorialScreen> {
   /// (not the tutorial).
   void _enterDailyChallenge() {
     final challenge = ref.read(dailyProvider);
+    ref.read(dailyProvider.notifier).markInProgress();
     context.pushReplacement(
       '/game/${challenge.mode.name}/${challenge.level}',
       extra: {'isDaily': true},

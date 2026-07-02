@@ -1,7 +1,7 @@
 name: attention_forge
 description: "Attention Forge - 专注锻造：注意力训练游戏"
 publish_to: 'none'
-version: 1.0.1+13
+version: 1.0.2+16
 
 environment:
   sdk: ^3.11.4
@@ -32,6 +32,7 @@ dependencies:
   equatable: ^2.0.7
   http: ^1.2.2
   google_mobile_ads: ^5.2.0
+  pangle_flutter: ^3.0.2
   path_provider: ^2.1.5
   url_launcher: ^6.3.2
   connectivity_plus: ^7.1.1
@@ -42,6 +43,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   generate: true
@@ -49,3 +51,12 @@ flutter:
 
   assets:
     - assets/audio/
+    - assets/app_icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/app_icon.png"
+  min_sdk_android: 24
+  adaptive_icon_background: "#0A0A0A"
+  adaptive_icon_foreground: "assets/app_icon.png"

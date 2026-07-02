@@ -1,14 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 import '../models/history_record.dart';
 import '../models/game_result.dart';
 import '../models/game_mode.dart';
-import '../services/api_client.dart';
+import '../services/offline_queue.dart';
 
 class HistoryNotifier extends Notifier<List<HistoryRecord>> {
-  final ApiClient _api = ApiClient();
-
   @override
   List<HistoryRecord> build() {
     final box = Hive.box<HistoryRecord>('history');
@@ -31,22 +28,23 @@ class HistoryNotifier extends Notifier<List<HistoryRecord>> {
     await box.add(record);
     ref.invalidateSelf();
 
-    // Sync to server (fire-and-forget)
-    _syncToServer(result);
+    // Enqueue score submission via OfflineQueue (retried on network restore)
+    _enqueueScoreSync(result);
   }
 
-  Future<void> _syncToServer(GameResult result) async {
-    try {
-      await _api.submitScore(
-        mode: result.mode,
-        score: result.score,
-        accuracy: result.accuracy,
-        stars: result.stars,
-        level: result.level,
-      );
-    } catch (e) {
-      debugPrint('HistoryNotifier: sync to server failed: $e');
-    }
+  void _enqueueScoreSync(GameResult result) {
+    final req = QueuedRequest(
+      method: 'POST',
+      path: '/v1/scores',
+      body: {
+        'mode': result.mode.name,
+        'score': result.score,
+        'accuracy': result.accuracy,
+        'stars': result.stars,
+        'level': result.level,
+      },
+    );
+    OfflineQueue.instance.enqueue(req);
   }
 
   List<HistoryRecord> getTrend(GameMode mode, {int days = 7}) {

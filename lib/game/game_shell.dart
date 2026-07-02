@@ -14,7 +14,6 @@ import '../screens/result_screen.dart';
 import '../providers/assessment_provider.dart';
 import '../providers/history_provider.dart';
 import '../providers/daily_provider.dart';
-import '../providers/leaderboard_provider.dart';
 import '../providers/cognitive_provider.dart';
 import '../providers/tournament_provider.dart';
 import '../providers/streak_provider.dart';
@@ -28,6 +27,7 @@ import 'dual_n_back/dual_n_back_game.dart';
 import 'visual_search/visual_search_game.dart';
 import 'focus_track/focus_track_game.dart';
 import '../services/ad_service.dart';
+import '../services/analytics_service.dart';
 import '../i18n/app_localizations.dart';
 import 'game_strings.dart';
 
@@ -79,6 +79,14 @@ class _GameShellState extends ConsumerState<GameShell>
     _initBgDots();
     _initGame();
     _ticker = createTicker(_onTick)..start();
+
+    // Track game start
+    AnalyticsService.instance.track('game_start', params: {
+      'mode': widget.mode.name,
+      'level': widget.level,
+      'isDaily': widget.isDaily,
+      'isAssessment': widget.isAssessment,
+    });
     _showTutorial = widget.mode == GameMode.quickTap;
     if (_showTutorial) {
       Future.delayed(const Duration(seconds: 3), () {
@@ -188,9 +196,17 @@ class _GameShellState extends ConsumerState<GameShell>
     safe('history.recordGame', () {
       ref.read(historyProvider.notifier).recordGame(result, isDaily: widget.isDaily);
     });
-    safe('cognitiveProfile.recompute', () {
-      final recent = ref.read(historyProvider);
-      ref.read(cognitiveProfileProvider.notifier).recompute(recent);
+
+    // Track game end
+    AnalyticsService.instance.track('game_end', params: {
+      'mode': result.mode.name,
+      'level': result.level,
+      'score': result.score,
+      'accuracy': result.accuracy,
+      'stars': result.stars,
+      'duration_ms': result.duration.inMilliseconds,
+      'passed': result.isPassed,
+      'isDaily': widget.isDaily,
     });
 
     // Assessment mode: record stage result and return result to caller
@@ -222,11 +238,6 @@ class _GameShellState extends ConsumerState<GameShell>
         stars: result.stars,
       );
     });
-    safe('leaderboard.submitScore', () {
-      ref.read(leaderboardProvider.notifier).submitScore(
-        result.mode, result.score, result.accuracy, result.stars, result.level,
-      );
-    });
     safe('milestones.evaluate', () {
       final cognitiveNotifier = ref.read(cognitiveProfileProvider.notifier);
       final currentAge = cognitiveNotifier.lastComputedAge;
@@ -240,12 +251,14 @@ class _GameShellState extends ConsumerState<GameShell>
             streak: streakData.currentStreak,
           );
     });
+    // Check in on every game completion (not just daily)
+    safe('streak.checkIn', () {
+      ref.read(streakProvider.notifier).checkIn();
+    });
+
     if (widget.isDaily) {
       safe('daily.completeChallenge', () {
         ref.read(dailyProvider.notifier).completeChallenge(result.score, result.stars);
-      });
-      safe('streak.checkIn', () {
-        ref.read(streakProvider.notifier).checkIn();
       });
     }
     safe('audio.levelComplete', () {
@@ -462,11 +475,6 @@ class _GameShellState extends ConsumerState<GameShell>
                 color: AppColors.textSecondary, size: 22),
           ),
           const Spacer(),
-          _FrostedButton(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Text('Lv.${widget.level}',
-                style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600, fontSize: 14)),
-          ),
         ],
       ),
     );

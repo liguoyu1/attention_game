@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hive/hive.dart';
 import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 import '../models/ability_test_session.dart';
+import '../models/cognitive_profile.dart';
 import '../models/game_mode.dart';
 import '../providers/ability_test_provider.dart';
+import '../providers/cognitive_provider.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
 class AbilityTestResultScreen extends ConsumerStatefulWidget {
@@ -46,6 +50,22 @@ class _AbilityTestResultScreenState
   void _saveToProfile() {
     if (_saved) return;
     _saved = true;
+
+    final session = ref.read(abilityTestProvider);
+    final profile = session?.profile;
+    if (profile == null) return;
+
+    final cp = ref.read(cognitiveProfileProvider.notifier).currentProfile;
+    cp.reaction = profile.reaction;
+    cp.inhibition = profile.inhibition;
+    cp.memory = profile.memory;
+    cp.attention = profile.visualAttention;
+    cp.focus = profile.focus;
+    cp.readings = cp.readings + 1;
+    cp.lastUpdated = DateTime.now();
+    cp.save();
+    final box = Hive.box<CognitiveProfile>('profile');
+    box.put('profile', cp);
 
     final l = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -480,7 +500,7 @@ class _AbilityTestResultScreenState
                   }
                   if (session?.completed == true && !notifier.extraAttemptUsed) {
                     final result = await notifier.watchAdForExtraAttempt(
-                      adUnitId: 'ability_test_extra_attempt',
+                      adUnitId: AdConfig.rewardedFreeze,
                     );
                     if (result != AdRewardResult.completed) return;
                   }

@@ -81,67 +81,32 @@ class QuickTapGame extends BaseGame {
       // Re-render with shake? Actually we draw the shake at the end
     }
 
-    // HUD
+    // HUD — intentionally empty, info via top bar and result screen
     _renderHUD(canvas);
   }
 
   void _renderHUD(Canvas canvas) {
-    final textPainter = TextPainter(
-      text: TextSpan(
-        text: '${gameState.score}',
-        style: TextStyle(
-          color: Color(0xFF1E293B),
-          fontSize: 32,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    textPainter.layout();
-    textPainter.paint(canvas, Offset((canvasSize.width - textPainter.width) / 2, 120));
-
-    // Progress
-    if (_started) {
-      final progressText = TextPainter(
+    // Combo
+    if (_started && gameState.currentCombo >= 3) {
+      final comboText = TextPainter(
         text: TextSpan(
-          text: '${gameState.correct}/$_totalTargets',
+          text: strings.comboDisplay(gameState.currentCombo),
           style: TextStyle(
-            color: Color(0xFF64748B),
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
+            color: Color(0xFFF59E0B),
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
           ),
         ),
         textDirection: TextDirection.ltr,
       );
-      progressText.layout();
-      progressText.paint(
+      comboText.layout();
+      comboText.paint(
         canvas,
-        Offset(canvasSize.width - progressText.width - 20, 120),
+        Offset(
+          (canvasSize.width - comboText.width) / 2,
+          50,
+        ),
       );
-
-      // Combo
-      if (gameState.currentCombo >= 3) {
-        final comboText = TextPainter(
-          text: TextSpan(
-            text: strings.comboDisplay(gameState.currentCombo),
-            style: TextStyle(
-              color: Color(0xFFF59E0B),
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        );
-        comboText.layout();
-        comboText.paint(
-          canvas,
-          Offset(
-            (canvasSize.width - comboText.width) / 2,
-            50,
-          ),
-        );
-      }
-
     }
   }
 

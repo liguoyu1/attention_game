@@ -1504,16 +1504,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String adUnlockLevels(Object count) {
-    return '広告視聴で $count レベル解除';
-  }
-
-  @override
-  String unlockedNLevels(Object count) {
-    return '$count レベル解除！';
-  }
-
-  @override
   String get assessmentStart => 'テスト開始';
 
   @override

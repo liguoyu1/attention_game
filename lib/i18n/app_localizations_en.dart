@@ -1510,16 +1510,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String adUnlockLevels(Object count) {
-    return 'Watch ad to unlock $count levels';
-  }
-
-  @override
-  String unlockedNLevels(Object count) {
-    return 'Unlocked $count levels!';
-  }
-
-  @override
   String get assessmentStart => 'Start Test';
 
   @override

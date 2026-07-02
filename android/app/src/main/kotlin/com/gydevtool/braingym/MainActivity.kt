@@ -1,4 +1,4 @@
-package com.attentionforge.app
+package com.gydevtool.braingym
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/constants.dart';
 import '../providers/ability_test_provider.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 import '../i18n/app_localizations.dart';
 
@@ -220,7 +221,7 @@ class AssessmentScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final notifier = ref.read(abilityTestProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
-      adUnitId: 'ability_test_extra_attempt',
+      adUnitId: AdConfig.rewardedFreeze,
     );
 
     if (!context.mounted) return;

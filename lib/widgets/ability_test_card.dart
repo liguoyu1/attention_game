@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../i18n/app_localizations.dart';
 import '../providers/ability_test_provider.dart';
+import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
 /// "Ability Test" entry card on the home screen.
@@ -38,7 +39,7 @@ class AbilityTestCard extends ConsumerWidget {
             if (hasCompletedToday) {
               if (showAdButton) {
                 final result = await ref.read(abilityTestProvider.notifier)
-                    .watchAdForExtraAttempt(adUnitId: 'ability_test_extra_attempt');
+                    .watchAdForExtraAttempt(adUnitId: AdConfig.rewardedFreeze);
                 if (result == AdRewardResult.completed && context.mounted) {
                   context.push('/ability-test');
                 }
@@ -335,7 +336,7 @@ class AbilityTestCard extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final notifier = ref.read(abilityTestProvider.notifier);
     final result = await notifier.watchAdForExtraAttempt(
-      adUnitId: 'ability_test_extra_attempt',
+      adUnitId: AdConfig.rewardedFreeze,
     );
 
     if (!context.mounted) return;
@@ -345,7 +346,7 @@ class AbilityTestCard extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l.adRewardAbilityTest)),
         );
-        context.push('/ability-test/play');
+        context.push('/ability-test');
       case AdRewardResult.skipped:
       case AdRewardResult.failed:
         ScaffoldMessenger.of(context).showSnackBar(

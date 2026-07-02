@@ -411,22 +411,7 @@ class FocusTrackGame extends BaseGame {
   }
 
   void _renderHUD(Canvas canvas) {
-    // Score
-    final scorePainter = TextPainter(
-      text: TextSpan(
-        text: '${gameState.score}',
-        style: TextStyle(
-          color: const Color(0xFF1E293B),
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    scorePainter.layout();
-    scorePainter.paint(canvas, Offset((canvasSize.width - scorePainter.width) / 2, 120));
-
-    // Timer
+    // Timer at bottom
     final remaining = max(0, _totalDurationMs - _elapsedMs);
     final seconds = (remaining / 1000).ceil();
     final timerPainter = TextPainter(
@@ -446,49 +431,6 @@ class FocusTrackGame extends BaseGame {
     timerPainter.paint(
       canvas,
       Offset(canvasSize.width - timerPainter.width - 20, 120),
-    );
-
-    // Instruction
-    if (_elapsedMs < 3000) {
-      final hintPainter = TextPainter(
-        text: TextSpan(
-          text: strings.tapWhenDotChanges,
-          style: TextStyle(
-            color: const Color(0xFF64748B),
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      );
-      hintPainter.layout();
-      hintPainter.paint(
-        canvas,
-        Offset(
-          (canvasSize.width - hintPainter.width) / 2,
-          canvasSize.height * 0.7,
-        ),
-      );
-    }
-
-    // Progress text at bottom
-    final progressPainter = TextPainter(
-      text: TextSpan(
-        text: strings.hitRate(_hits, _misses, _falseAlarmResponses),
-        style: TextStyle(
-          color: const Color(0xFF94A3B8),
-          fontSize: 12,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    progressPainter.layout();
-    progressPainter.paint(
-      canvas,
-      Offset(
-        (canvasSize.width - progressPainter.width) / 2,
-        canvasSize.height - 40,
-      ),
     );
   }
 

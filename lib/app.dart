@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'core/app_lifecycle.dart';
 import 'core/constants.dart';
 import 'core/theme.dart';
 import 'i18n/app_localizations.dart';
@@ -8,6 +10,8 @@ import 'models/game_mode.dart';
 import 'providers/locale_provider.dart';
 import 'providers/connectivity_provider.dart';
 import 'services/ad_service.dart';
+import 'services/analytics_service.dart';
+import 'services/offline_queue.dart';
 import 'widgets/milestone_overlay.dart';
 import 'screens/home_screen.dart';
 import 'screens/level_select_screen.dart';
@@ -28,6 +32,7 @@ import 'screens/result_screen.dart';
 import 'screens/mode_tutorial_screen.dart';
 import 'screens/daily_tutorial_screen.dart';
 import 'screens/legal_screen.dart';
+import 'screens/splash_body.dart';
 
 /// Resolves a GameMode from a route parameter string safely.
 GameMode _resolveMode(String? modeName) {
@@ -194,9 +199,20 @@ final GoRouter appRouter = GoRouter(
 /// Private navigator key for GoRouter.
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
+/// Ensures global error handlers are installed once.
+bool _errorHandlersRegistered = false;
+
+/// Scroll behavior without stretch/glow overscroll on Android.
+class _NoStretchScrollBehavior extends MaterialScrollBehavior {
+  const _NoStretchScrollBehavior();
+  @override
+  Widget buildOverscrollIndicator(
+      BuildContext context, Widget child, ScrollableDetails details) {
+    return child;
+  }
+}
+
 /// Application-level error boundary widget.
-/// Catches unhandled Flutter errors and shows a graceful recovery screen
-/// instead of a white screen of death.
 class _ErrorBoundary extends StatelessWidget {
   final FlutterErrorDetails details;
   const _ErrorBoundary(this.details);
@@ -243,6 +259,10 @@ class _ErrorBoundary extends StatelessWidget {
   }
 }
 
+/// Top-level app widget.
+///
+/// Phase 1: renders [SplashBody] instantly via [home] (no router overhead).
+/// Phase 2: on ready, swaps to [MaterialApp.router] with full routing.
 class AttentionForgeApp extends ConsumerWidget {
   const AttentionForgeApp({super.key});
 
@@ -250,62 +270,92 @@ class AttentionForgeApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     AdServiceManager.registerNavigatorKey(_rootNavigatorKey);
     final currentLocale = ref.watch(localeProvider);
-    final isOnline = ref.watch(connectivityProvider).valueOrNull ?? true;
 
-    return MaterialApp.router(
-      title: 'Attention Forge',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      routerConfig: appRouter,
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: currentLocale,
-      builder: (context, child) {
-        // Global error boundary — catches unhandled flutter errors
-        ErrorWidget.builder = (details) => _ErrorBoundary(details);
+    // Initialize services once
+    ref.listenManual(connectivityProvider, (prev, next) {
+      next.whenData((online) {
+        if (online) {
+          OfflineQueue.instance.process();
+          AnalyticsService.instance.flush();
+        }
+      });
+    });
 
-        return Stack(
-          children: [
-            child ?? const SizedBox.shrink(),
-            // Offline banner at top
-            if (!isOnline)
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Material(
-                  color: const Color(0xFFFEF3C7),
-                  child: SafeArea(
-                    bottom: false,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.wifi_off_rounded, size: 16, color: Color(0xFF92400E)),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              '网络已断开，部分功能不可用',
-                              style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)),
-                            ),
+    return ValueListenableBuilder<bool>(
+      valueListenable: AppLifecycle.readyListenable,
+      builder: (context, ready, _) {
+        if (!ready) {
+          // Phase 1 — no router, first frame renders immediately
+          return MaterialApp(
+            title: 'Attention Forge',
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: ThemeMode.system,
+            scrollBehavior: const _NoStretchScrollBehavior(),
+            home: const SplashBody(),
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: currentLocale,
+          );
+        }
+
+        // Phase 2 — full app with routing
+        final isOnline = ref.watch(connectivityProvider).valueOrNull ?? true;
+        return MaterialApp.router(
+          title: 'Attention Forge',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: ThemeMode.system,
+          scrollBehavior: const _NoStretchScrollBehavior(),
+          routerConfig: appRouter,
+          debugShowCheckedModeBanner: false,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: currentLocale,
+          builder: (context, child) {
+            // Register global error handlers
+            if (!_errorHandlersRegistered) {
+              _errorHandlersRegistered = true;
+              FlutterError.onError = reportFlutterError;
+              PlatformDispatcher.instance.onError = reportPlatformError;
+            }
+            ErrorWidget.builder = (details) => _ErrorBoundary(details);
+            return Stack(
+              children: [
+                child ?? const SizedBox.shrink(),
+                if (!isOnline)
+                  Positioned(
+                    top: 0, left: 0, right: 0,
+                    child: Material(
+                      color: const Color(0xFFFEF3C7),
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.wifi_off_rounded, size: 16, color: Color(0xFF92400E)),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  '网络已断开，部分功能不可用',
+                                  style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
+                const Positioned(
+                  top: 0, left: 0, right: 0, bottom: 0,
+                  child: MilestoneOverlay(),
                 ),
-              ),
-            // Global milestone overlay on top
-            const Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: MilestoneOverlay(),
-            ),
-          ],
+              ],
+            );
+          },
         );
       },
     );

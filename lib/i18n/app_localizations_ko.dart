@@ -1504,16 +1504,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String adUnlockLevels(Object count) {
-    return '광고 시청으로 $count 레벨 해제';
-  }
-
-  @override
-  String unlockedNLevels(Object count) {
-    return '$count 레벨 해제!';
-  }
-
-  @override
   String get assessmentStart => '테스트 시작';
 
   @override

@@ -10,7 +10,9 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>attentionforge</string>
-			</array>
+			
+	<dict><key>SKAdNetworkIdentifier</key><string>238da6jt44.skadnetwork</string></dict>
+	<dict><key>SKAdNetworkIdentifier</key><string>22mmun2rn5.skadnetwork</string></dict></array>
 		</dict>
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
@@ -50,7 +52,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-6426641989736114~6337347633</string>
+	<string>ca-app-pub-6426641989736114~5753133516</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>此标识符将用于向您投放个性化广告</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

@@ -95,65 +95,11 @@ class ColorClashGame extends BaseGame {
       fs.render(canvas);
     }
 
-    // HUD
+    // HUD — intentionally empty, info via top bar and result screen
     _renderHUD(canvas);
   }
 
-  void _renderHUD(Canvas canvas) {
-    // Score
-    final scorePainter = TextPainter(
-      text: TextSpan(
-        text: '${gameState.score}',
-        style: TextStyle(
-          color: Color(0xFF1E293B),
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    scorePainter.layout();
-    scorePainter.paint(canvas, Offset((canvasSize.width - scorePainter.width) / 2, 120));
-
-    // Progress
-    final progressPainter = TextPainter(
-      text: TextSpan(
-        text: '${_currentTrialIndex.clamp(0, _totalTrials)}/$_totalTrials',
-        style: TextStyle(
-          color: Color(0xFF64748B),
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    progressPainter.layout();
-    progressPainter.paint(
-      canvas,
-      Offset(canvasSize.width - progressPainter.width - 20, 120),
-    );
-
-    // Instruction text
-    final instructionPainter = TextPainter(
-      text: TextSpan(
-        text: strings.tapColorInstruction,
-        style: TextStyle(
-          color: Color(0xFF64748B),
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    );
-    instructionPainter.layout();
-    instructionPainter.paint(
-      canvas,
-      Offset(
-        (canvasSize.width - instructionPainter.width) / 2,
-        20,
-      ),
-    );
-  }
+  void _renderHUD(Canvas canvas) {}
 
   void _renderWord(Canvas canvas) {
     if (_currentWord == null) return;

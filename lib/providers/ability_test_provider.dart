@@ -259,6 +259,8 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     if (result == AdRewardResult.completed) {
       final today = _dateKey(DateTime.now());
       final box = Hive.box('ability_test');
+      // Clear today's completed session so startSession() allows a new one
+      await box.delete(today);
       await box.put('extra_$today', true);
       ref.invalidateSelf();
     }
