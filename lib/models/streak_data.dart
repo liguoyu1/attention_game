@@ -1,136 +1,74 @@
 import 'package:hive/hive.dart';
 
+/// Immutable streak state. Every mutation returns a new copy.
 class StreakData extends HiveObject {
-  int currentStreak;
-  int longestStreak;
-  int frozenDays;
-  DateTime? lastLoginDate;
-  /// Epoch day numbers of dates repaired via ad-watch reward.
-  /// Each value = DateTime(year, month, day).millisecondsSinceEpoch ~/ 86400000.
-  Set<int> repairedDateDays;
-  /// Epoch day numbers the user actually checked in.
-  /// Used by [repairDate] to recalculate streak continuity.
-  Set<int> checkedInDays;
+  final int currentStreak;
+  final int longestStreak;
+  final int frozenDays;
+  final DateTime? lastLoginDate;
+  /// Epoch day numbers (= msSinceEpoch ~/ 86400000) the user checked in.
+  final Set<int> checkedInDays;
+  /// Epoch day numbers repaired via ad-watch.
+  final Set<int> repairedDateDays;
 
   StreakData({
     this.currentStreak = 0,
     this.longestStreak = 0,
     this.frozenDays = 0,
     this.lastLoginDate,
-    Set<int>? repairedDateDays,
     Set<int>? checkedInDays,
-  })  : repairedDateDays = repairedDateDays ?? {},
-        checkedInDays = checkedInDays ?? {};
+    Set<int>? repairedDateDays,
+  })  : checkedInDays = checkedInDays ?? {},
+        repairedDateDays = repairedDateDays ?? {};
 
   static int _epochDay(DateTime d) =>
       DateTime(d.year, d.month, d.day).millisecondsSinceEpoch ~/ 86400000;
 
-  /// Called on app open. Returns true if streak was updated.
-  bool checkIn(DateTime today) {
-    final last = lastLoginDate;
+  /// Record a check-in for [today], recalculates streak from today backward.
+  StreakData checkIn(DateTime today) {
     final todayDate = DateTime(today.year, today.month, today.day);
     final todayEpoch = _epochDay(todayDate);
-
-    // Record this check-in for streak recalculation
-    checkedInDays = {...checkedInDays, todayEpoch};
-
-    // First time ever
-    if (last == null) {
-      currentStreak = 1;
-      longestStreak = 1;
-      lastLoginDate = todayDate;
-      return true;
-    }
-
-    final lastDate = DateTime(last.year, last.month, last.day);
-    final diff = todayDate.difference(lastDate).inDays;
-
-    if (diff == 0) {
-      // Same day, no update needed
-      return false;
-    }
-
-    if (diff == 1) {
-      // Consecutive day!
-      currentStreak++;
-      if (currentStreak > longestStreak) {
-        longestStreak = currentStreak;
-      }
-      lastLoginDate = todayDate;
-      return true;
-    }
-
-    if (diff > 1) {
-      // Check if ALL gap days have been repaired via ad
-      bool allGapsRepaired = true;
-      for (int d = 1; d < diff; d++) {
-        final gapDate = lastDate.add(Duration(days: d));
-        if (!repairedDateDays.contains(_epochDay(gapDate))) {
-          allGapsRepaired = false;
-          break;
-        }
-      }
-
-      if (allGapsRepaired) {
-        // All gap days repaired → recalc from today so gap days count
-        lastLoginDate = todayDate;
-        _recalcStreak();
-        return true;
-      }
-
-      // Streak broken! Check if we have a freeze
-      if (frozenDays > 0) {
-        frozenDays--;
-        // Streak preserved
-        currentStreak++;
-        if (currentStreak > longestStreak) {
-          longestStreak = currentStreak;
-        }
-        lastLoginDate = todayDate;
-        return true;
-      }
-
-      // Reset
-      currentStreak = 1;
-      lastLoginDate = todayDate;
-      return true;
-    }
-
-    return false;
+    final newChecked = {...checkedInDays, todayEpoch};
+    final streak = _calcStreakFrom(todayDate, newChecked, repairedDateDays);
+    return StreakData(
+      currentStreak: streak,
+      longestStreak: streak > longestStreak ? streak : longestStreak,
+      frozenDays: frozenDays,
+      lastLoginDate: todayDate,
+      checkedInDays: newChecked,
+      repairedDateDays: repairedDateDays,
+    );
   }
 
-  /// Use a freeze to protect streak
-  bool useFreeze() {
-    if (frozenDays > 0) {
-      frozenDays--;
-      return true;
-    }
-    return false;
-  }
-
-  /// Repair a specific past date by watching an ad.
-  /// Validates: date must be before today, not already repaired.
-  /// On success: records the date and recalculates currentStreak by
-  /// walking backwards from [lastLoginDate], counting consecutive days
-  /// present in either [checkedInDays] or [repairedDateDays].
-  bool repairDate(DateTime date, DateTime today) {
+  /// Repair [date] via ad. [date] must be before today, not already repaired.
+  StreakData repairDate(DateTime date, DateTime today) {
     final day = _epochDay(date);
     final todayDay = _epochDay(today);
-    if (day >= todayDay) return false;
-    if (repairedDateDays.contains(day)) return false;
-    repairedDateDays = {...repairedDateDays, day};
-    _recalcStreak();
-    return true;
+    if (day >= todayDay) return this;
+    if (repairedDateDays.contains(day)) return this;
+    final newRepaired = {...repairedDateDays, day};
+    final refDate = lastLoginDate ?? today;
+    final refDay = DateTime(refDate.year, refDate.month, refDate.day);
+    final streak = _calcStreakFrom(refDay, checkedInDays, newRepaired);
+    return StreakData(
+      currentStreak: streak,
+      longestStreak: streak > longestStreak ? streak : longestStreak,
+      frozenDays: frozenDays,
+      lastLoginDate: lastLoginDate,
+      checkedInDays: checkedInDays,
+      repairedDateDays: newRepaired,
+    );
   }
 
-  /// Walk backwards from [lastLoginDate], count consecutive days that
-  /// were either real check-ins (checkedInDays) or repaired (repairedDateDays).
-  void _recalcStreak() {
-    if (lastLoginDate == null) return;
+  /// Walk backwards from [refDay], count consecutive days
+  /// present in [checkedInDays] ∪ [repairedDateDays].
+  static int _calcStreakFrom(
+    DateTime refDay,
+    Set<int> checkedInDays,
+    Set<int> repairedDateDays,
+  ) {
     int count = 0;
-    var cursor = DateTime(
-      lastLoginDate!.year, lastLoginDate!.month, lastLoginDate!.day,
-    );
+    var cursor = refDay;
     while (true) {
       final e = _epochDay(cursor);
       if (checkedInDays.contains(e) || repairedDateDays.contains(e)) {
@@ -140,38 +78,34 @@ class StreakData extends HiveObject {
         break;
       }
     }
-    currentStreak = count;
-    if (currentStreak > longestStreak) longestStreak = currentStreak;
+    return count;
   }
 
-  /// True when [date] has already been repaired via ad.
+  StreakData useFreeze() {
+    if (frozenDays <= 0) return this;
+    return StreakData(
+      currentStreak: currentStreak,
+      longestStreak: longestStreak,
+      frozenDays: frozenDays - 1,
+      lastLoginDate: lastLoginDate,
+      checkedInDays: checkedInDays,
+      repairedDateDays: repairedDateDays,
+    );
+  }
+
+  StreakData addFreeze(int days) {
+    return StreakData(
+      currentStreak: currentStreak,
+      longestStreak: longestStreak,
+      frozenDays: frozenDays + days,
+      lastLoginDate: lastLoginDate,
+      checkedInDays: checkedInDays,
+      repairedDateDays: repairedDateDays,
+    );
+  }
+
   bool isDateRepaired(DateTime date) =>
       repairedDateDays.contains(_epochDay(date));
-
-/// Repair a single missed day by back-dating [lastLoginDate] to
-  /// yesterday, then performing a normal check-in for today. Returns
-  /// true when the repair was applied (i.e. the player was exactly
-  /// one day behind). Called by the rewarded-ad "back-fill" button.
-  bool repairMissedYesterday(DateTime today) {
-    final last = lastLoginDate;
-    if (last == null) return false;
-    final todayDate = DateTime(today.year, today.month, today.day);
-    final lastDate = DateTime(last.year, last.month, last.day);
-    final diff = todayDate.difference(lastDate).inDays;
-    if (diff != 2) return false;
-    // Record yesterday as repaired so _recalcStreak() can count it
-    final yesterdayDate = todayDate.subtract(const Duration(days: 1));
-    repairedDateDays = {...repairedDateDays, _epochDay(yesterdayDate)};
-    currentStreak++;
-    if (currentStreak > longestStreak) longestStreak = currentStreak;
-    lastLoginDate = todayDate;
-    return true;
-  }
-
-  /// Add frozen days (from ad or purchase)
-  void addFreeze(int days) {
-    frozenDays += days;
-  }
 }
 
 class StreakDataAdapter extends TypeAdapter<StreakData> {
