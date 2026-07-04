@@ -329,10 +329,7 @@ func (h *Handler) HandleVerifyReceipt(w http.ResponseWriter, r *http.Request) {
 	case "appstore":
 		h.handleAppleReceipt(w, r, playerID, req.Receipt)
 	case "googleplay":
-		// Google Play receipt verification is not yet implemented.
-		// For production, POST to:
-		// https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{package}/purchases/subscriptions/{subscriptionId}/tokens/{token}
-		h.respondError(w, http.StatusNotImplemented, "Google Play receipt verification not yet implemented")
+		h.handleGooglePlayReceipt(w, r, playerID, req.Receipt)
 	default:
 		h.respondError(w, http.StatusBadRequest, "unknown provider: must be 'appstore' or 'googleplay'")
 	}
@@ -525,4 +522,97 @@ func appleStatusMessage(status int) string {
 	default:
 		return fmt.Sprintf("unknown Apple status code: %d", status)
 	}
+}
+
+// ─── Google Play Receipt Verification ─────────────────────────
+
+type googlePlayPurchaseResponse struct {
+	StartTimeMillis  string `json:"startTimeMillis"`
+	ExpiryTimeMillis string `json:"expiryTimeMillis"`
+	AutoRenewing     bool   `json:"autoRenewing"`
+	PriceCurrencyCode string `json:"priceCurrencyCode"`
+	PriceAmountMicros string `json:"priceAmountMicros"`
+	CountryCode      string `json:"countryCode"`
+	DeveloperPayload string `json:"developerPayload"`
+	CancelReason     *int   `json:"cancelReason,omitempty"`
+	UserCancellationTimeMillis string `json:"userCancellationTimeMillis,omitempty"`
+	OrderID          string `json:"orderId"`
+	PurchaseType     int    `json:"purchaseType"`
+	AcknowledgementState int `json:"acknowledgementState"`
+	Kind             string `json:"kind"`
+}
+
+// handleGooglePlayReceipt verifies a Google Play subscription purchase token.
+// Calls the Android Publisher API v3.
+func (h *Handler) handleGooglePlayReceipt(w http.ResponseWriter, r *http.Request, playerID, purchaseToken string) {
+	packageName := os.Getenv("GOOGLE_PLAY_PACKAGE_NAME")
+	if packageName == "" {
+		packageName = "com.attentionforge.app"
+	}
+	subscriptionID := os.Getenv("GOOGLE_PLAY_SUBSCRIPTION_ID")
+	if subscriptionID == "" {
+		subscriptionID = "attention_forge_pro_monthly"
+	}
+	accessToken := os.Getenv("GOOGLE_PLAY_ACCESS_TOKEN")
+
+	if accessToken == "" {
+		h.respondError(w, http.StatusInternalServerError, "google play not configured")
+		return
+	}
+
+	url := fmt.Sprintf("https://androidpublisher.googleapis.com/androidpublisher/v3/applications/%s/purchases/subscriptions/%s/tokens/%s",
+		packageName, subscriptionID, purchaseToken)
+
+	req, err := http.NewRequestWithContext(r.Context(), "GET", url, nil)
+	if err != nil {
+		h.respondError(w, http.StatusInternalServerError, "failed to create request")
+		return
+	}
+	req.Header.Set("Authorization", "Bearer "+accessToken)
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		h.respondError(w, http.StatusInternalServerError, "failed to call google play api")
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		h.respondError(w, http.StatusBadRequest, "google play verification failed: "+string(body))
+		return
+	}
+
+	var purchase googlePlayPurchaseResponse
+	if err := json.NewDecoder(resp.Body).Decode(&purchase); err != nil {
+		h.respondError(w, http.StatusInternalServerError, "failed to parse google play response")
+		return
+	}
+
+	expiryMillis, err := strconv.ParseInt(purchase.ExpiryTimeMillis, 10, 64)
+	if err != nil || expiryMillis == 0 {
+		h.respondError(w, http.StatusBadRequest, "invalid or expired subscription")
+		return
+	}
+
+	expiresAt := time.UnixMilli(expiryMillis)
+	if time.Now().After(expiresAt) {
+		h.respondError(w, http.StatusBadRequest, "subscription expired")
+		return
+	}
+
+	sub := db.Subscription{
+		PlayerID:               playerID,
+		Provider:               "googleplay",
+		ProviderSubscriptionID: purchase.OrderID,
+		Status:                 "active",
+		CurrentPeriodStart:     time.Now(),
+		CurrentPeriodEnd:       expiresAt,
+	}
+	if err := h.DB.UpsertSubscription(r.Context(), sub); err != nil {
+		h.respondError(w, http.StatusInternalServerError, "failed to save subscription")
+		return
+	}
+
+	h.respondJSON(w, http.StatusOK, subscriptionStatusResponse{IsPro: true})
 }
