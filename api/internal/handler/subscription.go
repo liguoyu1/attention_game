@@ -156,8 +156,14 @@ func (h *Handler) HandleStripeCreateCheckout(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	successURL := fmt.Sprintf("https://attentionforge.com/pro?success=true&player_id=%s", playerID)
-	cancelURL := "https://attentionforge.com/pro?canceled=true"
+	successURL := os.Getenv("STRIPE_SUCCESS_URL")
+	if successURL == "" {
+		successURL = fmt.Sprintf("https://attentionforge.com/pro?success=true&player_id=%s", playerID)
+	}
+	cancelURL := os.Getenv("STRIPE_CANCEL_URL")
+	if cancelURL == "" {
+		cancelURL = "https://attentionforge.com/pro?canceled=true"
+	}
 
 	params := &stripe.CheckoutSessionParams{
 		Mode: stripe.String(string(stripe.CheckoutSessionModeSubscription)),
