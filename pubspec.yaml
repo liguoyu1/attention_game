@@ -32,7 +32,6 @@ dependencies:
   equatable: ^2.0.7
   http: ^1.2.2
   google_mobile_ads: ^5.2.0
-  pangle_flutter: ^3.0.2
   path_provider: ^2.1.5
   url_launcher: ^6.3.2
   connectivity_plus: ^7.1.1

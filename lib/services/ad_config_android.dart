@@ -8,7 +8,6 @@ class AdConfigAndroid {
 
   // ── App ID ──
   static const String admobAppId = 'ca-app-pub-6426641989736114~2455938213';
-  static const String pangleAppId = '123456789';
 
   // ── 测试 ID ──
   static const _testBanner = 'ca-app-pub-3940256099942544/6300978111';
@@ -20,11 +19,6 @@ class AdConfigAndroid {
   static const _prodInterstitial = 'ca-app-pub-6426641989736114/2368308306';
   static const _prodRewarded = 'ca-app-pub-6426641989736114/1327110831';
   static const _prodSplash = 'ca-app-pub-6426641989736114/1761305233';
-
-  // ── Pangle（穿山甲）— 测试 ID ──
-  static const String pangleRewarded = '90000000';
-  static const String pangleInterstitial = '90000000';
-  static const String pangleBanner = '90000000';
 
   // ── 公开 Getter ──
   static String get bannerGame => useTestAds ? _testBanner : _prodBanner;
