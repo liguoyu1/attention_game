@@ -116,6 +116,10 @@ func main() {
 		// Admin reset - no auth (dev only)
 		r.Post("/admin/reset", h.HandleResetData)
 
+		// Analytics - auth optional
+		r.With(middleware.OptionalAuthMiddleware(database)).Post("/analytics/events", h.HandleAnalyticsEvents)
+		r.With(middleware.OptionalAuthMiddleware(database)).Post("/analytics/errors", h.HandleAnalyticsError)
+
 		// Subscription webhook - no auth
 		r.Post("/subscriptions/stripe/webhook", h.HandleStripeWebhook)
 	})
