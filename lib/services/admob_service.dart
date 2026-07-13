@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ad_config.dart';
@@ -21,9 +22,19 @@ class GoogleAdMobService implements AdService {
     required this.interstitialAdUnitId,
   });
 
+  static const _attChannel = MethodChannel('app.attentionforge.att');
+
   @override
   Future<bool> initialize() async {
     try {
+      // 请求 ATT 权限（iOS），等待用户响应后再初始化 AdMob
+      try {
+        final status = await _attChannel.invokeMethod<int>('requestTrackingAuthorization');
+        debugPrint('AdMob: ATT status=$status');
+      } catch (e) {
+        debugPrint('AdMob: ATT channel call failed: $e');
+      }
+
       final status = await MobileAds.instance.initialize();
       debugPrint('AdMob: initialized: ${status.adapterStatuses}');
     } catch (e, st) {

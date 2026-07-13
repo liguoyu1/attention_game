@@ -35,21 +35,7 @@ class AdConfig {
   static String get splashInterstitial =>
       _isAndroid ? AdConfigAndroid.splashInterstitial : AdConfigIos.splashInterstitial;
 
-  // ── Pangle（穿山甲）— 各平台独立预留 ──
-
   static bool get useTestAds => _isAndroid
       ? AdConfigAndroid.useTestAds
       : AdConfigIos.useTestAds;
-  static String get pangleAppId => _isAndroid
-      ? AdConfigAndroid.pangleAppId
-      : AdConfigIos.pangleAppId;
-  static String get pangleRewarded => _isAndroid
-      ? AdConfigAndroid.pangleRewarded
-      : AdConfigIos.pangleRewarded;
-  static String get pangleInterstitial => _isAndroid
-      ? AdConfigAndroid.pangleInterstitial
-      : AdConfigIos.pangleInterstitial;
-  static String get pangleBanner => _isAndroid
-      ? AdConfigAndroid.pangleBanner
-      : AdConfigIos.pangleBanner;
 }

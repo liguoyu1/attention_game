@@ -1,9 +1,12 @@
 import Flutter
 import UIKit
 import StoreKit
+import AppTrackingTransparency
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private var attObserver: NSObjectProtocol?
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -34,7 +37,29 @@ import StoreKit
         }
       }
     }
+
+    // ATT: 延迟 300ms 后请求权限 — 等待 UI 就绪但赶在 Flutter 其他权限弹窗前
+    attObserver = NotificationCenter.default.addObserver(
+      forName: UIApplication.didBecomeActiveNotification,
+      object: nil, queue: .main
+    ) { [weak self] _ in
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+        self?.requestATT()
+      }
+    }
+
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  private func requestATT() {
+    guard attObserver != nil else { return }
+    NotificationCenter.default.removeObserver(attObserver!)
+    attObserver = nil
+    guard #available(iOS 14, *) else { return }
+    print("[ATT] requesting...")
+    ATTrackingManager.requestTrackingAuthorization { status in
+      print("[ATT] status=\(status.rawValue)")
+    }
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
