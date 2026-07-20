@@ -3,7 +3,6 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
-	"sort"
 	"strconv"
 	"time"
 
@@ -19,6 +18,7 @@ var validModes = map[string]bool{
 	"dualNBack":    true,
 	"visualSearch": true,
 	"focusTrack":   true,
+	"schulteGrid":  true,
 }
 
 // SubmitScoreRequest is the request body for POST /v1/scores.
@@ -180,21 +180,14 @@ func (h *Handler) HandleGetLeaderboard(w http.ResponseWriter, r *http.Request) {
 // getDailyMode returns the daily challenge mode and level based on date string.
 // This mirrors the Flutter app's deterministic selection.
 func getDailyMode(dateStr string) (mode string, level int) {
-	// Simple hash of date string
+	// Keep the newest training mode as the daily priority challenge.
 	var hash int
 	for _, c := range dateStr {
 		hash = ((hash << 5) - hash) + int(c)
 	}
 	hash = hash & 0x7FFFFFFF // ensure positive
 
-	modeKeys := make([]string, 0, len(validModes))
-	for m := range validModes {
-		modeKeys = append(modeKeys, m)
-	}
-	// Sort for determinism
-	sort.Strings(modeKeys)
-
-	mode = modeKeys[hash%len(modeKeys)]
+	mode = "schulteGrid"
 	level = (hash % 10) + 3 // level 3-12
 	return
 }

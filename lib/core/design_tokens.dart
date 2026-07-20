@@ -62,9 +62,10 @@ class AppColorsDark {
   // Game mode colors (same as light but with dark-mode-optimized variants)
   static const modeQuickTap = AppColors.primary;
   static const modeColorClash = AppColors.secondary;
-  static const modeDualNBack = Color(0xFF34D399);   // emerald-400
+  static const modeDualNBack = Color(0xFF34D399); // emerald-400
   static const modeVisualSearch = Color(0xFFFBBF24); // amber-400
-  static const modeFocusTrack = Color(0xFFF87171);   // red-400
+  static const modeFocusTrack = Color(0xFFF87171); // red-400
+  static const modeSchulteGrid = Color(0xFF22D3EE); // cyan-400
 }
 
 // ─── Gradients ─────────────────────────────────────────────────
@@ -119,13 +120,26 @@ class DesignGradients {
     end: Alignment.bottomRight,
   );
 
+  static LinearGradient get modeSchulteGrid => LinearGradient(
+    colors: [AppColors.modeSchulteGrid, const Color(0xFF0E7490)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
   static LinearGradient gameMode(GameMode mode) {
     switch (mode) {
-      case GameMode.quickTap: return modeQuickTap;
-      case GameMode.colorClash: return modeColorClash;
-      case GameMode.dualNBack: return modeDualNBack;
-      case GameMode.visualSearch: return modeVisualSearch;
-      case GameMode.focusTrack: return modeFocusTrack;
+      case GameMode.quickTap:
+        return modeQuickTap;
+      case GameMode.colorClash:
+        return modeColorClash;
+      case GameMode.dualNBack:
+        return modeDualNBack;
+      case GameMode.visualSearch:
+        return modeVisualSearch;
+      case GameMode.focusTrack:
+        return modeFocusTrack;
+      case GameMode.schulteGrid:
+        return modeSchulteGrid;
     }
   }
 }
@@ -138,6 +152,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color modeDualNBack;
   final Color modeVisualSearch;
   final Color modeFocusTrack;
+  final Color modeSchulteGrid;
 
   const AppThemeColors({
     required this.surfaceVariant,
@@ -146,6 +161,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     required this.modeDualNBack,
     required this.modeVisualSearch,
     required this.modeFocusTrack,
+    required this.modeSchulteGrid,
   });
 
   @override
@@ -156,6 +172,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     Color? modeDualNBack,
     Color? modeVisualSearch,
     Color? modeFocusTrack,
+    Color? modeSchulteGrid,
   }) {
     return AppThemeColors(
       surfaceVariant: surfaceVariant ?? this.surfaceVariant,
@@ -164,19 +181,28 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
       modeDualNBack: modeDualNBack ?? this.modeDualNBack,
       modeVisualSearch: modeVisualSearch ?? this.modeVisualSearch,
       modeFocusTrack: modeFocusTrack ?? this.modeFocusTrack,
+      modeSchulteGrid: modeSchulteGrid ?? this.modeSchulteGrid,
     );
   }
 
   @override
-  ThemeExtension<AppThemeColors> lerp(covariant ThemeExtension<AppThemeColors>? other, double t) {
+  ThemeExtension<AppThemeColors> lerp(
+    covariant ThemeExtension<AppThemeColors>? other,
+    double t,
+  ) {
     if (other is! AppThemeColors) return this;
     return AppThemeColors(
       surfaceVariant: Color.lerp(surfaceVariant, other.surfaceVariant, t)!,
       modeQuickTap: Color.lerp(modeQuickTap, other.modeQuickTap, t)!,
       modeColorClash: Color.lerp(modeColorClash, other.modeColorClash, t)!,
       modeDualNBack: Color.lerp(modeDualNBack, other.modeDualNBack, t)!,
-      modeVisualSearch: Color.lerp(modeVisualSearch, other.modeVisualSearch, t)!,
+      modeVisualSearch: Color.lerp(
+        modeVisualSearch,
+        other.modeVisualSearch,
+        t,
+      )!,
       modeFocusTrack: Color.lerp(modeFocusTrack, other.modeFocusTrack, t)!,
+      modeSchulteGrid: Color.lerp(modeSchulteGrid, other.modeSchulteGrid, t)!,
     );
   }
 
@@ -187,6 +213,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     modeDualNBack: AppColors.modeDualNBack,
     modeVisualSearch: AppColors.modeVisualSearch,
     modeFocusTrack: AppColors.modeFocusTrack,
+    modeSchulteGrid: AppColors.modeSchulteGrid,
   );
 
   static const dark = AppThemeColors(
@@ -196,5 +223,6 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     modeDualNBack: AppColorsDark.modeDualNBack,
     modeVisualSearch: AppColorsDark.modeVisualSearch,
     modeFocusTrack: AppColorsDark.modeFocusTrack,
+    modeSchulteGrid: AppColorsDark.modeSchulteGrid,
   );
 }

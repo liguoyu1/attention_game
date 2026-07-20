@@ -6,7 +6,7 @@ import (
 )
 
 func TestValidateMode(t *testing.T) {
-	valid := []string{"quickTap", "colorClash", "dualNBack", "visualSearch", "focusTrack"}
+	valid := []string{"quickTap", "colorClash", "dualNBack", "visualSearch", "focusTrack", "schulteGrid"}
 	for _, m := range valid {
 		if !validModes[m] {
 			t.Errorf("expected %q to be valid", m)
@@ -47,7 +47,7 @@ func TestGetDailyModeDifferentDates(t *testing.T) {
 		key := mode + ":" + string(rune(level))
 		seen[key] = true
 	}
-	// At least 3 distinct combos out of 20 days (5 modes × 10 levels)
+	// At least 3 distinct level combinations out of 20 days (fixed Schulte Grid mode)
 	if len(seen) < 3 {
 		t.Errorf("only %d distinct daily mode/level combos, expected ≥3", len(seen))
 	}

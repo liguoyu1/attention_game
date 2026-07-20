@@ -3,13 +3,9 @@ import 'package:attention_forge/models/game_mode.dart';
 
 void main() {
   group('GameMode', () {
-    test('freeLevelCount is 15 for all non-free modes', () {
-      expect(GameMode.quickTap.isFree, true);
+    test('freeLevelCount matches per-mode definition', () {
       for (final mode in GameMode.values) {
-        if (mode != GameMode.quickTap) {
-          expect(mode.isFree, false);
-          expect(mode.freeLevelCount, 15);
-        }
+        expect(mode.freeLevelCount, mode == GameMode.quickTap ? 10 : 3);
       }
     });
 

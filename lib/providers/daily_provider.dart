@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
@@ -94,10 +93,8 @@ class DailyNotifier extends Notifier<DailyChallenge> {
 
   DailyChallenge _buildLocal(DateTime today, String dateId) {
     final seed = int.tryParse(dateId) ?? today.millisecondsSinceEpoch;
-    final rng = Random(seed);
-
-    final modes = GameMode.values.where((m) => m.totalLevels > 0).toList();
-    final mode = modes[rng.nextInt(modes.length)];
+    // The newest training mode is today's priority challenge.
+    const mode = GameMode.schulteGrid;
     final maxLvl = mode.totalLevels;
     final level = (seed % maxLvl) + 1;
     final box = Hive.box<DailyCompletion>('daily');
@@ -129,27 +126,34 @@ class DailyNotifier extends Notifier<DailyChallenge> {
       debugPrint('🔵 [DailyNotifier._fetchRemote] fetching...');
       final data = await _api.getDailyChallenge();
       debugPrint('🔵 [DailyNotifier._fetchRemote] response: $data');
-      final modeStr = data['mode'] as String?;
-      final mode = GameMode.values.firstWhere(
-        (m) => m.name == modeStr,
-        orElse: () => _buildLocal(today, dateId).mode,
-      );
-      final level = data['level'] as int? ?? 1;
+      // Keep the local latest-mode selection authoritative when an older
+      // server response or malformed payload is returned.
+      if (data['mode'] != GameMode.schulteGrid.name) {
+        debugPrint('🔵 [DailyNotifier._fetchRemote] ignoring non-Schulte mode');
+        return;
+      }
+      final level = data['level'];
+      if (level is! int || level < 1 || level > GameMode.schulteGrid.totalLevels) {
+        debugPrint('🔵 [DailyNotifier._fetchRemote] ignoring invalid level');
+        return;
+      }
       final completed = data['completed'] as bool? ?? false;
       final score = data['myScore'] as int?;
       final stars = data['myStars'] as int?;
+      final local = _buildLocal(today, dateId);
 
       final seed = int.tryParse(dateId) ?? today.millisecondsSinceEpoch;
 
       debugPrint('🔵 [DailyNotifier._fetchRemote] setting state: completed=$completed, score=$score, stars=$stars');
       state = DailyChallenge(
         date: today,
-        mode: mode,
+        mode: GameMode.schulteGrid,
         level: level,
         seed: seed,
-        completed: completed,
-        score: score,
-        stars: stars,
+        completed: local.completed || completed,
+        inProgress: local.inProgress,
+        score: completed ? (score ?? local.score) : local.score,
+        stars: completed ? (stars ?? local.stars) : local.stars,
       );
     } catch (e) {
       debugPrint('🔴 [DailyNotifier._fetchRemote] failed: $e');

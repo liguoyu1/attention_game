@@ -166,7 +166,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                 final profile = ref.watch(cognitiveProfileProvider);
                 final age = CognitiveAgeService.computeAge(profile);
                 final prevAge = profile.weeklyHistory.isNotEmpty
-                    ? (80 - (profile.weeklyHistory.last.overall * 0.6)).round().clamp(20, 80)
+                    ? CognitiveAgeService.computeAgeFromSnapshot(profile.weeklyHistory.last)
                     : age + 1;
                 final diff = prevAge - age;
                 String label;
@@ -218,59 +218,33 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (widget.result.isPassed && !isLastLevel &&
-                          ref.read(progressProvider.notifier).canPlayLevel(widget.mode, nextLevel))
-                        GradientButton(
-                          label: AppLocalizations.of(context)!.nextLevel,
-                          icon: Icons.arrow_forward_rounded,
-                          gradient: const LinearGradient(
-                            colors: [AppColors.primary, AppColors.primaryDark],
-                          ),
-                          onPressed: () => context.go('/game/${widget.mode.name}/$nextLevel'),
-                        ),
-                      const SizedBox(height: AppLayout.paddingMd),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () =>
-                                  context.go('/game/${widget.mode.name}/${widget.level}'),
-                              icon: const Icon(Icons.replay_rounded),
-                              label: Text(AppLocalizations.of(context)!.retry),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppColors.text,
-                                side: const BorderSide(color: AppColors.border),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: AppLayout.paddingMd,
+                      if (widget.result.isPassed && !isLastLevel)
+                        Row(
+                          children: [
+                            Expanded(
+                              child: GradientButton(
+                                label: AppLocalizations.of(context)!.nextLevel,
+                                icon: Icons.arrow_forward_rounded,
+                                gradient: const LinearGradient(
+                                  colors: [AppColors.primary, AppColors.primaryDark],
                                 ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(AppLayout.radiusMd),
-                                ),
+                                onPressed: () => context.go('/game/${widget.mode.name}/$nextLevel'),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: AppLayout.paddingMd),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () => context.go('/'),
-                              icon: const Icon(Icons.exit_to_app_rounded),
-                              label: Text(AppLocalizations.of(context)!.exit),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppColors.error,
-                                side: BorderSide(color: AppColors.error.withAlpha(80)),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: AppLayout.paddingMd,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(AppLayout.radiusMd),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                            const SizedBox(width: AppLayout.paddingMd),
+                            Expanded(child: _exitButton(context)),
+                          ],
+                        )
+                      else if (!widget.result.isPassed)
+                        Row(
+                          children: [
+                            Expanded(child: _retryButton(context)),
+                            const SizedBox(width: AppLayout.paddingMd),
+                            Expanded(child: _exitButton(context)),
+                          ],
+                        )
+                      else
+                        SizedBox(width: double.infinity, child: _exitButton(context)),
                       const SizedBox(height: AppLayout.paddingSm),
 
                       // Challenge a friend
@@ -315,6 +289,38 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             ],
           ),
         ),
+    );
+  }
+
+  Widget _retryButton(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () => context.go('/game/${widget.mode.name}/${widget.level}'),
+      icon: const Icon(Icons.replay_rounded),
+      label: Text(AppLocalizations.of(context)!.retry),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.text,
+        side: const BorderSide(color: AppColors.border),
+        padding: const EdgeInsets.symmetric(vertical: AppLayout.paddingMd),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppLayout.radiusMd),
+        ),
+      ),
+    );
+  }
+
+  Widget _exitButton(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () => context.go('/'),
+      icon: const Icon(Icons.exit_to_app_rounded),
+      label: Text(AppLocalizations.of(context)!.exit),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.error,
+        side: BorderSide(color: AppColors.error.withAlpha(80)),
+        padding: const EdgeInsets.symmetric(vertical: AppLayout.paddingMd),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppLayout.radiusMd),
+        ),
+      ),
     );
   }
 }

@@ -61,6 +61,7 @@ class _AbilityTestResultScreenState
     cp.memory = profile.memory;
     cp.attention = profile.visualAttention;
     cp.focus = profile.focus;
+    cp.concentration = profile.concentration;
     cp.readings = cp.readings + 1;
     cp.lastUpdated = DateTime.now();
     cp.save();
@@ -250,6 +251,8 @@ class _AbilityTestResultScreenState
           l.dimVisualDesc, GameMode.visualSearch.color),
       (l.sustainedFocusDim, profile.focus, '👁️', l.dimFocusDesc,
           GameMode.focusTrack.color),
+      (GameMode.schulteGrid.localizedDisplayName(l), profile.concentration, '🔢',
+          GameMode.schulteGrid.localizedDescription(l), GameMode.schulteGrid.color),
     ];
 
     return Column(
@@ -459,6 +462,8 @@ class _AbilityTestResultScreenState
         return l.tipVisual;
       case 'focus':
         return l.tipFocus;
+      case 'concentration':
+        return l.tutorialSchulteGridTip;
       default:
         return l.tipDefault;
     }

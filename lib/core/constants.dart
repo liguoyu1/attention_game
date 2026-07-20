@@ -36,6 +36,7 @@ class AppColors {
   static const modeDualNBack = Color(0xFF059669); // emerald
   static const modeVisualSearch = Color(0xFFD97706); // amber
   static const modeFocusTrack = Color(0xFFDC2626); // red
+  static const modeSchulteGrid = Color(0xFF0891B2); // cyan
 }
 
 // ─── Layout ───────────────────────────────────────────────────
@@ -116,6 +117,47 @@ class QuickTapConfig {
   static double getTargetSize(int level) => targetSize[(level - 1).clamp(0, totalLevels - 1)];
   static int getDistractorCount(int level) => distractorCount[(level - 1).clamp(0, totalLevels - 1)];
   static int getIntervalMs(int level) => intervalMs[(level - 1).clamp(0, totalLevels - 1)];
+}
+
+// ─── Schulte Grid Difficulty ────────────────────────────────
+class SchulteGridConfig {
+  SchulteGridConfig._();
+
+  static const int totalLevels = 20;
+
+  /// Grid sizes: 3×3(9) → 4×4(16) → 5×5(25) → 6×6(36) → 7×7(49)
+  static const List<int> gridSize = [
+    3, 3, 3, 4, 4, // L1-5
+    4, 5, 5, 5, 5, // L6-10
+    5, 5, 6, 6, 6, // L11-15
+    6, 7, 7, 7, 7, // L16-20
+  ];
+
+  /// Number of rounds per level
+  static const List<int> roundsPerLevel = [
+    3, 3, 3, 3, 3, // L1-5
+    3, 4, 4, 4, 4, // L6-10
+    4, 5, 5, 5, 5, // L11-15
+    5, 5, 5, 5, 5, // L16-20
+  ];
+
+  /// Cell gap fraction of cell size
+  static const double cellGapFraction = 0.08;
+
+  /// Show a wrong-tap penalty flash (ms)
+  static const int wrongPenaltyMs = 400;
+
+  /// Star thresholds (fraction of max possible score, where score = time-based)
+  static const double star1Threshold = 0.30;
+  static const double star2Threshold = 0.55;
+  static const double star3Threshold = 0.80;
+
+  static int getGridSize(int level) => gridSize[((level - 1).clamp(0, totalLevels - 1))];
+  static int getRoundsPerLevel(int level) => roundsPerLevel[((level - 1).clamp(0, totalLevels - 1))];
+  static int getCellCount(int level) {
+    final g = getGridSize(level);
+    return g * g;
+  }
 }
 
 // ─── Color Clash Difficulty ───────────────────────────────────

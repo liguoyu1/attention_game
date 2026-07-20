@@ -99,14 +99,21 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              // ── 训练模式列表（依次入场）──
-              ...GameMode.values.map((mode) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: _StaggerItem(
-                      delay: 0.65 + GameMode.values.indexOf(mode) * 0.08,
-                      child: ModeCard(mode: mode),
-                    ),
-                  )),
+              // ── 训练模式列表（舒尔特方格置顶）──
+              ...[
+                GameMode.schulteGrid,
+                ...GameMode.values.where((mode) => mode != GameMode.schulteGrid),
+              ].asMap().entries.map((entry) {
+                final index = entry.key;
+                final mode = entry.value;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _StaggerItem(
+                    delay: 0.65 + index * 0.08,
+                    child: ModeCard(mode: mode),
+                  ),
+                );
+              }),
             ],
           ),
         ),

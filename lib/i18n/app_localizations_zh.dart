@@ -846,13 +846,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get abilityTracking => '能力追踪';
 
   @override
-  String get tutorialDesc1 => '基于认知科学的脑力训练\n5种核心训练 × 20关难度\n每天10分钟，提升注意力与记忆力';
+  String get tutorialDesc1 => '基于认知科学的脑力训练\n6种核心训练 × 20关难度\n每天10分钟，提升注意力与记忆力';
 
   @override
-  String get tutorialDesc2 => 'Quick Tap — 反应力\nColor Clash — 抑制控制\nDual N-Back — 工作记忆\nVisual Search — 视觉搜索\nFocus Track — 持续注意力';
+  String get tutorialDesc2 => 'Quick Tap — 反应力\nColor Clash — 抑制控制\nDual N-Back — 工作记忆\nVisual Search — 视觉搜索\nFocus Track — 持续注意力\nSchulte Grid — 专注力';
 
   @override
-  String get tutorialDesc3 => '每次训练后更新你的认知画像\n雷达图展示5维度能力趋势\n连续登录保持训练节奏';
+  String get tutorialDesc3 => '每次训练后更新你的认知画像\n雷达图展示6维度能力趋势\n连续登录保持训练节奏';
 
   @override
   String get tutorialDesc4 => '选择一种模式，从第1关开始\n完成每日挑战获得额外奖励\n升级Pro解锁全部功能';
@@ -1148,6 +1148,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tutorialFocusTrackTip => '不要追逐每个点。保持宽广的视野，用余光检测变化。';
 
   @override
+  String get gameSchulteGrid => '舒尔特方格';
+
+  @override
+  String get gameSchulteGridDesc => '按顺序点击数字，训练专注力';
+
+  @override
+  String get trainsConcentration => '训练：视觉集中力';
+
+  @override
+  String get tutorialSchulteGridDesc => '按升序点击数字，训练视觉集中力。';
+
+  @override
+  String get tutorialSchulteGridStep1 => '屏幕上出现打乱的数字方格';
+
+  @override
+  String get tutorialSchulteGridStep2 => '从 1 开始，按顺序点击每个数字';
+
+  @override
+  String get tutorialSchulteGridStep3 => '在时间结束前完成方格';
+
+  @override
+  String get tutorialSchulteGridTip => '保持宽广视野，系统地扫描方格。';
+
+  @override
   String get gotIt => '知道了';
 
   @override
@@ -1225,10 +1249,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get abilityTest => '综合能力测试';
 
   @override
-  String get abilityTestSubtitle => '5种模式 · 评估能力分';
+  String get abilityTestSubtitle => '6种模式 · 评估能力分';
 
   @override
-  String get abilityTestSubtitleFull => '5种模式随机出题 · 评估各项能力分';
+  String get abilityTestSubtitleFull => '6种模式随机出题 · 评估各项能力分';
 
   @override
   String get startTest => '开始测试';

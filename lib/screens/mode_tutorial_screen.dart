@@ -91,9 +91,9 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
               child: ElevatedButton(
                 onPressed: _currentPage < _totalPages - 1
                     ? () => _pageController.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeInOut,
-                        )
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      )
                     : () => _onStart(mode),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: mode.color,
@@ -119,10 +119,7 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
   }
 
   List<Widget> _buildPages(AppLocalizations l, GameMode mode) {
-    return [
-      _buildIntroPage(l, mode),
-      _buildGameplayPage(l, mode),
-    ];
+    return [_buildIntroPage(l, mode), _buildGameplayPage(l, mode)];
   }
 
   /// Page 1: Mode introduction
@@ -228,7 +225,11 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.lightbulb_rounded, color: AppColors.warning, size: 22),
+                const Icon(
+                  Icons.lightbulb_rounded,
+                  color: AppColors.warning,
+                  size: 22,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -347,6 +348,8 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
         return l.tutorialVisualSearchDesc;
       case GameMode.focusTrack:
         return l.tutorialFocusTrackDesc;
+      case GameMode.schulteGrid:
+        return l.tutorialSchulteGridDesc;
     }
   }
 
@@ -362,6 +365,8 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
         return l.trainsVisualAttention;
       case GameMode.focusTrack:
         return l.trainsSustainedAttention;
+      case GameMode.schulteGrid:
+        return l.trainsConcentration;
     }
   }
 
@@ -397,6 +402,12 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
           l.tutorialFocusTrackStep2,
           l.tutorialFocusTrackStep3,
         ];
+      case GameMode.schulteGrid:
+        return [
+          l.tutorialSchulteGridStep1,
+          l.tutorialSchulteGridStep2,
+          l.tutorialSchulteGridStep3,
+        ];
     }
   }
 
@@ -412,6 +423,8 @@ class _ModeTutorialScreenState extends State<ModeTutorialScreen> {
         return l.tutorialVisualSearchTip;
       case GameMode.focusTrack:
         return l.tutorialFocusTrackTip;
+      case GameMode.schulteGrid:
+        return l.tutorialSchulteGridTip;
     }
   }
 }

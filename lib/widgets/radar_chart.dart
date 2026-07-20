@@ -3,16 +3,12 @@ import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../i18n/app_localizations.dart';
 
-/// A pentagon radar (spider) chart for the 5 cognitive dimensions.
+/// A hexagon radar (spider) chart for the 6 cognitive dimensions.
 class RadarChart extends StatelessWidget {
   final Map<String, int> scores;
   final double size;
 
-  const RadarChart({
-    super.key,
-    required this.scores,
-    this.size = 220,
-  });
+  const RadarChart({super.key, required this.scores, this.size = 220});
 
   @override
   Widget build(BuildContext context) {
@@ -23,12 +19,17 @@ class RadarChart extends StatelessWidget {
       l.reaction,
       l.inhibition,
       l.focus,
+      l.gameSchulteGrid,
     ];
     return SizedBox(
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _RadarPainter(scores: scores, labels: labels, centerLabel: l.comprehensive),
+        painter: _RadarPainter(
+          scores: scores,
+          labels: labels,
+          centerLabel: l.comprehensive,
+        ),
       ),
     );
   }
@@ -39,22 +40,27 @@ class _RadarPainter extends CustomPainter {
   final List<String> labels;
   final String centerLabel;
 
-  _RadarPainter({required this.scores, required this.labels, required this.centerLabel});
+  _RadarPainter({
+    required this.scores,
+    required this.labels,
+    required this.centerLabel,
+  });
 
-  // Order: attention, memory, reaction, inhibition, focus
+  // Order: attention, memory, reaction, inhibition, focus, concentration
   List<double> get _values => [
-        (scores['attention'] ?? 0) / 100.0,
-        (scores['memory'] ?? 0) / 100.0,
-        (scores['reaction'] ?? 0) / 100.0,
-        (scores['inhibition'] ?? 0) / 100.0,
-        (scores['focus'] ?? 0) / 100.0,
-      ];
+    (scores['attention'] ?? 0) / 100.0,
+    (scores['memory'] ?? 0) / 100.0,
+    (scores['reaction'] ?? 0) / 100.0,
+    (scores['inhibition'] ?? 0) / 100.0,
+    (scores['focus'] ?? 0) / 100.0,
+    (scores['concentration'] ?? 0) / 100.0,
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = min(size.width, size.height) / 2 - 16;
-    final sides = 5;
+    final sides = 6;
     final angleStep = 2 * pi / sides;
     final startAngle = -pi / 2; // Start from top
 
@@ -81,7 +87,7 @@ class _RadarPainter extends CustomPainter {
       ..color = AppColors.textSecondary
       ..style = PaintingStyle.fill;
 
-    // Draw background pentagons (4 levels)
+    // Draw background hexagons (4 levels)
     for (int level = 1; level <= 4; level++) {
       final r = radius * level / 4;
       final path = Path();
@@ -142,10 +148,14 @@ class _RadarPainter extends CustomPainter {
       final x = center.dx + r * cos(angle);
       final y = center.dy + r * sin(angle);
       canvas.drawCircle(Offset(x, y), 4, dotPaint);
-      canvas.drawCircle(Offset(x, y), 4, Paint()
-        ..color = Colors.white
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5);
+      canvas.drawCircle(
+        Offset(x, y),
+        4,
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
     }
 
     // Center score
@@ -167,10 +177,7 @@ class _RadarPainter extends CustomPainter {
     final subPainter = TextPainter(
       text: TextSpan(
         text: centerLabel,
-        style: const TextStyle(
-          fontSize: 12,
-          color: AppColors.textSecondary,
-        ),
+        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
       ),
       textDirection: TextDirection.ltr,
     );

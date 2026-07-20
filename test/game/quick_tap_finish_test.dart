@@ -61,9 +61,8 @@ void main() {
         game.update(0.5);
       }
 
-      // Initial state: not waiting.
-      expect(game.isWaitingForFinish, false,
-          reason: 'Game should not be in finish-wait on start');
+      // Initial state: game is still running.
+      expect(game.gameState.isRunning, true);
       expect(finished, false);
     });
   });

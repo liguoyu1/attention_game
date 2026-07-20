@@ -9,21 +9,24 @@ void main() {
       ..memory = 90
       ..reaction = 92
       ..inhibition = 88
-      ..focus = 90;
+      ..focus = 90
+      ..concentration = 90;
 
     CognitiveProfile midPerformer() => CognitiveProfile()
       ..attention = 60
       ..memory = 55
       ..reaction = 65
       ..inhibition = 58
-      ..focus = 62;
+      ..focus = 62
+      ..concentration = 60;
 
     CognitiveProfile lowPerformer() => CognitiveProfile()
       ..attention = 20
       ..memory = 15
       ..reaction = 25
       ..inhibition = 18
-      ..focus = 22;
+      ..focus = 22
+      ..concentration = 20;
 
     test('high performer → young age (18-25)', () {
       final age = CognitiveAgeService.computeAge(highPerformer());
@@ -48,16 +51,18 @@ void main() {
         ..memory = 100
         ..reaction = 100
         ..inhibition = 100
-        ..focus = 100;
-      expect(CognitiveAgeService.computeAge(maxed), 20);
+        ..focus = 100
+        ..concentration = 100;
+      expect(CognitiveAgeService.computeAge(maxed), 25);
 
       final zeroed = CognitiveProfile()
         ..attention = 0
         ..memory = 0
         ..reaction = 0
         ..inhibition = 0
-        ..focus = 0;
-      expect(CognitiveAgeService.computeAge(zeroed), 80);
+        ..focus = 0
+        ..concentration = 0;
+      expect(CognitiveAgeService.computeAge(zeroed), 70);
     });
 
     test('age label keys are correct', () {

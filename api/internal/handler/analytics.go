@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 
 	"attention-game-api/internal/middleware"
 )
@@ -10,6 +11,10 @@ import (
 type eventsRequest struct {
 	Events    []map[string]interface{} `json:"events"`
 	SessionID string                   `json:"sessionId"`
+	DeviceID  string                   `json:"deviceId"`
+	Platform  string                   `json:"platform"`
+	OSVersion string                   `json:"osVersion"`
+	Language  string                   `json:"language"`
 }
 
 type errorReportRequest struct {
@@ -26,6 +31,33 @@ func (h *Handler) HandleAnalyticsEvents(w http.ResponseWriter, r *http.Request) 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		h.respondError(w, http.StatusBadRequest, "invalid request body")
 		return
+	}
+
+	// Extract client IP.
+	ip := r.Header.Get("X-Forwarded-For")
+	if ip == "" {
+		if idx := strings.LastIndex(r.RemoteAddr, ":"); idx > 0 {
+			ip = r.RemoteAddr[:idx]
+		} else {
+			ip = r.RemoteAddr
+		}
+	}
+
+	// Inject device info + IP into each event's payload.
+	for _, event := range req.Events {
+		if req.DeviceID != "" {
+			event["device_id"] = req.DeviceID
+		}
+		if req.Platform != "" {
+			event["platform"] = req.Platform
+		}
+		if req.OSVersion != "" {
+			event["os_version"] = req.OSVersion
+		}
+		if req.Language != "" {
+			event["language"] = req.Language
+		}
+		event["ip"] = ip
 	}
 
 	if err := h.DB.InsertAnalyticsEvents(r.Context(), playerID, req.SessionID, req.Events); err != nil {

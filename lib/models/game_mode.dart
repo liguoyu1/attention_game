@@ -20,23 +20,35 @@ class GameVariant {
 
   String localizedDisplayName(AppLocalizations l10n) {
     switch (id) {
-      case 'standard': return l10n.variantStandard;
-      case 'doubleTap': return l10n.variantDoubleTap;
-      case 'timeAttack': return l10n.variantTimed;
-      case 'reverse': return l10n.variantReverse;
-      case 'noise': return l10n.variantDistraction;
-      default: return displayName;
+      case 'standard':
+        return l10n.variantStandard;
+      case 'doubleTap':
+        return l10n.variantDoubleTap;
+      case 'timeAttack':
+        return l10n.variantTimed;
+      case 'reverse':
+        return l10n.variantReverse;
+      case 'noise':
+        return l10n.variantDistraction;
+      default:
+        return displayName;
     }
   }
 
   String localizedDescription(AppLocalizations l10n, {int seconds = 30}) {
     switch (id) {
-      case 'standard': return l10n.variantStandardDesc;
-      case 'doubleTap': return l10n.variantDoubleTapDesc;
-      case 'timeAttack': return l10n.variantTimedDesc(seconds);
-      case 'reverse': return l10n.variantReverseDesc;
-      case 'noise': return l10n.variantDistractionDesc;
-      default: return description;
+      case 'standard':
+        return l10n.variantStandardDesc;
+      case 'doubleTap':
+        return l10n.variantDoubleTapDesc;
+      case 'timeAttack':
+        return l10n.variantTimedDesc(seconds);
+      case 'reverse':
+        return l10n.variantReverseDesc;
+      case 'noise':
+        return l10n.variantDistractionDesc;
+      default:
+        return description;
     }
   }
 }
@@ -137,7 +149,8 @@ enum GameMode {
   colorClash,
   dualNBack,
   visualSearch,
-  focusTrack;
+  focusTrack,
+  schulteGrid;
 
   String get displayName {
     switch (this) {
@@ -151,6 +164,8 @@ enum GameMode {
         return 'Visual Search';
       case GameMode.focusTrack:
         return 'Focus Track';
+      case GameMode.schulteGrid:
+        return 'Schulte Grid';
     }
   }
 
@@ -166,6 +181,8 @@ enum GameMode {
         return 'Visual Search';
       case GameMode.focusTrack:
         return 'Focus Track';
+      case GameMode.schulteGrid:
+        return 'Schulte Grid';
     }
   }
 
@@ -181,6 +198,8 @@ enum GameMode {
         return 'Find the odd one out\nTrain visual attention & search';
       case GameMode.focusTrack:
         return 'Detect subtle dot changes\nTrain sustained attention & vigilance';
+      case GameMode.schulteGrid:
+        return 'Tap numbers in order\nTrain visual attention & processing speed';
     }
   }
 
@@ -196,6 +215,8 @@ enum GameMode {
         return Icons.visibility_rounded;
       case GameMode.focusTrack:
         return Icons.my_location_rounded;
+      case GameMode.schulteGrid:
+        return Icons.grid_4x4;
     }
   }
 
@@ -211,6 +232,8 @@ enum GameMode {
         return AppColors.modeVisualSearch;
       case GameMode.focusTrack:
         return AppColors.modeFocusTrack;
+      case GameMode.schulteGrid:
+        return AppColors.modeSchulteGrid;
     }
   }
 
@@ -226,6 +249,8 @@ enum GameMode {
         return 2;
       case GameMode.focusTrack:
         return 2;
+      case GameMode.schulteGrid:
+        return 2;
     }
   }
 
@@ -240,6 +265,8 @@ enum GameMode {
       case GameMode.visualSearch:
         return 20;
       case GameMode.focusTrack:
+        return 20;
+      case GameMode.schulteGrid:
         return 20;
     }
   }
@@ -260,26 +287,42 @@ enum GameMode {
         return 3;
       case GameMode.focusTrack:
         return 3;
+      case GameMode.schulteGrid:
+        return 3;
     }
   }
 
   String localizedDisplayName(AppLocalizations l10n) {
     switch (this) {
-      case GameMode.quickTap: return l10n.gameQuickTap;
-      case GameMode.colorClash: return l10n.gameColorClash;
-      case GameMode.dualNBack: return l10n.gameDualNBack;
-      case GameMode.visualSearch: return l10n.gameVisualSearch;
-      case GameMode.focusTrack: return l10n.gameFocusTrack;
+      case GameMode.quickTap:
+        return l10n.gameQuickTap;
+      case GameMode.colorClash:
+        return l10n.gameColorClash;
+      case GameMode.dualNBack:
+        return l10n.gameDualNBack;
+      case GameMode.visualSearch:
+        return l10n.gameVisualSearch;
+      case GameMode.focusTrack:
+        return l10n.gameFocusTrack;
+      case GameMode.schulteGrid:
+        return l10n.gameSchulteGrid;
     }
   }
 
   String localizedDescription(AppLocalizations l10n) {
     switch (this) {
-      case GameMode.quickTap: return l10n.gameQuickTapDesc;
-      case GameMode.colorClash: return l10n.gameColorClashDesc;
-      case GameMode.dualNBack: return l10n.gameDualNBackDesc;
-      case GameMode.visualSearch: return l10n.gameVisualSearchDesc;
-      case GameMode.focusTrack: return l10n.gameFocusTrackDesc;
+      case GameMode.quickTap:
+        return l10n.gameQuickTapDesc;
+      case GameMode.colorClash:
+        return l10n.gameColorClashDesc;
+      case GameMode.dualNBack:
+        return l10n.gameDualNBackDesc;
+      case GameMode.visualSearch:
+        return l10n.gameVisualSearchDesc;
+      case GameMode.focusTrack:
+        return l10n.gameFocusTrackDesc;
+      case GameMode.schulteGrid:
+        return l10n.gameSchulteGridDesc;
     }
   }
 }

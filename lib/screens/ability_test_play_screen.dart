@@ -10,12 +10,12 @@ import '../game/dual_n_back/dual_n_back_game.dart';
 import '../game/focus_track/focus_track_game.dart';
 import '../game/game_strings.dart';
 import '../game/quick_tap/quick_tap_game.dart';
+import '../game/schulte_grid/schulte_grid_game.dart';
 import '../game/visual_search/visual_search_game.dart';
 import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
 import '../models/game_result.dart';
 import '../providers/ability_test_provider.dart';
-
 
 enum _TestStage { intro, playing, roundResult, finalResult }
 
@@ -27,8 +27,8 @@ class AbilityTestPlayScreen extends ConsumerStatefulWidget {
       _AbilityTestPlayScreenState();
 }
 
-class _AbilityTestPlayScreenState
-    extends ConsumerState<AbilityTestPlayScreen> with TickerProviderStateMixin {
+class _AbilityTestPlayScreenState extends ConsumerState<AbilityTestPlayScreen>
+    with TickerProviderStateMixin {
   _TestStage _stage = _TestStage.intro;
 
   // Game engine
@@ -57,8 +57,7 @@ class _AbilityTestPlayScreenState
   }
 
   void _startTest() {
-    final result =
-        ref.read(abilityTestProvider.notifier).startSession();
+    final result = ref.read(abilityTestProvider.notifier).startSession();
 
     switch (result) {
       case StartSessionResult.ok:
@@ -66,9 +65,9 @@ class _AbilityTestPlayScreenState
       case StartSessionResult.dailyLimitReached:
         if (mounted) {
           final l10n = AppLocalizations.of(context)!;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.dailyTestLimitReached)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.dailyTestLimitReached)));
         }
       case StartSessionResult.alreadyInProgress:
         // Resume existing session
@@ -144,6 +143,8 @@ class _AbilityTestPlayScreenState
         return VisualSearchGame(mode: mode, level: level);
       case GameMode.focusTrack:
         return FocusTrackGame(mode: mode, level: level);
+      case GameMode.schulteGrid:
+        return SchulteGridGame(mode: mode, level: level);
     }
   }
 
@@ -174,7 +175,9 @@ class _AbilityTestPlayScreenState
     _lastResult = result;
 
     final mode = _currentMode!;
-    ref.read(abilityTestProvider.notifier).recordModeResult(
+    ref
+        .read(abilityTestProvider.notifier)
+        .recordModeResult(
           mode: mode,
           level: _currentLevel,
           score: result.score,
@@ -237,6 +240,9 @@ class _AbilityTestPlayScreenState
       case GameMode.focusTrack:
         (game as FocusTrackGame).handleTap();
         break;
+      case GameMode.schulteGrid:
+        (game as SchulteGridGame).handleTap(details.localPosition);
+        break;
     }
   }
 
@@ -294,24 +300,28 @@ class _AbilityTestPlayScreenState
           const SizedBox(height: 40),
           const Text('🧪', style: TextStyle(fontSize: 64)),
           const SizedBox(height: 20),
-          Text(l.abilityTestWelcome,
-              style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.text)),
+          Text(
+            l.abilityTestWelcome,
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(height: 12),
-          Text(l.abilityTestWelcomeSub,
-              style:
-                  const TextStyle(fontSize: 16, color: AppColors.textSecondary)),
+          Text(
+            l.abilityTestWelcomeSub,
+            style: const TextStyle(
+              fontSize: 16,
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: 32),
-          _infoCard('🎯', l.infoCardRandom,
-              l.infoCardRandomDesc),
+          _infoCard('🎯', l.infoCardRandom, l.infoCardRandomDesc),
           const SizedBox(height: 12),
-          _infoCard('📊', l.infoCardAssessment,
-              l.infoCardAssessmentDesc),
+          _infoCard('📊', l.infoCardAssessment, l.infoCardAssessmentDesc),
           const SizedBox(height: 12),
-          _infoCard('📈', l.infoCardReport,
-              l.infoCardReportDesc),
+          _infoCard('📈', l.infoCardReport, l.infoCardReportDesc),
           const SizedBox(height: 12),
           if (modeOrder.isNotEmpty)
             Container(
@@ -325,11 +335,14 @@ class _AbilityTestPlayScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.testOrder,
-                      style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textSecondary)),
+                  Text(
+                    l.testOrder,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   ...List.generate(modeOrder.length, (i) {
                     final m = modeOrder[i];
@@ -345,21 +358,27 @@ class _AbilityTestPlayScreenState
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Center(
-                              child: Text('${i + 1}',
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      color: m.color)),
+                              child: Text(
+                                '${i + 1}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: m.color,
+                                ),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 10),
                           Icon(m.icon, size: 18, color: m.color),
                           const SizedBox(width: 8),
-                          Text(m.localizedDisplayName(l),
-                              style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.text)),
+                          Text(
+                            m.localizedDisplayName(l),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.text,
+                            ),
+                          ),
                         ],
                       ),
                     );
@@ -376,11 +395,16 @@ class _AbilityTestPlayScreenState
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.secondary,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14)),
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              child: Text(l.startTest,
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w700)),
+              child: Text(
+                l.startTest,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 24),
@@ -406,15 +430,22 @@ class _AbilityTestPlayScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.text)),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(desc,
-                    style: const TextStyle(
-                        fontSize: 13, color: AppColors.textSecondary)),
+                Text(
+                  desc,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -432,19 +463,28 @@ class _AbilityTestPlayScreenState
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(_currentMode!.icon,
-                    size: 64, color: _currentMode!.color.withAlpha(40)),
+                Icon(
+                  _currentMode!.icon,
+                  size: 64,
+                  color: _currentMode!.color.withAlpha(40),
+                ),
                 const SizedBox(height: 16),
-                Text(_currentMode!.localizedDisplayName(l),
-                    style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        color: _currentMode!.color)),
+                Text(
+                  _currentMode!.localizedDisplayName(l),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: _currentMode!.color,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(l.roundNOf5(_roundNumber),
-                    style: const TextStyle(
-                        fontSize: 14,
-                        color: AppColors.textSecondary)),
+                Text(
+                  l.roundNOf5(_roundNumber),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -466,19 +506,18 @@ class _AbilityTestPlayScreenState
                 ),
               ),
               const SizedBox(height: 8),
-              Text(l.ready,
-                  style: const TextStyle(
-                      fontSize: 16, color: AppColors.textSecondary)),
+              Text(
+                l.ready,
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ],
           ),
         ),
         // Progress bar
-        Positioned(
-          top: 12,
-          left: 12,
-          right: 12,
-          child: _buildProgressBar(),
-        ),
+        Positioned(top: 12, left: 12, right: 12, child: _buildProgressBar()),
         // Quit button
         Positioned(
           top: 12,
@@ -492,8 +531,11 @@ class _AbilityTestPlayScreenState
                   color: AppColors.surface.withAlpha(200),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.close,
-                    size: 18, color: AppColors.textSecondary),
+                child: const Icon(
+                  Icons.close,
+                  size: 18,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ),
@@ -519,12 +561,7 @@ class _AbilityTestPlayScreenState
           ),
         ),
         // Top HUD
-        Positioned(
-          top: 12,
-          left: 12,
-          right: 12,
-          child: _buildPlayingHud(),
-        ),
+        Positioned(top: 12, left: 12, right: 12, child: _buildPlayingHud()),
       ],
     );
   }
@@ -537,8 +574,7 @@ class _AbilityTestPlayScreenState
         const Spacer(),
         if (_currentMode != null)
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               color: AppColors.surface.withAlpha(220),
               borderRadius: BorderRadius.circular(10),
@@ -546,15 +582,15 @@ class _AbilityTestPlayScreenState
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(_currentMode!.icon,
-                    size: 16, color: _currentMode!.color),
+                Icon(_currentMode!.icon, size: 16, color: _currentMode!.color),
                 const SizedBox(width: 6),
                 Text(
                   _currentMode!.localizedDisplayName(l),
                   style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: _currentMode!.color),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: _currentMode!.color,
+                  ),
                 ),
               ],
             ),
@@ -573,30 +609,36 @@ class _AbilityTestPlayScreenState
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withAlpha(15),
-              blurRadius: 6,
-              offset: const Offset(0, 2)),
+            color: Colors.black.withAlpha(15),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('$_roundNumber/5',
-              style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text)),
+          Text(
+            AppLocalizations.of(context)!.roundNOf5(_roundNumber),
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(width: 8),
           SizedBox(
             width: 60,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(2),
               child: LinearProgressIndicator(
-                value: (idx).clamp(0, 5) / 5,
+                value: (idx).clamp(0, GameMode.values.length - 1) /
+                    (GameMode.values.length - 1),
                 minHeight: 4,
                 backgroundColor: AppColors.border,
                 valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppColors.secondary),
+                  AppColors.secondary,
+                ),
               ),
             ),
           ),
@@ -613,11 +655,14 @@ class _AbilityTestPlayScreenState
         children: [
           const Text('✅', style: TextStyle(fontSize: 48)),
           const SizedBox(height: 16),
-          Text(l.roundComplete(_roundNumber),
-              style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text)),
+          Text(
+            l.roundComplete(_roundNumber),
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(height: 8),
           if (result != null)
             Container(
@@ -632,32 +677,41 @@ class _AbilityTestPlayScreenState
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: List.generate(
-                        3,
-                        (i) => Icon(
-                              i < result.stars
-                                  ? Icons.star
-                                  : Icons.star_border,
-                              color: AppColors.warning,
-                              size: 28,
-                            )),
+                      3,
+                      (i) => Icon(
+                        i < result.stars ? Icons.star : Icons.star_border,
+                        color: AppColors.warning,
+                        size: 28,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  Text(l.scoreLabel(result.score),
-                      style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.text)),
-                  Text(l.accuracyLabel((result.accuracy * 100).toInt()),
-                      style: const TextStyle(
-                          fontSize: 14,
-                          color: AppColors.textSecondary)),
+                  Text(
+                    l.scoreLabel(result.score),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.text,
+                    ),
+                  ),
+                  Text(
+                    l.accuracyLabel((result.accuracy * 100).toInt()),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                 ],
               ),
             ),
           const SizedBox(height: 24),
-          Text(l.preparingNextRound,
-              style: const TextStyle(
-                  fontSize: 14, color: AppColors.textSecondary)),
+          Text(
+            l.preparingNextRound,
+            style: const TextStyle(
+              fontSize: 14,
+              color: AppColors.textSecondary,
+            ),
+          ),
         ],
       ),
     );
@@ -670,15 +724,22 @@ class _AbilityTestPlayScreenState
         children: [
           const Text('🎉', style: TextStyle(fontSize: 56)),
           const SizedBox(height: 16),
-          Text(l.testComplete,
-              style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.text)),
+          Text(
+            l.testComplete,
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text(l.generatingReport,
-              style: const TextStyle(
-                  fontSize: 16, color: AppColors.textSecondary)),
+          Text(
+            l.generatingReport,
+            style: const TextStyle(
+              fontSize: 16,
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: 32),
           SizedBox(
             width: 220,
@@ -688,11 +749,16 @@ class _AbilityTestPlayScreenState
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.secondary,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14)),
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              child: Text(l.viewReport,
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w700)),
+              child: Text(
+                l.viewReport,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
         ],
@@ -708,15 +774,15 @@ class _AbilityTestPlayScreenState
         content: Text(l.confirmQuitMsg),
         actions: [
           TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(l.continueTest)),
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(l.continueTest),
+          ),
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();
               _handleQuit();
             },
-            style:
-                TextButton.styleFrom(foregroundColor: AppColors.error),
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
             child: Text(l.exit),
           ),
         ],

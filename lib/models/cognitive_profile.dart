@@ -8,17 +8,21 @@ class ProfileSnapshot extends HiveObject {
   final int reaction;
   final int inhibition;
   final int focus;
+  final int concentration;
 
-  ProfileSnapshot({    required this.date,
+  ProfileSnapshot({
+    required this.date,
     required this.attention,
     required this.memory,
     required this.reaction,
     required this.inhibition,
     required this.focus,
+    this.concentration = 0,
   });
 
   double get overall =>
-      (attention + memory + reaction + inhibition + focus) / 5.0;
+      (attention + memory + reaction + inhibition + focus + concentration) /
+      6.0;
 }
 
 class ProfileSnapshotAdapter extends TypeAdapter<ProfileSnapshot> {
@@ -35,6 +39,7 @@ class ProfileSnapshotAdapter extends TypeAdapter<ProfileSnapshot> {
       reaction: map[3] as int,
       inhibition: map[4] as int,
       focus: map[5] as int,
+      concentration: map[6] as int? ?? 0,
     );
   }
 
@@ -47,6 +52,7 @@ class ProfileSnapshotAdapter extends TypeAdapter<ProfileSnapshot> {
       3: obj.reaction,
       4: obj.inhibition,
       5: obj.focus,
+      6: obj.concentration,
     });
   }
 }
@@ -58,6 +64,7 @@ class CognitiveProfile extends HiveObject {
   int reaction;
   int inhibition;
   int focus;
+  int concentration;
   DateTime lastUpdated;
 
   /// Weekly snapshots for trend chart (keeps max 12 weeks)
@@ -74,11 +81,14 @@ class CognitiveProfile extends HiveObject {
     this.reaction = 0,
     this.inhibition = 0,
     this.focus = 0,
+    this.concentration = 0,
     this.readings = 0,
-  })  : lastUpdated = DateTime.now(),
-        weeklyHistory = [];
+  }) : lastUpdated = DateTime.now(),
+       weeklyHistory = [];
 
-  double get overall => (attention + memory + reaction + inhibition + focus) / 5.0;
+  double get overall =>
+      (attention + memory + reaction + inhibition + focus + concentration) /
+      6.0;
 
   /// Key of the highest-scoring dimension; "" when nothing is scored.
   /// Used to render the primary dimension card on the profile screen
@@ -90,6 +100,7 @@ class CognitiveProfile extends HiveObject {
       'reaction': reaction,
       'inhibition': inhibition,
       'focus': focus,
+      'concentration': concentration,
     };
     final entries = map.entries.where((e) => e.value > 0).toList();
     if (entries.isEmpty) return '';
@@ -111,6 +122,7 @@ class CognitiveProfileAdapter extends TypeAdapter<CognitiveProfile> {
     prof.reaction = map[3] as int? ?? 0;
     prof.inhibition = map[4] as int? ?? 0;
     prof.focus = map[5] as int? ?? 0;
+    prof.concentration = map[9] as int? ?? 0;
     prof.lastUpdated = map[6] != null
         ? DateTime.fromMillisecondsSinceEpoch(map[6] as int)
         : DateTime.now();
@@ -130,6 +142,7 @@ class CognitiveProfileAdapter extends TypeAdapter<CognitiveProfile> {
       6: obj.lastUpdated.millisecondsSinceEpoch,
       7: obj.weeklyHistory,
       8: obj.readings,
+      9: obj.concentration,
     });
   }
 }
@@ -143,18 +156,14 @@ class DimensionWeights {
     'focusTrack': 0.3,
   };
 
-  static const memoryWeights = <String, double>{
-    'dualNBack': 1.0,
-  };
+  static const memoryWeights = <String, double>{'dualNBack': 1.0};
 
   static const reactionWeights = <String, double>{
     'quickTap': 0.5,
     'colorClash': 0.5,
   };
 
-  static const inhibitionWeights = <String, double>{
-    'colorClash': 1.0,
-  };
+  static const inhibitionWeights = <String, double>{'colorClash': 1.0};
 
   static const focusWeights = <String, double>{
     'focusTrack': 0.6,
@@ -169,6 +178,7 @@ class DimensionWeights {
       'dualNBack': 'memory',
       'visualSearch': 'focus',
       'focusTrack': 'focus',
+      'schulteGrid': 'concentration',
     };
     return map[modeKey] ?? 'attention';
   }

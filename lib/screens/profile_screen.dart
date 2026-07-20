@@ -21,15 +21,47 @@ class ProfileScreen extends ConsumerWidget {
       'reaction': profile.reaction,
       'inhibition': profile.inhibition,
       'focus': profile.focus,
+      'concentration': profile.concentration,
     };
 
     // Build dimension list with trend indicators
     final dims = [
-      _DimData(AppLocalizations.of(context)!.attention, profile.attention, 'quickTap, visualSearch', Icons.visibility_outlined),
-      _DimData(AppLocalizations.of(context)!.memory, profile.memory, 'dualNBack', Icons.memory_outlined),
-      _DimData(AppLocalizations.of(context)!.reaction, profile.reaction, 'quickTap, colorClash', Icons.flash_on_outlined),
-      _DimData(AppLocalizations.of(context)!.inhibition, profile.inhibition, 'colorClash', Icons.block_outlined),
-      _DimData(AppLocalizations.of(context)!.focus, profile.focus, 'focusTrack, visualSearch', Icons.my_location_outlined),
+      _DimData(
+        AppLocalizations.of(context)!.attention,
+        profile.attention,
+        'quickTap, visualSearch',
+        Icons.visibility_outlined,
+      ),
+      _DimData(
+        AppLocalizations.of(context)!.memory,
+        profile.memory,
+        'dualNBack',
+        Icons.memory_outlined,
+      ),
+      _DimData(
+        AppLocalizations.of(context)!.reaction,
+        profile.reaction,
+        'quickTap, colorClash',
+        Icons.flash_on_outlined,
+      ),
+      _DimData(
+        AppLocalizations.of(context)!.inhibition,
+        profile.inhibition,
+        'colorClash',
+        Icons.block_outlined,
+      ),
+      _DimData(
+        AppLocalizations.of(context)!.focus,
+        profile.focus,
+        'focusTrack, visualSearch',
+        Icons.my_location_outlined,
+      ),
+      _DimData(
+        l10n.gameSchulteGrid,
+        profile.concentration,
+        'schulteGrid',
+        Icons.center_focus_strong_outlined,
+      ),
     ];
 
     // Recent weekly trend (last 4 snapshots)
@@ -67,12 +99,9 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
             Text(
-                '${AppLocalizations.of(context)!.recentUpdate} ${_formatDate(profile.lastUpdated)}',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.disabled,
-                ),
-              ),
+              '${AppLocalizations.of(context)!.recentUpdate} ${_formatDate(profile.lastUpdated)}',
+              style: const TextStyle(fontSize: 11, color: AppColors.disabled),
+            ),
             const SizedBox(height: 16),
 
             // ─── 大脑年龄卡片 ───
@@ -81,10 +110,12 @@ class ProfileScreen extends ConsumerWidget {
             const SizedBox(height: 24),
 
             // Dimension breakdown — 全部免费展示
-            ...dims.map((d) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _DimensionCard(dim: d),
-            )),
+            ...dims.map(
+              (d) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _DimensionCard(dim: d),
+              ),
+            ),
 
             const SizedBox(height: 24),
 
@@ -129,43 +160,59 @@ class ProfileScreen extends ConsumerWidget {
         ),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Row(children: [
-        const Text('🧠', style: TextStyle(fontSize: 32)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.brainAge,
+      child: Row(
+        children: [
+          const Text('🧠', style: TextStyle(fontSize: 32)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.brainAge,
                   style: TextStyle(
-                      color: Colors.white.withAlpha(200), fontSize: 12)),
-              const SizedBox(height: 2),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text('${CognitiveAgeService.computeAge(profile)}',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w800,
-                          height: 1)),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4, left: 4),
-                    child: Text(l10n.brainAgeUnit,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500)),
+                    color: Colors.white.withAlpha(200),
+                    fontSize: 12,
                   ),
-                ],
-              ),
-              Text(_ageLabel(CognitiveAgeService.computeAge(profile), l10n),
+                ),
+                const SizedBox(height: 2),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '${CognitiveAgeService.computeAge(profile)}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 32,
+                        fontWeight: FontWeight.w800,
+                        height: 1,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4, left: 4),
+                      child: Text(
+                        l10n.brainAgeUnit,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  _ageLabel(CognitiveAgeService.computeAge(profile), l10n),
                   style: TextStyle(
-                      color: Colors.white.withAlpha(180), fontSize: 12)),
-            ],
+                    color: Colors.white.withAlpha(180),
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -197,8 +244,8 @@ class _DimensionCard extends StatelessWidget {
     final color = pct >= 0.7
         ? AppColors.success
         : pct >= 0.4
-            ? AppColors.warning
-            : AppColors.error;
+        ? AppColors.warning
+        : AppColors.error;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -296,7 +343,9 @@ class _TrendChart extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: overall / 100.0,
                         backgroundColor: Colors.grey.withAlpha(15),
-                        valueColor: const AlwaysStoppedAnimation(Color(0xFF6C63FF)),
+                        valueColor: const AlwaysStoppedAnimation(
+                          Color(0xFF6C63FF),
+                        ),
                         minHeight: 8,
                       ),
                     ),

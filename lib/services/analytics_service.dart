@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import '../core/device_info.dart';
 import '../core/storage_service.dart';
 import 'api_client.dart';
 
@@ -45,12 +46,18 @@ class AnalyticsService {
   String _sessionId = '';
   ApiClient? _api;
   bool _initialized = false;
+  String _deviceId = '';
+  String _devicePlatform = '';
+  String _deviceOsVersion = '';
+  String _deviceLanguage = '';
 
   /// Must be called once at app startup after [ApiClient] is ready.
   void init(ApiClient api) {
     if (_initialized) return;
     _api = api;
     _sessionId = _generateSessionId();
+    _loadDeviceId();
+    _collectDeviceInfo();
     _loadBuffer();
     _flushTimer = Timer.periodic(const Duration(seconds: 30), (_) => flush());
     _initialized = true;
@@ -87,6 +94,10 @@ class AnalyticsService {
       await _api!.sendAnalyticsEvents(
         events: eventsJson,
         sessionId: _sessionId,
+        deviceId: _deviceId,
+        platform: _devicePlatform,
+        osVersion: _deviceOsVersion,
+        language: _deviceLanguage,
       );
     } catch (e) {
       // Put events back on failure — they will be retried on next flush.
@@ -94,6 +105,40 @@ class AnalyticsService {
       _persistBuffer();
       debugPrint('AnalyticsService: flush failed ($e), ${batch.length} events requeued');
     }
+  }
+
+  /// Load or generate a persistent device ID.
+  void _loadDeviceId() {
+    final svc = StorageService.instanceOrNull;
+    if (svc == null) {
+      _deviceId = _generateDeviceId();
+      return;
+    }
+    final stored = svc.getSetting('analytics_device_id');
+    if (stored != null && stored.isNotEmpty) {
+      _deviceId = stored;
+    } else {
+      _deviceId = _generateDeviceId();
+      svc.saveSetting('analytics_device_id', _deviceId);
+    }
+  }
+
+  static String _generateDeviceId() {
+    final ts = DateTime.now().millisecondsSinceEpoch;
+    final r = Random().nextInt(99999999);
+    return '${ts}_${r}_${_randomHex()}';
+  }
+
+  static String _randomHex() {
+    final bytes = List<int>.generate(8, (_) => Random().nextInt(256));
+    return bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+  }
+
+  void _collectDeviceInfo() {
+    _devicePlatform = DeviceInfo.platform;
+    _deviceOsVersion = DeviceInfo.osVersion;
+    _deviceLanguage = DeviceInfo.language;
+    debugPrint('AnalyticsService: deviceInfo platform=$_devicePlatform os=$_deviceOsVersion lang=$_deviceLanguage');
   }
 
   /// Dispose the flush timer.  Call on app shutdown if possible.

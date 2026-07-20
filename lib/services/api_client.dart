@@ -360,10 +360,18 @@ class ApiClient {
   Future<Map<String, dynamic>> sendAnalyticsEvents({
     required List<Map<String, dynamic>> events,
     required String sessionId,
+    String? deviceId,
+    String? platform,
+    String? osVersion,
+    String? language,
   }) async {
     return _post('/v1/analytics/events', {
       'events': events,
       'sessionId': sessionId,
+      'deviceId': deviceId,
+      'platform': platform,
+      'osVersion': osVersion,
+      'language': language,
     });
   }
 

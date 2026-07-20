@@ -2274,6 +2274,15 @@ abstract class AppLocalizations {
   /// **'Don\'t chase every dot. Keep a wide gaze and let your peripheral vision detect changes.'**
   String get tutorialFocusTrackTip;
 
+  String get gameSchulteGrid;
+  String get gameSchulteGridDesc;
+  String get trainsConcentration;
+  String get tutorialSchulteGridDesc;
+  String get tutorialSchulteGridStep1;
+  String get tutorialSchulteGridStep2;
+  String get tutorialSchulteGridStep3;
+  String get tutorialSchulteGridTip;
+
   /// 知道了
   ///
   /// In en, this message translates to:

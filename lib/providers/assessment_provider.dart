@@ -60,8 +60,8 @@ class AssessmentModeRun {
 class AssessmentSession {
   /// "YYYYMMDD" — one free + one bonus per day
   final String dateKey;
-  final List<String> modeOrder;     // order to play the 5 modes
-  final int currentModeIndex;        // 0..4, -1 if not started
+  final List<String> modeOrder;     // order to play all modes
+  final int currentModeIndex;        // 0..5, -1 if not started
   final Map<String, AssessmentModeRun> modeProgress; // by mode name
   final bool completed;
   final bool isBonus;
@@ -201,7 +201,6 @@ class AssessmentReport {
 }
 
 class AssessmentNotifier extends Notifier<AssessmentDailyState> {
-  static const int _totalModes = 5;        // 5 modes per session
   static const int _maxAttempts = 7;       // bisection: 2^7 = 128 partitions
   static const int _abstractMin = 1;       // abstract difficulty floor
   static const int _abstractMax = 100;     // abstract difficulty ceiling
@@ -246,7 +245,7 @@ class AssessmentNotifier extends Notifier<AssessmentDailyState> {
     return null;
   }
 
-  /// Start a new free session. Picks a random order of 5 modes
+  /// Start a new free session. Picks a random order of all modes
   /// and seeds per-mode progress at level 1. Returns false if
   /// the free session is already in progress or completed today.
   bool startFreeSession() {
@@ -380,7 +379,7 @@ class AssessmentNotifier extends Notifier<AssessmentDailyState> {
       nextIndex = session.currentModeIndex + 1;
     }
 
-    final sessionCompleted = nextIndex >= _totalModes;
+    final sessionCompleted = nextIndex >= session.modeOrder.length;
     final updatedSession = session.copyWith(
       currentModeIndex: sessionCompleted ? session.currentModeIndex : nextIndex,
       modeProgress: newProgress,
@@ -411,7 +410,7 @@ class AssessmentNotifier extends Notifier<AssessmentDailyState> {
     newProgress[run.modeName] = run.copyWith(finished: true);
 
     final nextIndex = session.currentModeIndex + 1;
-    final sessionCompleted = nextIndex >= _totalModes;
+    final sessionCompleted = nextIndex >= session.modeOrder.length;
     final updatedSession = session.copyWith(
       currentModeIndex: sessionCompleted ? session.currentModeIndex : nextIndex,
       modeProgress: newProgress,

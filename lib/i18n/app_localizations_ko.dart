@@ -846,13 +846,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get abilityTracking => '능력 추적';
 
   @override
-  String get tutorialDesc1 => '인지과학 기반 두뇌 훈련\n5가지 핵심 게임 × 20레벨\n매일 10분, 집중력과 기억력 향상';
+  String get tutorialDesc1 => '인지과학 기반 두뇌 훈련\n6가지 핵심 게임 × 20레벨\n매일 10분, 집중력과 기억력 향상';
 
   @override
-  String get tutorialDesc2 => 'Quick Tap — 반응력\nColor Clash — 억제 통제\nDual N-Back — 작업 기억\nVisual Search — 시각 탐색\nFocus Track — 지속적 주의력';
+  String get tutorialDesc2 => 'Quick Tap — 반응력\nColor Clash — 억제 통제\nDual N-Back — 작업 기억\nVisual Search — 시각 탐색\nFocus Track — 지속적 주의력\nSchulte Grid — 시각적 집중력';
 
   @override
-  String get tutorialDesc3 => '각 세션 후 인지 프로필 업데이트\n레이더 차트로 5차원 능력 추세\n연속 로그인으로 훈련 리듬 유지';
+  String get tutorialDesc3 => '각 세션 후 인지 프로필 업데이트\n레이더 차트로 6차원 능력 추세\n연속 로그인으로 훈련 리듬 유지';
 
   @override
   String get tutorialDesc4 => '모드를 선택하고 1레벨부터 시작\n일일 도전 완료로 추가 보상\nPro 업그레이드로 모든 기능 해제';
@@ -1148,6 +1148,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialFocusTrackTip => '각 점을 쫓지 마세요. 넓은 시야를 유지하고 주변시로 변화를 감지하세요.';
 
   @override
+  String get gameSchulteGrid => '슐테 그리드';
+
+  @override
+  String get gameSchulteGridDesc => '숫자를 순서대로 탭하여 집중력을 훈련합니다';
+
+  @override
+  String get trainsConcentration => '훈련: 시각적 집중력';
+
+  @override
+  String get tutorialSchulteGridDesc => '숫자를 순서대로 탭하여 시각적 집중력을 훈련합니다.';
+
+  @override
+  String get tutorialSchulteGridStep1 => '숫자가 섞인 그리드가 나타납니다';
+
+  @override
+  String get tutorialSchulteGridStep2 => '1부터 시작해 숫자를 순서대로 탭합니다';
+
+  @override
+  String get tutorialSchulteGridStep3 => '시간이 끝나기 전에 그리드를 완성합니다';
+
+  @override
+  String get tutorialSchulteGridTip => '시야를 넓게 유지하고 그리드를 체계적으로 살펴보세요.';
+
+  @override
   String get gotIt => '알겠습니다';
 
   @override
@@ -1225,10 +1249,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get abilityTest => '종합 능력 테스트';
 
   @override
-  String get abilityTestSubtitle => '5가지 모드 · 능력 평가';
+  String get abilityTestSubtitle => '6가지 모드 · 능력 평가';
 
   @override
-  String get abilityTestSubtitleFull => '5가지 모드 무작위 출제 · 각 능력 평가';
+  String get abilityTestSubtitleFull => '6가지 모드 무작위 출제 · 각 능력 평가';
 
   @override
   String get startTest => '테스트 시작';
@@ -1300,13 +1324,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get abilityTestWelcome => '종합 능력 테스트';
 
   @override
-  String get abilityTestWelcomeSub => '5가지 모드 무작위 출제 · 당신의 능력을 테스트';
+  String get abilityTestWelcomeSub => '6가지 모드 무작위 출제 · 당신의 능력을 테스트';
 
   @override
   String get infoCardRandom => '무작위 순서';
 
   @override
-  String get infoCardRandomDesc => '5가지 모드가 한 세션에서 무작위로 출제되어 인지 능력을 종합적으로 평가합니다';
+  String get infoCardRandomDesc => '6가지 모드가 한 세션에서 무작위로 출제되어 인지 능력을 종합적으로 평가합니다';
 
   @override
   String get infoCardAssessment => '능력 평가';

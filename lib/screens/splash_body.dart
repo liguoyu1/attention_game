@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -41,98 +42,94 @@ class _SplashBodyState extends ConsumerState<SplashBody> {
   }
 
   Future<void> _initApp() async {
-    final startMs = DateTime.now().millisecondsSinceEpoch;
-
     await _initHive();
-    await _initServices(startMs);
+    await _initCritical();
 
     if (!mounted) return;
-    final elapsed = DateTime.now().millisecondsSinceEpoch - startMs;
-
-    if (elapsed <= 500) {
-      AppLifecycle.notifyReady();
-    } else {
-      // 慢于 0.5s → 弹插屏广告
-      await _loadAndShowAd();
-    }
+    AppLifecycle.notifyReady();
+    unawaited(_initDeferred());
   }
 
   Future<void> _initHive() async {
     try {
-      Hive.init(Directory.systemTemp.path);
+      if (kIsWeb) {
+        Hive.init('hive');
+      } else {
+        Hive.init(Directory.systemTemp.path);
+      }
     } catch (e) {
       debugPrint('Splash: Hive init failed: $e');
     }
   }
 
-  Future<void> _initServices([int? startMs]) async {
+  /// Opens storage required by the first routed frame. Other SDKs and network
+  /// work starts only after the router is visible.
+  Future<void> _initCritical() async {
     try {
       await StorageService.init();
     } catch (e, st) {
       debugPrint('Splash: StorageService init failed: $e\n$st');
     }
-    for (final name in _allHiveBoxes) {
-      if (Hive.isBoxOpen(name)) continue;
+
+    final unopened = _allHiveBoxes.where((name) => !Hive.isBoxOpen(name));
+    await Future.wait(unopened.map((name) async {
       try {
         await Hive.openBox(name);
       } catch (e) {
         debugPrint('Splash: box "$name" unreachable: $e');
       }
-    }
-    if (StorageService.instanceOrNull == null) {
-      try {
-        await StorageService.init();
-      } catch (_) {}
-    }
-    try {
-      await AudioManager.init();
-    } catch (e, st) {
+    }));
+  }
+
+  /// Starts non-critical services after the first interactive frame.
+  Future<void> _initDeferred() async {
+    final api = ApiClient();
+    AnalyticsService.instance.init(api);
+    OfflineQueue.instance.init(api);
+    unawaited(api.getToken().catchError((_) => ''));
+
+    unawaited(AudioManager.init().catchError((e, st) {
       debugPrint('Splash: AudioManager init failed: $e\n$st');
-    }
-    if (kIsWeb) {
-      AdServiceManager.init(NoOpAdService());
-    } else {
-      // 全部走 AdMob（Pangle 需要版号，无法接入）
-      final service = GoogleAdMobService(
-        rewardedAdUnitId: AdConfig.rewardedFreeze,
-        interstitialAdUnitId: AdConfig.interstitialGame,
-      );
-      final ok = await service.initialize();
-      if (ok) {
-        AdServiceManager.init(service);
-      } else {
-        debugPrint('Splash: ${service.runtimeType} init failed');
-      }
-    }
+    }));
+    unawaited(_initNotifications());
+    unawaited(_initAds());
+
+    AnalyticsService.instance.track('app_open', params: {
+      'tti_ms': 0,
+    });
+  }
+
+  Future<void> _initNotifications() async {
     try {
       await NotificationService.instance.initialize();
       await NotificationService.instance.scheduleDailyReminder();
     } catch (e, st) {
       debugPrint('Splash: NotificationService setup failed: $e\n$st');
     }
-
-    // Initialize analytics and offline queue (must be after ApiClient init)
-    final api = ApiClient();
-    AnalyticsService.instance.init(api);
-    OfflineQueue.instance.init(api);
-    final ttiMs = startMs != null
-        ? DateTime.now().millisecondsSinceEpoch - startMs
-        : 0;
-    AnalyticsService.instance.track('app_open', params: {
-      'tti_ms': ttiMs,
-    });
   }
 
-  Future<void> _loadAndShowAd() async {
-    // 全部走 AdMob（Pangle 需要版号，无法接入）
-    final adUnitId = AdConfig.splashInterstitial;
-    AdServiceManager.instance.showSplashInterstitial(
-      adUnitId: adUnitId,
-      onComplete: () {
-        if (!mounted) return;
-        AppLifecycle.notifyReady();
-      },
+  Future<void> _initAds() async {
+    if (kIsWeb) {
+      AdServiceManager.init(NoOpAdService());
+      return;
+    }
+
+    final service = GoogleAdMobService(
+      rewardedAdUnitId: AdConfig.rewardedFreeze,
+      interstitialAdUnitId: AdConfig.interstitialGame,
     );
+    try {
+      final ok = await service.initialize().timeout(const Duration(seconds: 5));
+      if (ok) {
+        AdServiceManager.init(service);
+      } else {
+        debugPrint('Splash: ${service.runtimeType} init failed');
+      }
+    } on TimeoutException {
+      debugPrint('Splash: AdMob initialization timed out');
+    } catch (e, st) {
+      debugPrint('Splash: AdMob initialization failed: $e\n$st');
+    }
   }
 
   @override

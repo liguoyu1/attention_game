@@ -53,7 +53,7 @@ class AbilityTestModeResult {
   }
 }
 
-/// 5-dimension ability profile computed from test results.
+/// 6-dimension ability profile computed from test results.
 class AbilityTestProfile {
   /// Reaction speed & processing (Quick Tap)
   final int reaction;
@@ -70,16 +70,26 @@ class AbilityTestProfile {
   /// Sustained attention & focus (Focus Track)
   final int focus;
 
+  /// Visual concentration (optional; legacy tests do not provide it)
+  final int concentration;
+
   const AbilityTestProfile({
     required this.reaction,
     required this.inhibition,
     required this.memory,
     required this.visualAttention,
     required this.focus,
+    this.concentration = 0,
   });
 
   double get overall =>
-      (reaction + inhibition + memory + visualAttention + focus) / 5.0;
+      (reaction +
+          inhibition +
+          memory +
+          visualAttention +
+          focus +
+          concentration) /
+      6.0;
 
   /// Key of the highest-scoring dimension
   String get primaryDimension {
@@ -89,6 +99,7 @@ class AbilityTestProfile {
       'memory': memory,
       'visualAttention': visualAttention,
       'focus': focus,
+      'concentration': concentration,
     };
     final entries = map.entries.where((e) => e.value > 0).toList();
     if (entries.isEmpty) return '';
@@ -104,6 +115,7 @@ class AbilityTestProfile {
       'memory': memory,
       'visualAttention': visualAttention,
       'focus': focus,
+      'concentration': concentration,
     };
     final entries = map.entries.where((e) => e.value > 0).toList();
     if (entries.isEmpty) return '';
@@ -112,12 +124,13 @@ class AbilityTestProfile {
   }
 
   Map<String, int> toMap() => {
-        'reaction': reaction,
-        'inhibition': inhibition,
-        'memory': memory,
-        'visualAttention': visualAttention,
-        'focus': focus,
-      };
+    'reaction': reaction,
+    'inhibition': inhibition,
+    'memory': memory,
+    'visualAttention': visualAttention,
+    'focus': focus,
+    'concentration': concentration,
+  };
 
   /// Compute profile from per-mode results.
   /// Each mode maps 1:1 to a dimension:
@@ -138,6 +151,7 @@ class AbilityTestProfile {
       memory: (scores['memory'] ?? 0).round().clamp(0, 100),
       visualAttention: (scores['visualAttention'] ?? 0).round().clamp(0, 100),
       focus: (scores['focus'] ?? 0).round().clamp(0, 100),
+      concentration: (scores['concentration'] ?? 0).round().clamp(0, 100),
     );
   }
 
@@ -153,6 +167,8 @@ class AbilityTestProfile {
         return 'visualAttention';
       case GameMode.focusTrack:
         return 'focus';
+      case GameMode.schulteGrid:
+        return 'concentration';
     }
   }
 }
@@ -227,7 +243,7 @@ class AbilityTestSession {
   /// "YYYYMMDD"
   final String dateKey;
   final List<GameMode> modeOrder;
-  final int currentModeIndex; // 0..4, -1 if not started
+  final int currentModeIndex; // 0..5, -1 if not started
   final Map<String, AbilityTestModeResult> modeResults; // by mode name
   final bool completed;
   final AbilityTestProfile? profile;
@@ -257,14 +273,13 @@ class AbilityTestSession {
     bool? completed,
     AbilityTestProfile? profile,
     DateTime? completedAt,
-  }) =>
-      AbilityTestSession(
-        dateKey: dateKey,
-        modeOrder: modeOrder ?? this.modeOrder,
-        currentModeIndex: currentModeIndex ?? this.currentModeIndex,
-        modeResults: modeResults ?? this.modeResults,
-        completed: completed ?? this.completed,
-        profile: profile ?? this.profile,
-        completedAt: completedAt ?? this.completedAt,
-      );
+  }) => AbilityTestSession(
+    dateKey: dateKey,
+    modeOrder: modeOrder ?? this.modeOrder,
+    currentModeIndex: currentModeIndex ?? this.currentModeIndex,
+    modeResults: modeResults ?? this.modeResults,
+    completed: completed ?? this.completed,
+    profile: profile ?? this.profile,
+    completedAt: completedAt ?? this.completedAt,
+  );
 }

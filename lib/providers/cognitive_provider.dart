@@ -41,17 +41,19 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
     // the default zero, but the user may already have a long history of
     // games recorded. In that case, trigger a one-shot recompute after
     // build() so the user sees real scores instead of placeholder zeros.
-    final isFresh = existing == null ||
+    final isFresh =
+        existing == null ||
         (existing.attention == 0 &&
             existing.memory == 0 &&
             existing.reaction == 0 &&
             existing.inhibition == 0 &&
-            existing.focus == 0);
+            existing.focus == 0 &&
+            existing.concentration == 0);
     if (existing == null) {
       existing = CognitiveProfile();
       box.put('profile', existing);
     } else if (existing.readings >= 5) {
-      // Returning user: apply time-based decay to all 5 dimensions
+      // Returning user: apply time-based decay to all 6 dimensions
       // before deciding whether the profile is "fresh". This keeps
       // the displayed age honest for users who took a long break.
       _applyDecay(existing);
@@ -89,9 +91,7 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
     // Prefer the last 14 days; fall back to all games if none are recent
     // (e.g. user installs new build but has older history).
     final cutoff = DateTime.now().subtract(const Duration(days: 14));
-    final recent = recentGames
-        .where((g) => g.date.isAfter(cutoff))
-        .toList();
+    final recent = recentGames.where((g) => g.date.isAfter(cutoff)).toList();
     final relevant = recent.isNotEmpty ? recent : recentGames;
 
     if (relevant.isEmpty) return;
@@ -106,11 +106,28 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
     // Pass `state.readings` into the smoother to choose fast-rise vs
     // steady blend; the smoother itself does not mutate the field.
     final r = state.readings;
-    state.attention = _smooth(state.attention, scores['attention'] ?? 0, readings: r);
+    state.attention = _smooth(
+      state.attention,
+      scores['attention'] ?? 0,
+      readings: r,
+    );
     state.memory = _smooth(state.memory, scores['memory'] ?? 0, readings: r);
-    state.reaction = _smooth(state.reaction, scores['reaction'] ?? 0, readings: r);
-    state.inhibition = _smooth(state.inhibition, scores['inhibition'] ?? 0, readings: r);
+    state.reaction = _smooth(
+      state.reaction,
+      scores['reaction'] ?? 0,
+      readings: r,
+    );
+    state.inhibition = _smooth(
+      state.inhibition,
+      scores['inhibition'] ?? 0,
+      readings: r,
+    );
     state.focus = _smooth(state.focus, scores['focus'] ?? 0, readings: r);
+    state.concentration = _smooth(
+      state.concentration,
+      scores['concentration'] ?? 0,
+      readings: r,
+    );
     state.readings = r + 1;
     state.lastUpdated = DateTime.now();
     _lastComputedAge = CognitiveAgeService.computeAge(state);
@@ -140,6 +157,7 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
       'reaction': [],
       'inhibition': [],
       'focus': [],
+      'concentration': [],
     };
 
     for (final game in games) {
@@ -153,6 +171,7 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
       'reaction': _safeAvgList(buckets['reaction']!),
       'inhibition': _safeAvgList(buckets['inhibition']!),
       'focus': _safeAvgList(buckets['focus']!),
+      'concentration': _safeAvgList(buckets['concentration']!),
     };
   }
 
@@ -164,7 +183,6 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
     final accBonus = game.accuracy * 50.0;
     return (starScore + accBonus).clamp(0, 100);
   }
-
 
   /// Smooth a new dimension score into the existing value.
   /// - On the very first non-zero reading, cap it at [firstReadingCap]
@@ -220,6 +238,7 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
       reaction: profile.reaction,
       inhibition: profile.inhibition,
       focus: profile.focus,
+      concentration: profile.concentration,
     );
     profile.weeklyHistory.add(snapshot);
 
@@ -231,7 +250,7 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
     historyBox.put(monthKey, snapshot);
   }
 
-  /// Apply time-based decay to all five dimensions when the player
+  /// Apply time-based decay to all six dimensions when the player
   /// returns after a long absence. Idempotent and capped so a user
   /// returning from a 6-month vacation doesn't get a near-empty profile
   /// and feel like all progress was lost.
@@ -257,6 +276,7 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
     profile.reaction = (profile.reaction - decay).clamp(0, 100);
     profile.inhibition = (profile.inhibition - decay).clamp(0, 100);
     profile.focus = (profile.focus - decay).clamp(0, 100);
+    profile.concentration = (profile.concentration - decay).clamp(0, 100);
     profile.lastUpdated = DateTime.now();
     final box = Hive.box<CognitiveProfile>('profile');
     box.put('profile', profile);
@@ -265,5 +285,5 @@ class CognitiveProfileNotifier extends Notifier<CognitiveProfile> {
 
 final cognitiveProfileProvider =
     NotifierProvider<CognitiveProfileNotifier, CognitiveProfile>(
-  CognitiveProfileNotifier.new,
-);
+      CognitiveProfileNotifier.new,
+    );

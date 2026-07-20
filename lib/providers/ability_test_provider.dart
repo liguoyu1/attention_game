@@ -39,6 +39,7 @@ class AbilityTestReport {
         memory: profileMap['memory'] ?? 0,
         visualAttention: profileMap['visualAttention'] ?? 0,
         focus: profileMap['focus'] ?? 0,
+        concentration: profileMap['concentration'] ?? 0,
       ),
       perModeScores: (json['perModeScores'] as Map).map(
         (k, v) => MapEntry(k.toString(), (v as num).toInt()),
@@ -58,7 +59,6 @@ enum StartSessionResult {
 }
 
 class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
-  static const int _totalModes = 5;
 
   /// Suggested game level for a mode based on ability test history.
   /// Uses the latest test report to adapt difficulty.
@@ -96,7 +96,7 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
       return StartSessionResult.alreadyInProgress;
     }
 
-    // Shuffle 5 modes
+    // Shuffle all six modes
     final modes = List<GameMode>.from(GameMode.values);
     modes.shuffle(Random());
 
@@ -138,7 +138,7 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     newResults[mode.name] = result;
 
     final nextIndex = session.currentModeIndex + 1;
-    final isCompleted = nextIndex >= _totalModes;
+    final isCompleted = nextIndex >= session.modeOrder.length;
 
     AbilityTestProfile? profile;
     if (isCompleted) {
@@ -184,7 +184,7 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
     newResults[mode.name] = result;
 
     final nextIndex = session.currentModeIndex + 1;
-    final isCompleted = nextIndex >= _totalModes;
+    final isCompleted = nextIndex >= session.modeOrder.length;
 
     AbilityTestProfile? profile;
     if (isCompleted) {
@@ -352,6 +352,7 @@ class AbilityTestNotifier extends Notifier<AbilityTestSession?> {
           memory: (profileMap['memory'] as num?)?.toInt() ?? 0,
           visualAttention: (profileMap['visualAttention'] as num?)?.toInt() ?? 0,
           focus: (profileMap['focus'] as num?)?.toInt() ?? 0,
+          concentration: (profileMap['concentration'] as num?)?.toInt() ?? 0,
         );
       }
 

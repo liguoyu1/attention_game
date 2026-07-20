@@ -4,7 +4,7 @@ import '../models/cognitive_profile.dart';
 /// Lower age = better cognitive performance.
 ///
 /// Algorithm (v2 — stair-step):
-/// - Average all 5 dimension scores (0-100).
+/// - Average all 6 dimension scores (0-100).
 /// - Bucket the average into 6 bands → raw age in {25, 30, 40, 50, 60, 70}.
 /// - Quantize the result to the nearest multiple of 5, clamped to [20, 80].
 ///
@@ -92,6 +92,7 @@ class CognitiveAgeService {
       profile.reaction.toDouble(),
       profile.inhibition.toDouble(),
       profile.focus.toDouble(),
+      profile.concentration.toDouble(),
     ];
     return scores.reduce((a, b) => a + b) / scores.length;
   }
@@ -103,6 +104,7 @@ class CognitiveAgeService {
       snapshot.reaction.toDouble(),
       snapshot.inhibition.toDouble(),
       snapshot.focus.toDouble(),
+      snapshot.concentration.toDouble(),
     ];
     return scores.reduce((a, b) => a + b) / scores.length;
   }

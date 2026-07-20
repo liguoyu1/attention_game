@@ -846,13 +846,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get abilityTracking => '能力追跡';
 
   @override
-  String get tutorialDesc1 => '認知科学に基づく脳トレ\n5つのコアゲーム × 20レベル\n毎日10分で注意力と記憶力を向上';
+  String get tutorialDesc1 => '認知科学に基づく脳トレ\n6つのコアゲーム × 20レベル\n毎日10分で注意力と記憶力を向上';
 
   @override
-  String get tutorialDesc2 => 'Quick Tap — 反応力\nColor Clash — 抑制制御\nDual N-Back — 作業記憶\nVisual Search — 視覚探索\nFocus Track — 持続的注意力';
+  String get tutorialDesc2 => 'Quick Tap — 反応力\nColor Clash — 抑制制御\nDual N-Back — 作業記憶\nVisual Search — 視覚探索\nFocus Track — 持続的注意力\nSchulte Grid — 視覚的集中力';
 
   @override
-  String get tutorialDesc3 => '各セッション後に認知プロファイルを更新\nレーダーチャートで5次元の能力傾向\n継続ログインでトレーニングのリズムを維持';
+  String get tutorialDesc3 => '各セッション後に認知プロファイルを更新\nレーダーチャートで6次元の能力傾向\n継続ログインでトレーニングのリズムを維持';
 
   @override
   String get tutorialDesc4 => 'モードを選んでレベル1からスタート\nデイリーチャレンジで追加報酬\nProにアップグレードして全機能を解放';
@@ -1148,6 +1148,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tutorialFocusTrackTip => '各ドットを追いかけず、広い視野で周辺視を使って変化を検知しましょう。';
 
   @override
+  String get gameSchulteGrid => 'シュルテグリッド';
+
+  @override
+  String get gameSchulteGridDesc => '数字を順番にタップして集中力を鍛える';
+
+  @override
+  String get trainsConcentration => '鍛える：視覚的集中力';
+
+  @override
+  String get tutorialSchulteGridDesc => '数字を順番にタップして視覚的な集中力を鍛えます。';
+
+  @override
+  String get tutorialSchulteGridStep1 => '数字がシャッフルされたグリッドが表示されます';
+
+  @override
+  String get tutorialSchulteGridStep2 => '1、2の順に数字をタップします';
+
+  @override
+  String get tutorialSchulteGridStep3 => '時間切れ前にグリッドを完成させます';
+
+  @override
+  String get tutorialSchulteGridTip => '視野を広く保ち、順序よくグリッドをスキャンしましょう。';
+
+  @override
   String get gotIt => '了解';
 
   @override
@@ -1225,10 +1249,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get abilityTest => '総合能力テスト';
 
   @override
-  String get abilityTestSubtitle => '5モード · 能力を評価';
+  String get abilityTestSubtitle => '6モード · 能力を評価';
 
   @override
-  String get abilityTestSubtitleFull => '5モードランダム出題 · 各能力を評価';
+  String get abilityTestSubtitleFull => '6モードランダム出題 · 各能力を評価';
 
   @override
   String get startTest => 'テスト開始';
@@ -1300,7 +1324,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get abilityTestWelcome => '総合能力テスト';
 
   @override
-  String get abilityTestWelcomeSub => '5モードランダム出題 · あなたの能力をテスト';
+  String get abilityTestWelcomeSub => '6モードランダム出題 · あなたの能力をテスト';
 
   @override
   String get infoCardRandom => 'ランダム順序';
@@ -1474,7 +1498,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get watchAdForTest => '広告視聴でテスト機会を獲得（当日有効）';
 
   @override
-  String get assessBullet1 => '5モード · ランダム順序 · 二分法';
+  String get assessBullet1 => '6モード · ランダム順序 · 二分法';
 
   @override
   String get assessBullet2 => '各モード最大7ラウンドで能力を特定';

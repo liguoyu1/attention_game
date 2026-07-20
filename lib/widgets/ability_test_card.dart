@@ -7,7 +7,7 @@ import '../services/ad_config.dart';
 import '../services/ad_service.dart';
 
 /// "Ability Test" entry card on the home screen.
-/// 5 modes in one session → per-dimension ability profile.
+/// 6 modes in one session → per-dimension ability profile.
 class AbilityTestCard extends ConsumerWidget {
   final bool compact;
   const AbilityTestCard({super.key, this.compact = false});

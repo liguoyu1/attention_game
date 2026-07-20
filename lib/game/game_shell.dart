@@ -26,6 +26,7 @@ import 'color_clash/color_clash_game.dart';
 import 'dual_n_back/dual_n_back_game.dart';
 import 'visual_search/visual_search_game.dart';
 import 'focus_track/focus_track_game.dart';
+import 'schulte_grid/schulte_grid_game.dart';
 import '../services/ad_service.dart';
 import '../services/analytics_service.dart';
 import '../i18n/app_localizations.dart';
@@ -81,12 +82,15 @@ class _GameShellState extends ConsumerState<GameShell>
     _ticker = createTicker(_onTick)..start();
 
     // Track game start
-    AnalyticsService.instance.track('game_start', params: {
-      'mode': widget.mode.name,
-      'level': widget.level,
-      'isDaily': widget.isDaily,
-      'isAssessment': widget.isAssessment,
-    });
+    AnalyticsService.instance.track(
+      'game_start',
+      params: {
+        'mode': widget.mode.name,
+        'level': widget.level,
+        'isDaily': widget.isDaily,
+        'isAssessment': widget.isAssessment,
+      },
+    );
     _showTutorial = widget.mode == GameMode.quickTap;
     if (_showTutorial) {
       Future.delayed(const Duration(seconds: 3), () {
@@ -97,29 +101,59 @@ class _GameShellState extends ConsumerState<GameShell>
 
   void _initBgDots() {
     for (int i = 0; i < 12; i++) {
-      _bgDots.add(_BgDot(
-        x: _rng.nextDouble(),
-        y: _rng.nextDouble(),
-        size: 3 + _rng.nextDouble() * 4,
-        speed: 0.02 + _rng.nextDouble() * 0.03,
-        phase: _rng.nextDouble() * 100,
-        color: const Color(0xFF3B82F6).withAlpha((15 + _rng.nextDouble() * 20).toInt()),
-      ));
+      _bgDots.add(
+        _BgDot(
+          x: _rng.nextDouble(),
+          y: _rng.nextDouble(),
+          size: 3 + _rng.nextDouble() * 4,
+          speed: 0.02 + _rng.nextDouble() * 0.03,
+          phase: _rng.nextDouble() * 100,
+          color: const Color(
+            0xFF3B82F6,
+          ).withAlpha((15 + _rng.nextDouble() * 20).toInt()),
+        ),
+      );
     }
   }
 
   BaseGame _createGame(GameMode mode) {
     switch (mode) {
       case GameMode.quickTap:
-        return QuickTapGame(mode: widget.mode, level: widget.level, variant: widget.variant);
+        return QuickTapGame(
+          mode: widget.mode,
+          level: widget.level,
+          variant: widget.variant,
+        );
       case GameMode.colorClash:
-        return ColorClashGame(mode: widget.mode, level: widget.level, variant: widget.variant);
+        return ColorClashGame(
+          mode: widget.mode,
+          level: widget.level,
+          variant: widget.variant,
+        );
       case GameMode.dualNBack:
-        return DualNBackGame(mode: widget.mode, level: widget.level, variant: widget.variant);
+        return DualNBackGame(
+          mode: widget.mode,
+          level: widget.level,
+          variant: widget.variant,
+        );
       case GameMode.visualSearch:
-        return VisualSearchGame(mode: widget.mode, level: widget.level, variant: widget.variant);
+        return VisualSearchGame(
+          mode: widget.mode,
+          level: widget.level,
+          variant: widget.variant,
+        );
       case GameMode.focusTrack:
-        return FocusTrackGame(mode: widget.mode, level: widget.level, variant: widget.variant);
+        return FocusTrackGame(
+          mode: widget.mode,
+          level: widget.level,
+          variant: widget.variant,
+        );
+      case GameMode.schulteGrid:
+        return SchulteGridGame(
+          mode: widget.mode,
+          level: widget.level,
+          variant: widget.variant,
+        );
     }
   }
 
@@ -194,31 +228,42 @@ class _GameShellState extends ConsumerState<GameShell>
     }
 
     safe('history.recordGame', () {
-      ref.read(historyProvider.notifier).recordGame(result, isDaily: widget.isDaily);
+      ref
+          .read(historyProvider.notifier)
+          .recordGame(result, isDaily: widget.isDaily);
+    });
+    safe('cognitive.recompute', () {
+      final history = ref.read(historyProvider);
+      ref.read(cognitiveProfileProvider.notifier).recompute(history);
     });
 
     // Track game end
-    AnalyticsService.instance.track('game_end', params: {
-      'mode': result.mode.name,
-      'level': result.level,
-      'score': result.score,
-      'accuracy': result.accuracy,
-      'stars': result.stars,
-      'duration_ms': result.duration.inMilliseconds,
-      'passed': result.isPassed,
-      'isDaily': widget.isDaily,
-    });
+    AnalyticsService.instance.track(
+      'game_end',
+      params: {
+        'mode': result.mode.name,
+        'level': result.level,
+        'score': result.score,
+        'accuracy': result.accuracy,
+        'stars': result.stars,
+        'duration_ms': result.duration.inMilliseconds,
+        'passed': result.isPassed,
+        'isDaily': widget.isDaily,
+      },
+    );
 
     // Assessment mode: record stage result and return result to caller
     if (widget.isAssessment) {
       safe('assessment.recordStageResult', () {
-        ref.read(assessmentProvider.notifier).recordStageResult(
-          mode: result.mode,
-          gameLevel: result.level,
-          score: result.score,
-          accuracy: result.accuracy,
-          stars: result.stars,
-        );
+        ref
+            .read(assessmentProvider.notifier)
+            .recordStageResult(
+              mode: result.mode,
+              gameLevel: result.level,
+              score: result.score,
+              accuracy: result.accuracy,
+              stars: result.stars,
+            );
       });
       safe('audio.levelComplete', () {
         AudioManager.instance.playLevelComplete();
@@ -232,19 +277,24 @@ class _GameShellState extends ConsumerState<GameShell>
 
     // Normal (non-assessment) flow
     safe('tournament.submitScore', () {
-      ref.read(tournamentProvider.notifier).submitScore(
-        score: result.score,
-        accuracy: result.accuracy,
-        stars: result.stars,
-      );
+      ref
+          .read(tournamentProvider.notifier)
+          .submitScore(
+            score: result.score,
+            accuracy: result.accuracy,
+            stars: result.stars,
+          );
     });
     safe('milestones.evaluate', () {
       final cognitiveNotifier = ref.read(cognitiveProfileProvider.notifier);
       final currentAge = cognitiveNotifier.lastComputedAge;
       final previousAge = cognitiveNotifier.previousAge;
       final streakData = ref.read(streakProvider);
-      final gameCount = (StorageService.instanceOrNull?.loadGameCount() ?? 0) + 1;
-      ref.read(milestoneProvider.notifier).evaluate(
+      final gameCount =
+          (StorageService.instanceOrNull?.loadGameCount() ?? 0) + 1;
+      ref
+          .read(milestoneProvider.notifier)
+          .evaluate(
             gameCount: gameCount,
             currentAge: currentAge,
             previousAge: previousAge,
@@ -258,7 +308,9 @@ class _GameShellState extends ConsumerState<GameShell>
 
     if (widget.isDaily) {
       safe('daily.completeChallenge', () {
-        ref.read(dailyProvider.notifier).completeChallenge(result.score, result.stars);
+        ref
+            .read(dailyProvider.notifier)
+            .completeChallenge(result.score, result.stars);
       });
     }
     safe('audio.levelComplete', () {
@@ -270,17 +322,24 @@ class _GameShellState extends ConsumerState<GameShell>
     Future.delayed(const Duration(milliseconds: 400), () {
       if (!mounted) return;
       try {
-        context.pushReplacement('/result', extra: {
-          'result': result,
-          'mode': widget.mode,
-          'level': widget.level,
-          'isDaily': widget.isDaily,
-          'variant': widget.variant,
-        });
+        context.pushReplacement(
+          '/result',
+          extra: {
+            'result': result,
+            'mode': widget.mode,
+            'level': widget.level,
+            'isDaily': widget.isDaily,
+            'variant': widget.variant,
+          },
+        );
       } catch (_) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (_) => ResultScreen(result: result, mode: widget.mode, level: widget.level),
+            builder: (_) => ResultScreen(
+              result: result,
+              mode: widget.mode,
+              level: widget.level,
+            ),
           ),
         );
       }
@@ -351,10 +410,14 @@ class _GameShellState extends ConsumerState<GameShell>
   void _togglePause() {
     // Don't allow unpausing if game is already over
     if (_isPaused && _result != null) {
-      debugPrint('🔵 [GameShell._togglePause] game already over, ignoring resume');
+      debugPrint(
+        '🔵 [GameShell._togglePause] game already over, ignoring resume',
+      );
       return;
     }
-    debugPrint('🔵 [GameShell._togglePause] _isPaused=$_isPaused → ${!_isPaused}, _result=$_result, gameState.isRunning=${_game?.gameState.isRunning}, gameState.isPaused=${_game?.gameState.isPaused}');
+    debugPrint(
+      '🔵 [GameShell._togglePause] _isPaused=$_isPaused → ${!_isPaused}, _result=$_result, gameState.isRunning=${_game?.gameState.isRunning}, gameState.isPaused=${_game?.gameState.isPaused}',
+    );
     final willPause = !_isPaused;
     setState(() => _isPaused = willPause);
     if (_game != null) {
@@ -390,6 +453,9 @@ class _GameShellState extends ConsumerState<GameShell>
       case GameMode.focusTrack:
         (_game as FocusTrackGame?)?.handleTap();
         break;
+      case GameMode.schulteGrid:
+        (_game as SchulteGridGame?)?.handleTap(details.localPosition);
+        break;
     }
   }
 
@@ -413,47 +479,47 @@ class _GameShellState extends ConsumerState<GameShell>
         _onBackPressed();
       },
       child: Container(
-      color: AppColors.background,
-      child: Stack(
-        children: [
-          // Game render with background dots painted via Canvas
-          Positioned.fill(
-            child: IgnorePointer(
-              ignoring: _isPaused,
-              child: GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTapUp: _handleTapUp,
-                child: SizedBox.expand(
-                  child: CustomPaint(
-                    painter: _GamePainter(
-                      game: _game,
-                      bgDots: _bgDots,
-                      mode: widget.mode,
-                      generation: _repaintGeneration,
+        color: AppColors.background,
+        child: Stack(
+          children: [
+            // Game render with background dots painted via Canvas
+            Positioned.fill(
+              child: IgnorePointer(
+                ignoring: _isPaused,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTapUp: _handleTapUp,
+                  child: SizedBox.expand(
+                    child: CustomPaint(
+                      painter: _GamePainter(
+                        game: _game,
+                        bgDots: _bgDots,
+                        mode: widget.mode,
+                        generation: _repaintGeneration,
+                      ),
+                      size: Size.infinite,
                     ),
-                    size: Size.infinite,
                   ),
                 ),
               ),
             ),
-          ),
 
-          // Top bar (back / pause / level)
-          Positioned(
-            top: MediaQuery.of(context).padding.top + 8,
-            left: 0,
-            right: 0,
-            child: _buildTopBar(),
-          ),
+            // Top bar (back / pause / level)
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 8,
+              left: 0,
+              right: 0,
+              child: _buildTopBar(),
+            ),
 
-          // Pause overlay
-          if (_isPaused) _buildPauseOverlay(),
+            // Pause overlay
+            if (_isPaused) _buildPauseOverlay(),
 
-          // Tutorial overlay
-          if (_showTutorial) _buildTutorialOverlay(),
-        ],
+            // Tutorial overlay
+            if (_showTutorial) _buildTutorialOverlay(),
+          ],
+        ),
       ),
-    ),
     );
   }
 
@@ -465,14 +531,21 @@ class _GameShellState extends ConsumerState<GameShell>
           _FrostedButton(
             padding: const EdgeInsets.all(8),
             onTap: _onBackPressed,
-            child: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.textSecondary, size: 20),
+            child: const Icon(
+              Icons.arrow_back_ios_new_rounded,
+              color: AppColors.textSecondary,
+              size: 20,
+            ),
           ),
           const SizedBox(width: 8),
           _FrostedButton(
             padding: const EdgeInsets.all(8),
             onTap: _togglePause,
-            child: Icon(_isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-                color: AppColors.textSecondary, size: 22),
+            child: Icon(
+              _isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+              color: AppColors.textSecondary,
+              size: 22,
+            ),
           ),
           const Spacer(),
         ],
@@ -503,19 +576,42 @@ class _GameShellState extends ConsumerState<GameShell>
                     ),
                     child: Column(
                       children: [
-                        Text(_strings.pause, style: const TextStyle(color: AppColors.text, fontSize: 24, fontWeight: FontWeight.w700)),
+                        Text(
+                          _strings.pause,
+                          style: const TextStyle(
+                            color: AppColors.text,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: AppLayout.paddingLg),
-                        _PauseButton(icon: Icons.play_arrow_rounded, label: _strings.resume, onTap: _togglePause),
+                        _PauseButton(
+                          icon: Icons.play_arrow_rounded,
+                          label: _strings.resume,
+                          onTap: _togglePause,
+                        ),
                         const SizedBox(height: AppLayout.paddingSm),
-                        _PauseButton(icon: Icons.replay_rounded, label: _strings.restart, color: AppColors.warning, onTap: () {
-                          _ticker.stop();
-                          context.pushReplacement('/game/${widget.mode.name}/${widget.level}');
-                        }),
+                        _PauseButton(
+                          icon: Icons.replay_rounded,
+                          label: _strings.restart,
+                          color: AppColors.warning,
+                          onTap: () {
+                            _ticker.stop();
+                            context.pushReplacement(
+                              '/game/${widget.mode.name}/${widget.level}',
+                            );
+                          },
+                        ),
                         const SizedBox(height: AppLayout.paddingSm),
-                        _PauseButton(icon: Icons.exit_to_app_rounded, label: _strings.exit, color: AppColors.error, onTap: () {
-                          _ticker.stop();
-                          context.go('/');
-                        }),
+                        _PauseButton(
+                          icon: Icons.exit_to_app_rounded,
+                          label: _strings.exit,
+                          color: AppColors.error,
+                          onTap: () {
+                            _ticker.stop();
+                            context.go('/');
+                          },
+                        ),
                       ],
                     ),
                   ),
@@ -551,20 +647,44 @@ class _GameShellState extends ConsumerState<GameShell>
                     ),
                     child: Column(
                       children: [
-                        const Icon(Icons.touch_app_rounded, size: 48, color: AppColors.primary),
+                        const Icon(
+                          Icons.touch_app_rounded,
+                          size: 48,
+                          color: AppColors.primary,
+                        ),
                         const SizedBox(height: AppLayout.paddingMd),
-                        Text(_strings.tapAppearingShape, textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.text, fontSize: 18, fontWeight: FontWeight.w600)),
+                        Text(
+                          _strings.tapAppearingShape,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppColors.text,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         const SizedBox(height: AppLayout.paddingSm),
-                        Text(_strings.tapHint, textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14, height: 1.5)),
+                        Text(
+                          _strings.tapHint,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 14,
+                            height: 1.5,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: AppLayout.paddingLg),
-              Text(_strings.tapToClose, style: TextStyle(color: Colors.white.withAlpha(200), fontSize: 13)),
+              Text(
+                _strings.tapToClose,
+                style: TextStyle(
+                  color: Colors.white.withAlpha(200),
+                  fontSize: 13,
+                ),
+              ),
             ],
           ),
         ),
@@ -607,7 +727,12 @@ class _PauseButton extends StatelessWidget {
   final String label;
   final Color color;
   final VoidCallback onTap;
-  const _PauseButton({required this.icon, required this.label, this.color = AppColors.primary, required this.onTap});
+  const _PauseButton({
+    required this.icon,
+    required this.label,
+    this.color = AppColors.primary,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -638,7 +763,14 @@ class _BgDot {
   final Color color;
   double _t = 0;
 
-  _BgDot({required this.x, required this.y, required this.size, required this.speed, required this.phase, required this.color});
+  _BgDot({
+    required this.x,
+    required this.y,
+    required this.size,
+    required this.speed,
+    required this.phase,
+    required this.color,
+  });
 
   void update(double dt) {
     _t += dt;
@@ -655,7 +787,12 @@ class _GamePainter extends CustomPainter {
   final GameMode mode;
   final int generation;
 
-  _GamePainter({this.game, required this.bgDots, required this.mode, required this.generation});
+  _GamePainter({
+    this.game,
+    required this.bgDots,
+    required this.mode,
+    required this.generation,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {

@@ -852,13 +852,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get abilityTracking => 'Ability Tracking';
 
   @override
-  String get tutorialDesc1 => 'Science-based brain training\n5 core games × 20 levels\n10 min daily to sharpen your mind';
+  String get tutorialDesc1 => 'Science-based brain training\n6 core games × 20 levels\n10 min daily to sharpen your mind';
 
   @override
-  String get tutorialDesc2 => 'Quick Tap — Reaction\nColor Clash — Inhibition\nDual N-Back — Working Memory\nVisual Search — Visual Search\nFocus Track — Sustained Attention';
+  String get tutorialDesc2 => 'Quick Tap — Reaction\nColor Clash — Inhibition\nDual N-Back — Working Memory\nVisual Search — Visual Search\nFocus Track — Sustained Attention\nSchulte Grid — Concentration';
 
   @override
-  String get tutorialDesc3 => 'Track your cognitive profile after each session\nRadar chart with 5 dimensions\nKeep your streak for consistent training';
+  String get tutorialDesc3 => 'Track your cognitive profile after each session\nRadar chart with 6 dimensions\nKeep your streak for consistent training';
 
   @override
   String get tutorialDesc4 => 'Pick a mode and start from Level 1\nComplete daily challenges for bonus rewards\nUpgrade to Pro for full access';
@@ -1154,6 +1154,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialFocusTrackTip => 'Don\'t chase every dot. Keep a wide gaze and let your peripheral vision detect changes.';
 
   @override
+  String get gameSchulteGrid => 'Schulte Grid';
+
+  @override
+  String get gameSchulteGridDesc => 'Tap numbers in order to train concentration';
+
+  @override
+  String get trainsConcentration => 'Trains: Concentration';
+
+  @override
+  String get tutorialSchulteGridDesc => 'Tap numbers in ascending order to train visual concentration.';
+
+  @override
+  String get tutorialSchulteGridStep1 => 'A shuffled grid of numbers appears';
+
+  @override
+  String get tutorialSchulteGridStep2 => 'Tap 1, then 2, then each number in order';
+
+  @override
+  String get tutorialSchulteGridStep3 => 'Finish the grid before time runs out';
+
+  @override
+  String get tutorialSchulteGridTip => 'Keep your gaze broad and scan the grid systematically.';
+
+  @override
   String get gotIt => 'Got It';
 
   @override
@@ -1231,10 +1255,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get abilityTest => 'Ability Test';
 
   @override
-  String get abilityTestSubtitle => '5 modes · Assess your skills';
+  String get abilityTestSubtitle => '6 modes · Assess your skills';
 
   @override
-  String get abilityTestSubtitleFull => '5 modes randomized · Assess each ability';
+  String get abilityTestSubtitleFull => '6 modes randomized · Assess each ability';
 
   @override
   String get startTest => 'Start Test';
@@ -1306,13 +1330,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get abilityTestWelcome => 'Ability Test';
 
   @override
-  String get abilityTestWelcomeSub => '5 modes randomized · Test your abilities';
+  String get abilityTestWelcomeSub => '6 modes randomized · Test your abilities';
 
   @override
   String get infoCardRandom => 'Random Order';
 
   @override
-  String get infoCardRandomDesc => '5 modes appear randomly in one session, assessing your cognitive abilities comprehensively';
+  String get infoCardRandomDesc => '6 modes appear randomly in one session, assessing your cognitive abilities comprehensively';
 
   @override
   String get infoCardAssessment => 'Ability Assessment';
@@ -1480,7 +1504,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchAdForTest => 'Watch ad for one test attempt (valid today)';
 
   @override
-  String get assessBullet1 => '5 modes · Random order · Bisection method';
+  String get assessBullet1 => '6 modes · Random order · Bisection method';
 
   @override
   String get assessBullet2 => 'Up to 7 rounds per mode to locate ability';

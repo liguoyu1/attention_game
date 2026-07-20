@@ -9,6 +9,7 @@ import '../game/dual_n_back/dual_n_back_game.dart';
 import '../game/focus_track/focus_track_game.dart';
 import '../game/game_strings.dart';
 import '../game/quick_tap/quick_tap_game.dart';
+import '../game/schulte_grid/schulte_grid_game.dart';
 import '../game/visual_search/visual_search_game.dart';
 import '../i18n/app_localizations.dart';
 import '../models/game_mode.dart';
@@ -21,7 +22,8 @@ class AssessmentPlayScreen extends ConsumerStatefulWidget {
   const AssessmentPlayScreen({super.key});
 
   @override
-  ConsumerState<AssessmentPlayScreen> createState() => _AssessmentPlayScreenState();
+  ConsumerState<AssessmentPlayScreen> createState() =>
+      _AssessmentPlayScreenState();
 }
 
 class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
@@ -119,6 +121,8 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
         return VisualSearchGame(mode: mode, level: level);
       case GameMode.focusTrack:
         return FocusTrackGame(mode: mode, level: level);
+      case GameMode.schulteGrid:
+        return SchulteGridGame(mode: mode, level: level);
     }
   }
 
@@ -155,13 +159,15 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
     final mode = _currentMode;
     if (mode == null) return;
     final gameLevel = ((_currentAbstract - 1) ~/ 5 + 1).clamp(1, 20);
-    ref.read(assessmentProvider.notifier).recordStageResult(
-      mode: mode,
-      gameLevel: gameLevel,
-      score: result.score,
-      accuracy: result.accuracy,
-      stars: result.stars,
-    );
+    ref
+        .read(assessmentProvider.notifier)
+        .recordStageResult(
+          mode: mode,
+          gameLevel: gameLevel,
+          score: result.score,
+          accuracy: result.accuracy,
+          stars: result.stars,
+        );
 
     final session = ref.read(assessmentProvider).freeSession;
     final run = session.currentModeRun;
@@ -222,9 +228,7 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
-        body: SafeArea(
-          child: _buildBody(l),
-        ),
+        body: SafeArea(child: _buildBody(l)),
       ),
     );
   }
@@ -248,9 +252,22 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           const SizedBox(height: 40),
           const Text('🧠', style: TextStyle(fontSize: 64)),
           const SizedBox(height: 20),
-          Text(l.abilityAssessment, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.text)),
+          Text(
+            l.abilityAssessment,
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(height: 12),
-          Text(l.abilityTestSubtitleFull, style: const TextStyle(fontSize: 16, color: AppColors.textSecondary)),
+          Text(
+            l.abilityTestSubtitleFull,
+            style: const TextStyle(
+              fontSize: 16,
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: 32),
           _bullet(l.assessBullet1),
           _bullet(l.assessBullet2),
@@ -259,14 +276,23 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           _bullet(l.assessBullet5),
           const Spacer(),
           SizedBox(
-            width: double.infinity, height: 52,
+            width: double.infinity,
+            height: 52,
             child: FilledButton(
               onPressed: _startAssessment,
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.secondary,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              child: Text(l.assessmentStart, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+              child: Text(
+                l.assessmentStart,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 24),
@@ -276,15 +302,19 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
   }
 
   Widget _bullet(String text) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          children: [
-            const Icon(Icons.check_circle_outline, color: AppColors.secondary, size: 18),
-            const SizedBox(width: 10),
-            Text(text, style: const TextStyle(fontSize: 14, color: AppColors.text)),
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        const Icon(
+          Icons.check_circle_outline,
+          color: AppColors.secondary,
+          size: 18,
         ),
-      );
+        const SizedBox(width: 10),
+        Text(text, style: const TextStyle(fontSize: 14, color: AppColors.text)),
+      ],
+    ),
+  );
 
   Widget _buildPlaying(AppLocalizations l) {
     return Stack(
@@ -303,16 +333,12 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           ),
         ),
         // Top HUD: abstract level + bisection interval
-        Positioned(
-          top: 12, left: 12, right: 12,
-          child: _buildHud(),
-        ),
+        Positioned(top: 12, left: 12, right: 12, child: _buildHud()),
         // Quit button
         Positioned(
-          top: 12, right: 12,
-          child: SafeArea(
-            child: _buildQuitButton(l),
-          ),
+          top: 12,
+          right: 12,
+          child: SafeArea(child: _buildQuitButton(l)),
         ),
       ],
     );
@@ -338,6 +364,9 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
       case GameMode.focusTrack:
         (game as FocusTrackGame).handleTap();
         break;
+      case GameMode.schulteGrid:
+        (game as SchulteGridGame).handleTap(details.localPosition);
+        break;
     }
   }
 
@@ -346,7 +375,9 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
     final session = ref.watch(assessmentProvider).freeSession;
     final modeIdx = session.currentModeIndex;
     final totalModes = session.modeOrder.length;
-    final composite = ref.read(assessmentProvider.notifier).compositeScore(session);
+    final composite = ref
+        .read(assessmentProvider.notifier)
+        .compositeScore(session);
     final ability = ((_low + _high) / 2).round();
 
     return Container(
@@ -354,7 +385,13 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
       decoration: BoxDecoration(
         color: AppColors.surface.withAlpha(220),
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withAlpha(15), blurRadius: 6, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(15),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -365,11 +402,18 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
               children: [
                 Text(
                   _currentMode?.localizedDisplayName(l) ?? '',
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.text),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.text,
+                  ),
                 ),
                 Text(
                   l.abstractLevel(_currentAbstract, _low, _high),
-                  style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 ClipRRect(
@@ -378,7 +422,9 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
                     value: (modeIdx + 1) / totalModes,
                     minHeight: 3,
                     backgroundColor: AppColors.border,
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.secondary),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      AppColors.secondary,
+                    ),
                   ),
                 ),
               ],
@@ -387,19 +433,41 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           const SizedBox(width: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(color: AppColors.secondary.withAlpha(20), borderRadius: BorderRadius.circular(6)),
-            child: Text('$_attempts/7',
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.secondary)),
+            decoration: BoxDecoration(
+              color: AppColors.secondary.withAlpha(20),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              '$_attempts/7',
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: AppColors.secondary,
+              ),
+            ),
           ),
           const SizedBox(width: 8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('$ability',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.text, height: 1)),
-              Text(l.compositeHud(composite),
-                  style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
+              Text(
+                '$ability',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.text,
+                  height: 1,
+                ),
+              ),
+              Text(
+                l.compositeHud(composite),
+                style: const TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ],
           ),
         ],
@@ -416,7 +484,11 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           color: AppColors.surface.withAlpha(200),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: const Icon(Icons.close, size: 18, color: AppColors.textSecondary),
+        child: const Icon(
+          Icons.close,
+          size: 18,
+          color: AppColors.textSecondary,
+        ),
       ),
     );
   }
@@ -428,7 +500,10 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
         title: Text(l.assessmentConfirmQuit),
         content: Text(l.assessmentConfirmQuit),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l.cancel)),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(l.cancel),
+          ),
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();
@@ -444,9 +519,13 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
 
   Widget _buildFinalResult(AppLocalizations l) {
     final session = ref.read(assessmentProvider).freeSession;
-    final composite = ref.read(assessmentProvider.notifier).compositeScore(session);
+    final composite = ref
+        .read(assessmentProvider.notifier)
+        .compositeScore(session);
     final reports = ref.read(assessmentProvider.notifier).reportHistory;
-    final prevOverall = reports.length >= 2 ? reports[reports.length - 2].overallScore : null;
+    final prevOverall = reports.length >= 2
+        ? reports[reports.length - 2].overallScore
+        : null;
     final trendDelta = prevOverall != null ? composite - prevOverall : null;
 
     final perMode = <(GameMode, int)>[];
@@ -466,35 +545,68 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
           const SizedBox(height: 12),
           const Text('🎯', style: TextStyle(fontSize: 56)),
           const SizedBox(height: 12),
-          Text(l.assessmentCompleted, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.text)),
+          Text(
+            l.assessmentCompleted,
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(height: 18),
           Container(
-            width: double.infinity, padding: const EdgeInsets.all(20),
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF6366F1), AppColors.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: const LinearGradient(
+                colors: [Color(0xFF6366F1), AppColors.secondary],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Column(
               children: [
-                Text('$composite', style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w800, color: Colors.white)),
+                Text(
+                  '$composite',
+                  style: const TextStyle(
+                    fontSize: 48,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(l.assessmentOverallLabel, style: const TextStyle(fontSize: 14, color: Colors.white70)),
+                Text(
+                  l.assessmentOverallLabel,
+                  style: const TextStyle(fontSize: 14, color: Colors.white70),
+                ),
                 if (trendDelta != null) ...[
                   const SizedBox(height: 6),
                   Text(
-                    trendDelta >= 0 ? l.assessmentTrendBetter(trendDelta) : l.assessmentTrendWorse(-trendDelta),
-                    style: TextStyle(fontSize: 14, color: trendDelta >= 0 ? Colors.greenAccent : Colors.orangeAccent, fontWeight: FontWeight.w600),
+                    trendDelta >= 0
+                        ? l.assessmentTrendBetter(trendDelta)
+                        : l.assessmentTrendWorse(-trendDelta),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: trendDelta >= 0
+                          ? Colors.greenAccent
+                          : Colors.orangeAccent,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ],
             ),
           ),
           const SizedBox(height: 18),
-          ...perMode.map((e) => _modeRow(e.$1, e.$2, trend.momentum[e.$1.name] ?? 0.0)),
+          ...perMode.map(
+            (e) => _modeRow(e.$1, e.$2, trend.momentum[e.$1.name] ?? 0.0),
+          ),
           const SizedBox(height: 24),
           // Bonus session button — only after free session completed
           SizedBox(
-            width: double.infinity, height: 52,
+            width: double.infinity,
+            height: 52,
             child: FilledButton(
               onPressed: () {
                 ref.read(assessmentProvider.notifier).unlockBonusSession();
@@ -503,21 +615,38 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
               },
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.secondary,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              child: Text('${l.abilityAssessment}（+）', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+              child: Text(
+                '${l.abilityAssessment}（+）',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 12),
           SizedBox(
-            width: double.infinity, height: 52,
+            width: double.infinity,
+            height: 52,
             child: FilledButton(
               onPressed: _finishAssessment,
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.secondary,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              child: Text(l.returnString, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+              child: Text(
+                l.returnString,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 24),
@@ -532,14 +661,19 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface, borderRadius: BorderRadius.circular(12),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
           Container(
-            width: 36, height: 36,
-            decoration: BoxDecoration(color: mode.color.withAlpha(22), borderRadius: BorderRadius.circular(10)),
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: mode.color.withAlpha(22),
+              borderRadius: BorderRadius.circular(10),
+            ),
             child: Icon(mode.icon, color: mode.color, size: 18),
           ),
           const SizedBox(width: 12),
@@ -547,20 +681,38 @@ class _AssessmentPlayScreenState extends ConsumerState<AssessmentPlayScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(mode.localizedDisplayName(l), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.text)),
-                Text(l.abilityHud(ability), style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                Text(
+                  mode.localizedDisplayName(l),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text,
+                  ),
+                ),
+                Text(
+                  l.abilityHud(ability),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ],
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: (momentum >= 0 ? AppColors.success : AppColors.error).withAlpha(20),
+              color: (momentum >= 0 ? AppColors.success : AppColors.error)
+                  .withAlpha(20),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
               '${momentum >= 0 ? '+' : ''}${momentum.toStringAsFixed(1)}',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: momentum >= 0 ? AppColors.success : AppColors.error),
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: momentum >= 0 ? AppColors.success : AppColors.error,
+              ),
             ),
           ),
         ],

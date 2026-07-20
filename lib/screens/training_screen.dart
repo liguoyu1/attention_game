@@ -83,6 +83,7 @@ class TrainingScreen extends ConsumerWidget {
       ('reaction', l10n.reaction, profile.reaction),
       ('inhibition', l10n.inhibition, profile.inhibition),
       ('focus', l10n.focus, profile.focus),
+      ('concentration', l10n.trainsConcentration, profile.concentration),
     ];
     return Container(
       padding: const EdgeInsets.all(14),
